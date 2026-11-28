@@ -1,6 +1,6 @@
 ---
 name: 07-tailgate-advisor
-description: Plain-language Farm-Metaphor & Tailgate Advisory skill for agrostack (modeled after pstack's /bro and /teach, integrating Victor Sadras & Gustavo Slafer). Translates complex mechanistic outputs (Wang-Engel phenology, Slafer Em-TS vs TS-An phasic floret survival & SDW_a x FE fruiting efficiency, constitutive F3/F4 carpel ovary size, Sadras Water-Nitrogen Co-Limitation C_WN, Boundary-Line WUE & haying-off, Hassink MAOM carbon saturation, Córdoba MULTISPATI-PCA zones, Atterberg Plastic Limit trafficability, and Phenotypic Plasticity Crossover) into vivid farm metaphors, 5-minute boot-leather field checks, and practical 50-kg bag / 10-m row dosing guides.
+description: Plain-language Farm-Metaphor & Tailgate Advisory skill for agrostack (modeled after pstack's /bro and /teach). Translates complex mechanistic outputs (Wang-Engel phenology, Em-TS vs TS-An phasic floret survival & SDW_a x FE fruiting efficiency, constitutive F3/F4 carpel ovary size, Water-Nitrogen Co-Limitation C_WN, Boundary-Line WUE & haying-off, MAOM carbon saturation, MULTISPATI-PCA zones, Atterberg Plastic Limit trafficability, and Phenotypic Plasticity Crossover) into vivid farm metaphors, 5-minute boot-leather field checks, and practical 50-kg bag / 10-m row dosing guides.
 file_names:
   - references/farm_metaphor_dictionary.md
 ---
@@ -13,7 +13,7 @@ Modeled after `pstack`'s `/bro` ("restate in plain human language, with no jargo
 ## 1. Non-Negotiable Rules for Farm-Metaphor Translation
 
 1. **Never Dumb Down the Physics — Translate the Mechanism**:
-   - Every metaphor must map $1:1$ to the real physical or physiological mechanism (Victor Sadras's Co-Limitation $C_{\text{WN}}$, Boundary-Line $WUE_b$, Haying-Off, and Phenotypic Plasticity Crossover $Y_{\text{crossover}}$; Gustavo Slafer's $\text{TS--An}$ Stem-Elongation Floret Rescue, $\text{SDW}_a \times \text{FE}$, and Distal F3/F4 Carpel Ovary Size; Córdoba's MULTISPATI-PCA zones; Hassink's MAOM clay vault; Atterberg's Plastic Limit).
+   - Every metaphor must map $1:1$ to the real physical or physiological mechanism (Co-Limitation $C_{\text{WN}}$, Boundary-Line $WUE_b$, Haying-Off, and Phenotypic Plasticity Crossover $Y_{\text{crossover}}$; $\text{TS--An}$ Stem-Elongation Floret Rescue, $\text{SDW}_a \times \text{FE}$, and Distal F3/F4 Carpel Ovary Size; MULTISPATI-PCA zones; MAOM clay vault; Atterberg's Plastic Limit).
    - Never drop the canonical SI numbers ($\text{kg ha}^{-1}$, $\text{kPa}$, $\text{mm}$, $^\circ\text{C}$). Put the exact SI measurement right next to the metaphor and practical field units ($50\text{-kg bags ha}^{-1}$ and $\text{grams per } 10\text{-m row}$).
 2. **Four Mandatory Sections per Tailgate Metaphor Card**:
    - **Measured SI Numbers**: The exact verified SI metrics and active limiter.
@@ -25,7 +25,7 @@ Modeled after `pstack`'s `/bro` ("restate in plain human language, with no jargo
 
 ## 2. Stoichiometric Commercial Bag & Smallholder Row Dosing Equations
 
-Always translate elemental SI nutrient targets ($N_{\text{req}}, P_{\text{req}}, K_{\text{req}}$ in $\text{kg element ha}^{-1}$) into commercial product rates (**MAP $11\text{-}52\text{-}0$**, **Urea $46\text{-}0\text{-}0$**, **MOP/KCl $0\text{-}0\text{-}60$**) and Slafer's phasic timing:
+Always translate elemental SI nutrient targets ($N_{\text{req}}, P_{\text{req}}, K_{\text{req}}$ in $\text{kg element ha}^{-1}$) into commercial product rates (**MAP $11\text{-}52\text{-}0$**, **Urea $46\text{-}0\text{-}0$**, **MOP/KCl $0\text{-}0\text{-}60$**) and phasic timing:
 
 1. **Convert Elemental P and K to Oxide Equivalents**:
    $$\text{P}_2\text{O}_5 \, (\text{kg ha}^{-1}) = P_{\text{req}} \times 2.29137, \quad \text{K}_2\text{O} \, (\text{kg ha}^{-1}) = K_{\text{req}} \times 1.20459$$
@@ -50,7 +50,7 @@ Format grower-facing summaries using this structure:
 ```markdown
 # Tailgate Field Brief (`scale: <smallholder | mid_scale | broadacre>`)
 
-## 1. Practical Fertilizer Dosing & Slafer Phasic Split (SI + 50-kg Bags + 10-m Row Guide)
+## 1. Practical Fertilizer Dosing & Phasic Split (SI + 50-kg Bags + 10-m Row Guide)
 - **Elemental SI Target**: `<N> kg N ha^-1` | `<P> kg P ha^-1` | `<K> kg K ha^-1`
 - **At Sowing (Em-TS Basal + 100% Banded P)**:
   - **MAP (11-52-0)**: `<kg/ha> kg ha^-1` (`<bags> x 50-kg bags ha^-1` | `<g> g per 10-m row`)
@@ -72,4 +72,4 @@ Format grower-facing summaries using this structure:
 ## Stage-Gate Guardrails
 
 - **`GATE-TAILGATE-1`**: Every metaphor card must include a non-empty `Measured SI Numbers` line in canonical SI units and a `5-Minute Boot-Leather Field Check`.
-- **`GATE-TAILGATE-2`**: Commercial fertilizer product rates ($\text{MAP} + \text{Urea} + \text{MOP}$) must stoichiometrically match elemental $\text{N}, \text{P}, \text{K}$ ($\text{kg ha}^{-1}$) within $\pm 0.5\text{ kg ha}^{-1}$ and partition N across Slafer's $\text{Em--TS}$ and $\text{TS--An}$ phases.
+- **`GATE-TAILGATE-2`**: Commercial fertilizer product rates ($\text{MAP} + \text{Urea} + \text{MOP}$) must stoichiometrically match elemental $\text{N}, \text{P}, \text{K}$ ($\text{kg ha}^{-1}$) within $\pm 0.5\text{ kg ha}^{-1}$ and partition N across $\text{Em--TS}$ and $\text{TS--An}$ phases.

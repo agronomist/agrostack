@@ -1,12 +1,12 @@
 ---
 name: 03-remote-sensing-geospatial
-description: Multi-sensor earth observation fusion, Córdoba et al. (2013/2016) MULTISPATI-PCA + Fuzzy c-Means management zone delineation, and Ensemble Kalman Filter (EnKF) data assimilation skill for agrostack. Handles Sentinel-2 L2A / PlanetScope optical reflectance, SCL cloud & shadow masking, Sentinel-1 C-band SAR (VH/VV backscatter & Radar Vegetation Index RVI), Thermal Land Surface Temperature (LST) / CWSI, and EnKF crop state assimilation (LAI, SWC) in strict SI units.
+description: Multi-sensor earth observation fusion, MULTISPATI-PCA + Fuzzy c-Means management zone delineation, and Ensemble Kalman Filter (EnKF) data assimilation skill for agrostack. Handles Sentinel-2 L2A / PlanetScope optical reflectance, SCL cloud & shadow masking, Sentinel-1 C-band SAR (VH/VV backscatter & Radar Vegetation Index RVI), Thermal Land Surface Temperature (LST) / CWSI, and EnKF crop state assimilation (LAI, SWC) in strict SI units.
 file_names:
   - references/multisensor_band_and_sar_specs.md
 ---
-# 03-remote-sensing-geospatial: Multi-Sensor Fusion, Córdoba Management Zones & EnKF Assimilation
+# 03-remote-sensing-geospatial: Multi-Sensor Fusion, Management Zones & EnKF Assimilation
 
-Use this skill whenever ingesting satellite imagery (Sentinel-1, Sentinel-2, PlanetScope, Landsat/ECOSTRESS LST, SMAP/Sentinel-1 SWC), masking clouds in humid tropics, delineating contiguous management zones via **Córdoba et al. (2013/2016)**, or assimilating remote sensing into mechanistic crop models (`01-crop-physiology-ecophys`).
+Use this skill whenever ingesting satellite imagery (Sentinel-1, Sentinel-2, PlanetScope, Landsat/ECOSTRESS LST, SMAP/Sentinel-1 SWC), masking clouds in humid tropics, delineating contiguous management zones via **MULTISPATI-PCA zoning**, or assimilating remote sensing into mechanistic crop models (`01-crop-physiology-ecophys`).
 
 ---
 
@@ -33,13 +33,13 @@ In tropical monsoon and humid equatorial zones (`AEZ_1_TROPICAL_WARM_HUMID`, `AE
 
 ---
 
-## 2. Córdoba et al. (2013 / 2016) MULTISPATI-PCA + Fuzzy $c$-Means Management Zone Delineation
+## 2. MULTISPATI-PCA + Fuzzy $c$-Means Management Zone Delineation
 
-Univariate quantile thresholds ignore spatial autocorrelation and produce fragmented "pixel confetti" that VRA controllers cannot execute. Always follow the **4-step Córdoba et al. spatial multivariate protocol**:
+Univariate quantile thresholds ignore spatial autocorrelation and produce fragmented "pixel confetti" that VRA controllers cannot execute. Always follow the **4-step spatial multivariate protocol**:
 
 1. **Step 1 — Row-Standardized Spatial Weight Matrix ($\mathbf{W}$)**:
    - For $n$ grid cells with coordinates $\mathbf{s}_i = (x_i, y_i)$ in meters, assign inverse-distance weights $w_{ij} = d_{ij}^{-1}$ for $0 < d_{ij} \le d_{\text{bw}}$ (where $d_{\text{bw}} \approx 2.2 \times \text{cell\_size}$), and row-standardize so $\sum_j w_{ij} = 1$.
-2. **Step 2 — MULTISPATI-PCA (Dray et al. 2008; Córdoba et al. 2013)**:
+2. **Step 2 — MULTISPATI-PCA**:
    - Standardize the $(n \times p)$ multi-layer feature matrix $\mathbf{X} = [\text{LAI}, \text{SWC}, \text{EC}_a, \text{Elevation}, \text{Yield}_{\text{hist}}]$ to zero mean and unit variance ($\mathbf{Z}$).
    - Diagonalize the symmetric spatial lag autocovariance operator:
      $$\mathbf{M} = \frac{1}{2n} \mathbf{Z}^T (\mathbf{W} + \mathbf{W}^T) \mathbf{Z}$$
@@ -69,4 +69,4 @@ where $\mathbf{P}_t^f$ is the sample forecast covariance and $\mathbf{R}_t = \te
 - **`GATE-EO-1`**: Never compute optical indices on pixels with $\text{SCL} \in \{0, 1, 3, 8, 9, 10, 11\}$.
 - **`GATE-EO-2`**: SAR backscatter $\sigma^0_{\text{VV}}, \sigma^0_{\text{VH}}$ must fall in $[-32.0, +5.0]\,\text{dB}$.
 - **`GATE-EO-3`**: EnKF posterior trace variance $\text{Tr}(\mathbf{P}_t^a)$ must be strictly less than prior trace variance $\text{Tr}(\mathbf{P}_t^f)$.
-- **`GATE-EO-4`**: Córdoba MULTISPATI-PCA zones must satisfy $\text{Moran's } I(\text{sPC}_1) > 0.25$, $\text{FPI} \le 0.75$, and $\text{NCE} \le 0.75$.
+- **`GATE-EO-4`**: MULTISPATI-PCA zones must satisfy $\text{Moran's } I(\text{sPC}_1) > 0.25$, $\text{FPI} \le 0.75$, and $\text{NCE} \le 0.75$.

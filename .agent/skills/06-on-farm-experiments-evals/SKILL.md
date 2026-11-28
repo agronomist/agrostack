@@ -1,12 +1,12 @@
 ---
 name: 06-on-farm-experiments-evals
-description: Spatially explicit On-Farm Experimentation (OFE) strip-trial design, spatial autocorrelation (Moran's I), spherical variogram & ordinary kriging interpolation, Victor Sadras's Finlay-Wilkinson Phenotypic Plasticity Slope (b) & Environmental Crossover Yield (Y_crossover) across Córdoba management zones, Ken Giller's Smallholder Value-Cost Ratio (VCR >= 2.0-3.0) & Household Living-Income Viability Gate, and Bayesian return-on-investment (ROI) decision analysis skill for agrostack in strict SI units.
+description: Spatially explicit On-Farm Experimentation (OFE) strip-trial design, spatial autocorrelation (Moran's I), spherical variogram & ordinary kriging interpolation, Phenotypic Plasticity Slope (b) & Environmental Crossover Yield (Y_crossover) across management zones, Smallholder Value-Cost Ratio (VCR >= 2.0-3.0) & Household Living-Income Viability Gate, and Bayesian return-on-investment (ROI) decision analysis skill for agrostack in strict SI units.
 file_names:
   - references/spatial_ofe_and_bayesian_roi_methods.md
 ---
-# 06-on-farm-experiments-evals: Mirror Strip-Trials, Moran's I, Kriging, Sadras Plasticity, Giller Smallholder VCR & Bayesian ROI
+# 06-on-farm-experiments-evals: Mirror Strip-Trials, Moran's I, Kriging, Plasticity, Smallholder VCR & Bayesian ROI
 
-Use this skill whenever designing on-farm agronomic trials (fertilizer rates, GS31 floret-rescue splits, ISFM manure+NPK combinations, seed densities, biologicals, tillage regimes), analyzing spatially autocorrelated yield monitor data from strip trials, evaluating treatment-by-environment crossover across Córdoba management zones, or computing probabilistic return on investment (ROI) and smallholder household viability in strict SI units.
+Use this skill whenever designing on-farm agronomic trials (fertilizer rates, GS31 floret-rescue splits, ISFM manure+NPK combinations, seed densities, biologicals, tillage regimes), analyzing spatially autocorrelated yield monitor data from strip trials, evaluating treatment-by-environment crossover across management zones, or computing probabilistic return on investment (ROI) and smallholder household viability in strict SI units.
 
 ---
 
@@ -25,16 +25,16 @@ Agricultural fields exhibit strong spatial autocorrelation driven by catenary so
 
 ---
 
-## 2. Victor Sadras's Phenotypic Plasticity Slope ($b$) & Environmental Crossover Yield ($Y_{\text{crossover}}$)
+## 2. Phenotypic Plasticity Slope ($b$) & Environmental Crossover Yield ($Y_{\text{crossover}}$)
 
-A field-average treatment response $\overline{\Delta Y}$ hides critical treatment $\times$ zone interactions! Across replicate blocks spanning Córdoba's management zones (`ZONE_1_LOW_POTENTIAL` dry ridge / degraded outfield to `ZONE_3_HIGH_POTENTIAL` deep bottomland / fertile homefield), fit the **Finlay–Wilkinson / Sadras (2009, 2016) Reaction Norm**:
+A field-average treatment response $\overline{\Delta Y}$ hides critical treatment $\times$ zone interactions! Across replicate blocks spanning management zones (`ZONE_1_LOW_POTENTIAL` dry ridge / degraded outfield to `ZONE_3_HIGH_POTENTIAL` deep bottomland / fertile homefield), fit the **Reaction Norm**:
 
 $$Y_{\text{treated},k} = \alpha + b \cdot Y_{\text{control},k} \implies \Delta Y(Y_{\text{env}}) = \alpha + (b - 1) Y_{\text{env}}$$
 
 where $b$ is the **Phenotypic Plasticity Slope** of the treatment package:
 1. **Environmental Crossover Yield ($Y_{\text{crossover}}$, $\text{kg ha}^{-1}$)**:
    $$Y_{\text{crossover}} = \frac{-\alpha}{b - 1} \quad (\text{for } b \ne 1)$$
-   - In Córdoba zones where baseline yield $Y_{\text{env}} < Y_{\text{crossover}}$ (e.g., shallow/dry Zone 1 when $b > 1$), the high-input treatment **crosses over and produces LESS yield than the control** (due to Sadras & Angus post-anthesis haying-off or osmotic stress)!
+   - In zones where baseline yield $Y_{\text{env}} < Y_{\text{crossover}}$ (e.g., shallow/dry Zone 1 when $b > 1$), the high-input treatment **crosses over and produces LESS yield than the control** (due to post-anthesis haying-off or osmotic stress)!
 2. **Economic Break-Even Environment Yield ($Y_{\text{env,BE}}$, $\text{kg ha}^{-1}$)**:
    Given crop price $P_{\text{crop}}$ ($\text{currency kg}^{-1}$), marginal treatment cost $\Delta C$ ($\text{currency ha}^{-1}$), and break-even yield gain $\Delta Y_{\text{BE}} = \frac{\Delta C}{P_{\text{crop}}}$ ($\text{kg ha}^{-1}$):
    $$Y_{\text{env,BE}} = \frac{\Delta Y_{\text{BE}} - \alpha}{b - 1}$$
@@ -56,9 +56,9 @@ $$\tau_{\text{post}} = \frac{1}{\sigma_0^2} + \frac{n}{s_d^2}, \quad \sigma_{\te
 
 ---
 
-## 4. Ken Giller's Smallholder Value–Cost Ratio ($\text{VCR}$), Farm-Size & Living-Income Viability Gate
+## 4. Smallholder Value–Cost Ratio ($\text{VCR}$), Farm-Size & Living-Income Viability Gate
 
-On `smallholder` farms ($< 2\text{--}5\text{ ha}$, often $0.3\text{--}1.0\text{ ha}$ total cropped area), reporting a positive per-hectare return ($E[\text{NR}_{\text{ha}}] > 0$, or Value–Cost Ratio $\text{VCR} = 1.1$) is a classic agronomic trap (Tittonell & Giller 2013; Harris & Orr 2014; Giller et al. 2021):
+On `smallholder` farms ($< 2\text{--}5\text{ ha}$, often $0.3\text{--}1.0\text{ ha}$ total cropped area), reporting a positive per-hectare return ($E[\text{NR}_{\text{ha}}] > 0$, or Value–Cost Ratio $\text{VCR} = 1.1$) is a classic agronomic trap:
 
 1. **Value–Cost Ratio ($\text{VCR}$) Risk-Aversion Threshold**:
    $$\text{VCR} = \frac{P_{\text{crop}} \cdot \mu_{\text{post}}}{\Delta C} = \frac{\mu_{\text{post}}}{\Delta Y_{\text{BE}}}$$
@@ -77,5 +77,5 @@ On `smallholder` farms ($< 2\text{--}5\text{ ha}$, often $0.3\text{--}1.0\text{ 
 
 - **`GATE-OFE-1`**: Every strip-trial design must verify implement/harvester width compatibility and spatial balance ($|r(\text{treatment}, x)| < 0.25$).
 - **`GATE-OFE-2`**: Always report Moran's $I$ on OLS residuals and use mirror-paired block differences to remove spatial trend bias.
-- **`GATE-OFE-3`**: Always report the **Sadras Phenotypic Plasticity Slope ($b$)**, **Environmental Crossover Yield ($Y_{\text{crossover}}$)**, **Break-Even Yield ($\Delta Y_{\text{BE}}$)**, and **Bayesian $P(\text{Net Return} > 0)$** with 95% credible intervals.
-- **`GATE-OFE-4`**: When `farming_scale == "smallholder"`, enforce **Ken Giller's $\text{VCR} \ge 2.0$ ($\ge 3.0$ in semiarid AEZs)** and report **Whole-Farm Household Income Lift ($\Delta \text{Income}_{\text{household}} = E[\text{NR}_{\text{ha}}] \times A_{\text{farm, ha}}$)** plus **Return per Family Labor Day**.
+- **`GATE-OFE-3`**: Always report the **Phenotypic Plasticity Slope ($b$)**, **Environmental Crossover Yield ($Y_{\text{crossover}}$)**, **Break-Even Yield ($\Delta Y_{\text{BE}}$)**, and **Bayesian $P(\text{Net Return} > 0)$** with 95% credible intervals.
+- **`GATE-OFE-4`**: When `farming_scale == "smallholder"`, enforce **$\text{VCR} \ge 2.0$ ($\ge 3.0$ in semiarid AEZs)** and report **Whole-Farm Household Income Lift ($\Delta \text{Income}_{\text{household}} = E[\text{NR}_{\text{ha}}] \times A_{\text{farm, ha}}$)** plus **Return per Family Labor Day**.

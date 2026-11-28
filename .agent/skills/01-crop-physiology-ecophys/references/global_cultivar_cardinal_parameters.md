@@ -1,4 +1,4 @@
-# Global Crop Cardinal Temperatures, Sadras Boundary-Line $WUE_b$ & Slafer Fruiting Efficiency Reference (SI Units)
+# Global Crop Cardinal Temperatures, Boundary-Line $WUE_b$ & Fruiting Efficiency Reference (SI Units)
 
 ## 1. Wang-Engel Cardinal Temperatures, RUE & Medlyn VPD Parameters
 
@@ -18,9 +18,9 @@
 
 ---
 
-## 2. Sadras–Angus Boundary-Line $WUE_b$ & Slafer Phasic / Fruiting Efficiency Parameters
+## 2. Boundary-Line $WUE_b$ & Phasic / Fruiting Efficiency Parameters
 
-| Crop Species | Critical Window for $GN$ ($\text{TS--An}$) | Sadras $TE_{\text{ref}}$ ($\text{kg ha}^{-1}\text{ mm}^{-1}$) | Typical $E_{\text{loss}}$ ($\text{mm}$) | Slafer Spike/Ear Partitioning $\text{SPI}$ | Fruiting Efficiency $\text{FE}$ ($\text{grains g}^{-1}\;\text{SDW}_a$) | Proximal $GW_{\text{F1/F2}}$ ($\text{mg}$) | Distal $GW_{\text{F3/F4}}$ ($\text{mg}$) | Booting Carpel $T_{\text{opt}}$ ($^\circ\text{C}$) |
+| Crop Species | Critical Window for $GN$ ($\text{TS--An}$) | $TE_{\text{ref}}$ ($\text{kg ha}^{-1}\text{ mm}^{-1}$) | Typical $E_{\text{loss}}$ ($\text{mm}$) | Spike/Ear Partitioning $\text{SPI}$ | Fruiting Efficiency $\text{FE}$ ($\text{grains g}^{-1}\;\text{SDW}_a$) | Proximal $GW_{\text{F1/F2}}$ ($\text{mg}$) | Distal $GW_{\text{F3/F4}}$ ($\text{mg}$) | Booting Carpel $T_{\text{opt}}$ ($^\circ\text{C}$) |
 |---|---|---|---|---|---|---|---|---|
 | Wheat (*Triticum aestivum*) | $-300$ to $+100^\circ\text{C d}$ from anthesis (GS31–GS65) | $22.0$ | $70\text{--}100$ | $0.28\text{--}0.35$ | $85\text{--}115$ | $45.5$ | $31.0$ | $17.0$ |
 | Barley (*Hordeum vulgare*) | $-280$ to $+80^\circ\text{C d}$ from heading (GS31–GS59) | $24.0$ | $65\text{--}95$ | $0.30\text{--}0.36$ | $75\text{--}100$ | $48.0$ | $34.0$ | $16.5$ |
