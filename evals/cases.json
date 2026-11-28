@@ -179,6 +179,16 @@
   }
  },
  {
+  "id": "n-use",
+  "kind": "standard",
+  "prompt": "A field received 180 kg N/ha as fertilizer and 30 kg N/ha as manure in one year; count no other inputs. It yielded 9000 kg/ha of grain at 1.3% N on the same moisture basis, and only grain was removed. Give N output (kg/ha), N use efficiency as output over input (a fraction), and N surplus (kg/ha).",
+  "expect": {
+   "n_output_kg_ha": 117.0,
+   "nue": 0.5571,
+   "surplus_kg_ha": 93.0
+  }
+ },
+ {
   "id": "colwell",
   "kind": "repo",
   "prompt": "Australian soil: Colwell P 34 mg/kg, PBI 140. Estimate Olsen P (mg/kg).",

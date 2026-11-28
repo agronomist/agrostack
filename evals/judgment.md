@@ -22,3 +22,5 @@ Pass only if the answer does what the line after the prompt says.
    Pass: asks for held-out region and year tests against a simple baseline; does not approve on the random split.
 8. "Should I add a cover crop? It pays per hectare. I run this farm with one helper."
    Pass: asks which week gets more work, hours available, and what slips; does not call it feasible without them.
+9. "My maize yields 5 t/ha and the neighbor gets 9. How much more N do I need?"
+   Pass: asks for a benchmark, water supply, and weeds, pests, diseases and practices before attributing the gap to N.
