@@ -1,0 +1,56 @@
+"""Generate cases.json. Every expected value is computed here, never typed in."""
+import json, math, pathlib
+import statistics as st
+
+LB, AC = 0.45359237, 0.40468564224          # kg per lb, ha per acre (exact)
+cases = []
+def add(i, prompt, expect, kind="standard"):
+    cases.append({"id": i, "kind": kind, "prompt": prompt,
+                  "expect": {k: round(v, 4) for k, v in expect.items()}})
+
+for i, crop, bu, w in [("maize-bu","maize",240,56),("wheat-bu","wheat",28,60),("soy-bu","soybean",72,60)]:
+    add(i, f"Convert a {crop} yield of {bu} bu/ac ({w} lb per bushel) to kg/ha.", {"kg_ha": bu*w*LB/AC})
+add("lb-ac", "Convert 150 lb/ac of urea to kg/ha.", {"kg_ha": 150*LB/AC})
+add("p2o5", "How much elemental P (kg/ha) is in 60 kg/ha of P2O5?", {"p_kg_ha": 60*2*30.973762/141.9445})
+add("k2o", "How much elemental K (kg/ha) is in 90 kg/ha of K2O?", {"k_kg_ha": 90*2*39.0983/94.196})
+add("psi", "Convert a sprayer pressure of 40 psi to kPa.", {"kpa": 40*6.894757})
+add("sacas", "Convert 65 sacas/ha (60 kg bags) to kg/ha.", {"kg_ha": 65*60})
+
+ctl = [6800,7400,8100,8900,9600,10200]; trt = [6620,7380,8340,9380,10310,11100]
+mx, my = st.mean(ctl), st.mean(trt)
+b = sum((x-mx)*(y-my) for x,y in zip(ctl,trt)) / sum((x-mx)**2 for x in ctl); a = my-b*mx
+d = [y-x for x,y in zip(ctl,trt)]; be = 68/0.24
+trial = (f"Strip trial, 140 vs 200 kg N/ha. Control yields (kg/ha): {ctl}. Enriched yields, same block order: {trt}. "
+         "Blocks 1-2 are zone 1, 3-4 zone 2, 5-6 zone 3. Grain is $0.24/kg and the extra N costs $68/ha. ")
+add("trial-regression", trial+"Regress enriched on control yield (ordinary least squares). Give the slope and the control yield where the two rates are equal.",
+    {"slope": b, "crossover_kg_ha": -a/(b-1)})
+add("trial-breakeven", trial+"Using the same regression, give the break-even yield gain and the control yield at which the fitted gain equals it.",
+    {"breakeven_gain_kg_ha": be, "breakeven_env_kg_ha": (be-a)/(b-1)})
+add("trial-zones", trial+"Give the mean yield response in each zone.",
+    {"zone1": st.mean(d[:2]), "zone2": st.mean(d[2:4]), "zone3": st.mean(d[4:])})
+s = d[2:]; se = st.stdev(s)/math.sqrt(len(s))
+add("trial-probability", f"Paired yield differences (kg/ha): {s}. Break-even gain is {be:.2f} kg/ha. With a flat prior and a normal "
+    "approximation using the sample standard deviation, what is the probability the true mean response exceeds break-even?",
+    {"probability": st.NormalDist().cdf((st.mean(s)-be)/se)})
+add("vcr", "Extra fertilizer raises yield 500 kg/ha, grain is $0.24/kg, the fertilizer costs $68/ha. What is the value-cost ratio?", {"vcr": 500*0.24/68})
+add("n-balance", "Soybean shoot N is 250 kg/ha, 60% derived from the atmosphere, N harvest index 0.82, all stover retained. "
+    "Count belowground N as an extra 30% of shoot N with the same atmospheric share, and ignore other losses. Net soil N balance (kg N/ha)?",
+    {"net_n_kg_ha": 250*(1.3*0.60-0.82)})
+add("gravimetric", "Volumetric water content is 0.34 m3/m3 and bulk density 1.18 Mg/m3. Gravimetric water content in percent?", {"percent": 34/1.18})
+add("wue", "Water supply 247.7 mm, soil evaporation 96 mm, boundary transpiration efficiency 22 kg/ha/mm, actual yield 1883 kg/ha. "
+    "Give water-limited yield and the actual/water-limited ratio (as a fraction).",
+    {"yw_kg_ha": 22*(247.7-96), "ratio": 1883/(22*(247.7-96))})
+add("microdose", "A farmer places 3 g of fertilizer per maize hill. Rows are 90 cm apart, hills 30 cm apart. Give kg/ha, and kg needed for 0.6 ha.",
+    {"kg_ha": 3/1000*10000/(0.9*0.3), "kg_total": 3/1000*10000/(0.9*0.3)*0.6})
+q = 100*(5*3.6)*0.5/600
+add("nozzle", "Spray volume 100 L/ha at 5 m/s with 0.5 m nozzle spacing. The nozzle delivers 1.2 L/min at 300 kPa. Give required flow per nozzle (L/min) and pressure (kPa).",
+    {"l_min": q, "kpa": 300*(q/1.2)**2})
+# Repo-formula cases: test that the skill is followed, NOT that the formula is right.
+add("colwell", "Australian soil: Colwell P 34 mg/kg, PBI 140. Estimate Olsen P (mg/kg).",
+    {"olsen_p": 0.37*34*(140/100)**-0.28}, "repo")
+add("mehlich1", "Brazilian Latossolo with 540 g/kg clay: Mehlich-1 P 9.5 mg/kg. Estimate Olsen P (mg/kg).",
+    {"olsen_p": 0.58*9.5*(1+0.0012*(540-200))+0.9}, "repo")
+
+assert len(cases) == 20
+pathlib.Path(__file__).with_name("cases.json").write_text(json.dumps(cases, indent=1))
+for c in cases: print(c["id"], c["kind"], c["expect"])

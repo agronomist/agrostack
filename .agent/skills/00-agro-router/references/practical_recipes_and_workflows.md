@@ -37,7 +37,7 @@ Seasonal rain is ~750 mm. Cattle graze 70% of the dry maize stover in the dry se
    - Applies the **`NUANCES` Residue-to-Kraal Loop**: since cattle graze $70\%$ of stover, routes the recovered kraal manure ($2.0\text{ Mg ha}^{-1}$) + agricultural lime into the Outfield planting holes.
    - Evaluates **Mechanistic $\text{BNF}$**: warns that on the Outfield ($\text{Olsen-P} = 3.3\text{ mg kg}^{-1}, \text{pH} = 4.7$), legume $\%\text{Ndfa}$ would collapse below $22\%$ without banded P + lime + inoculant, and recommends dual-purpose leafy cowpea/groundnut/pigeonpea ($\text{NHI} \le 0.55$) over high-$\text{NHI}$ grain soybean so net soil N credit $\Delta N_{\text{legume}} > 0$.
 3. **`06-on-farm-experiments-evals` & `07-tailgate-advisor`**:
-   - Enforces **Giller's $\text{VCR} \ge 2.0$ & $\$45$ Cash Ceiling**: prescribes **1 metal crown bottle-cap ($3\text{ g}$) of NPK per planting hill** ($\sim 25\text{ kg ha}^{-1}$, $\text{VCR} \approx 4.2$), reports whole-farm household net income on the $0.6\text{ ha}$ holding, and outputs the **Thumbnail Nodule Blood-Pink Slice Check**.
+   - Enforces **Giller's $\text{VCR} \ge 2.0$ & $\$45$ Cash Ceiling**: prescribes **1 metal crown bottle-cap ($3\text{ g}$) of NPK per planting hill** (kg ha$^{-1}$ depends on spacing: at $90 \times 30$ cm, $3$ g per hill $= 111\text{ kg ha}^{-1}$; check cash cost for the dosed area and recompute VCR), reports whole-farm household net income on the $0.6\text{ ha}$ holding, and outputs the **Thumbnail Nodule Blood-Pink Slice Check**.
 
 ---
 
@@ -94,6 +94,6 @@ Grain price is $0.24/kg and the extra 60 kg N/ha costs $68/ha. Where should we a
 **What `agrostack` does automatically**:
 1. **`06-on-farm-experiments-evals`**:
    - Computes break-even yield gain $\Delta Y_{\text{BE}} = \frac{68}{0.24} = +283.3\text{ kg ha}^{-1}$.
-   - Fits **Victor Sadras's Finlay–Wilkinson Reaction Norm ($Y_{\text{treated}} = \alpha + b \cdot Y_{\text{control}}$)**: finds plasticity slope **$b = 1.325$** and **Environmental Crossover Yield $Y_{\text{crossover}} = 7,438\text{ kg ha}^{-1}$** (and **Economic Break-Even Environment Yield $Y_{\text{env,BE}} = 8,310\text{ kg ha}^{-1}$**).
-   - Proves that on **Zone 1 ($<7,438\text{ kg ha}^{-1}$)**, the extra $60\text{ kg N ha}^{-1}$ actually **lost $-180\text{ kg ha}^{-1}$** (haying-off!), whereas on **Zone 3 ($>8,310\text{ kg ha}^{-1}$)** it gained $+805\text{ kg ha}^{-1}$ ($P(\text{Net Return} > 0) = 0.96$).
-   - Emits a zone-specific VRA prescription that adopts $200\text{ kg N ha}^{-1}$ in Zone 3, keeps $140\text{ kg N ha}^{-1}$ in lower Zone 2, and cuts below $140\text{ kg N ha}^{-1}$ on the Zone 1 ridge!
+   - Fits **Victor Sadras's Finlay–Wilkinson Reaction Norm ($Y_{\text{treated}} = \alpha + b \cdot Y_{\text{control}}$)**: finds plasticity slope **$b = 1.321$** and **Environmental Crossover Yield $Y_{\text{crossover}} = 7,394\text{ kg ha}^{-1}$** (and **Economic Break-Even Environment Yield $Y_{\text{env,BE}} = 8,277\text{ kg ha}^{-1}$**).
+   - Proves that on **Zone 1 ($<7,394\text{ kg ha}^{-1}$)**, the extra $60\text{ kg N ha}^{-1}$ averaged **$-100\text{ kg ha}^{-1}$** (blocks: $-180$ and $-20$; two blocks cannot establish haying-off), whereas on **Zone 3 ($>8,277\text{ kg ha}^{-1}$)** it gained $+805\text{ kg ha}^{-1}$ ($P(\text{Net Return} > 0) = 0.96$).
+   - Emits a zone-specific VRA prescription that adopts $200\text{ kg N ha}^{-1}$ in Zone 3, keeps $140\text{ kg N ha}^{-1}$ in lower Zone 2, and flags lower rates on the Zone 1 ridge for testing, since nothing below $140\text{ kg N ha}^{-1}$ was trialled.

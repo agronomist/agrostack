@@ -33,3 +33,4 @@ decisions.tsv
 agrostack/
 agronomist/
 upload/
+evals/results.jsonl

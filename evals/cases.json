@@ -1,0 +1,169 @@
+[
+ {
+  "id": "maize-bu",
+  "kind": "standard",
+  "prompt": "Convert a maize yield of 240 bu/ac (56 lb per bushel) to kg/ha.",
+  "expect": {
+   "kg_ha": 15064.2395
+  }
+ },
+ {
+  "id": "wheat-bu",
+  "kind": "standard",
+  "prompt": "Convert a wheat yield of 28 bu/ac (60 lb per bushel) to kg/ha.",
+  "expect": {
+   "kg_ha": 1883.0299
+  }
+ },
+ {
+  "id": "soy-bu",
+  "kind": "standard",
+  "prompt": "Convert a soybean yield of 72 bu/ac (60 lb per bushel) to kg/ha.",
+  "expect": {
+   "kg_ha": 4842.077
+  }
+ },
+ {
+  "id": "lb-ac",
+  "kind": "standard",
+  "prompt": "Convert 150 lb/ac of urea to kg/ha.",
+  "expect": {
+   "kg_ha": 168.1277
+  }
+ },
+ {
+  "id": "p2o5",
+  "kind": "standard",
+  "prompt": "How much elemental P (kg/ha) is in 60 kg/ha of P2O5?",
+  "expect": {
+   "p_kg_ha": 26.1852
+  }
+ },
+ {
+  "id": "k2o",
+  "kind": "standard",
+  "prompt": "How much elemental K (kg/ha) is in 90 kg/ha of K2O?",
+  "expect": {
+   "k_kg_ha": 74.7133
+  }
+ },
+ {
+  "id": "psi",
+  "kind": "standard",
+  "prompt": "Convert a sprayer pressure of 40 psi to kPa.",
+  "expect": {
+   "kpa": 275.7903
+  }
+ },
+ {
+  "id": "sacas",
+  "kind": "standard",
+  "prompt": "Convert 65 sacas/ha (60 kg bags) to kg/ha.",
+  "expect": {
+   "kg_ha": 3900
+  }
+ },
+ {
+  "id": "trial-regression",
+  "kind": "standard",
+  "prompt": "Strip trial, 140 vs 200 kg N/ha. Control yields (kg/ha): [6800, 7400, 8100, 8900, 9600, 10200]. Enriched yields, same block order: [6620, 7380, 8340, 9380, 10310, 11100]. Blocks 1-2 are zone 1, 3-4 zone 2, 5-6 zone 3. Grain is $0.24/kg and the extra N costs $68/ha. Regress enriched on control yield (ordinary least squares). Give the slope and the control yield where the two rates are equal.",
+  "expect": {
+   "slope": 1.321,
+   "crossover_kg_ha": 7394.1133
+  }
+ },
+ {
+  "id": "trial-breakeven",
+  "kind": "standard",
+  "prompt": "Strip trial, 140 vs 200 kg N/ha. Control yields (kg/ha): [6800, 7400, 8100, 8900, 9600, 10200]. Enriched yields, same block order: [6620, 7380, 8340, 9380, 10310, 11100]. Blocks 1-2 are zone 1, 3-4 zone 2, 5-6 zone 3. Grain is $0.24/kg and the extra N costs $68/ha. Using the same regression, give the break-even yield gain and the control yield at which the fitted gain equals it.",
+  "expect": {
+   "breakeven_gain_kg_ha": 283.3333,
+   "breakeven_env_kg_ha": 8276.7459
+  }
+ },
+ {
+  "id": "trial-zones",
+  "kind": "standard",
+  "prompt": "Strip trial, 140 vs 200 kg N/ha. Control yields (kg/ha): [6800, 7400, 8100, 8900, 9600, 10200]. Enriched yields, same block order: [6620, 7380, 8340, 9380, 10310, 11100]. Blocks 1-2 are zone 1, 3-4 zone 2, 5-6 zone 3. Grain is $0.24/kg and the extra N costs $68/ha. Give the mean yield response in each zone.",
+  "expect": {
+   "zone1": -100,
+   "zone2": 360,
+   "zone3": 805
+  }
+ },
+ {
+  "id": "trial-probability",
+  "kind": "standard",
+  "prompt": "Paired yield differences (kg/ha): [240, 480, 710, 900]. Break-even gain is 283.33 kg/ha. With a flat prior and a normal approximation using the sample standard deviation, what is the probability the true mean response exceeds break-even?",
+  "expect": {
+   "probability": 0.9819
+  }
+ },
+ {
+  "id": "vcr",
+  "kind": "standard",
+  "prompt": "Extra fertilizer raises yield 500 kg/ha, grain is $0.24/kg, the fertilizer costs $68/ha. What is the value-cost ratio?",
+  "expect": {
+   "vcr": 1.7647
+  }
+ },
+ {
+  "id": "n-balance",
+  "kind": "standard",
+  "prompt": "Soybean shoot N is 250 kg/ha, 60% derived from the atmosphere, N harvest index 0.82, all stover retained. Count belowground N as an extra 30% of shoot N with the same atmospheric share, and ignore other losses. Net soil N balance (kg N/ha)?",
+  "expect": {
+   "net_n_kg_ha": -10.0
+  }
+ },
+ {
+  "id": "gravimetric",
+  "kind": "standard",
+  "prompt": "Volumetric water content is 0.34 m3/m3 and bulk density 1.18 Mg/m3. Gravimetric water content in percent?",
+  "expect": {
+   "percent": 28.8136
+  }
+ },
+ {
+  "id": "wue",
+  "kind": "standard",
+  "prompt": "Water supply 247.7 mm, soil evaporation 96 mm, boundary transpiration efficiency 22 kg/ha/mm, actual yield 1883 kg/ha. Give water-limited yield and the actual/water-limited ratio (as a fraction).",
+  "expect": {
+   "yw_kg_ha": 3337.4,
+   "ratio": 0.5642
+  }
+ },
+ {
+  "id": "microdose",
+  "kind": "standard",
+  "prompt": "A farmer places 3 g of fertilizer per maize hill. Rows are 90 cm apart, hills 30 cm apart. Give kg/ha, and kg needed for 0.6 ha.",
+  "expect": {
+   "kg_ha": 111.1111,
+   "kg_total": 66.6667
+  }
+ },
+ {
+  "id": "nozzle",
+  "kind": "standard",
+  "prompt": "Spray volume 100 L/ha at 5 m/s with 0.5 m nozzle spacing. The nozzle delivers 1.2 L/min at 300 kPa. Give required flow per nozzle (L/min) and pressure (kPa).",
+  "expect": {
+   "l_min": 1.5,
+   "kpa": 468.75
+  }
+ },
+ {
+  "id": "colwell",
+  "kind": "repo",
+  "prompt": "Australian soil: Colwell P 34 mg/kg, PBI 140. Estimate Olsen P (mg/kg).",
+  "expect": {
+   "olsen_p": 11.4489
+  }
+ },
+ {
+  "id": "mehlich1",
+  "kind": "repo",
+  "prompt": "Brazilian Latossolo with 540 g/kg clay: Mehlich-1 P 9.5 mg/kg. Estimate Olsen P (mg/kg).",
+  "expect": {
+   "olsen_p": 8.6581
+  }
+ }
+]
