@@ -1,12 +1,12 @@
 ---
 name: 02-soil-biogeochem-nutrition
-description: Soil biogeochemistry, carbon saturation, multi-nutrient stoichiometry, Ken Cassman's Exploitable Yield Ceiling (Y_E = 0.80-0.85 * Y_w) & decomposed NUE (AE_N = RE_N * PE_N), Victor Sadras's Water-Nitrogen Co-Limitation (C_WN), and Gustavo Slafer's GS30/GS31 Floret-Rescue Phasic N Split skill for agrostack in strict SI units.
+description: Soil biogeochemistry, carbon saturation, multi-nutrient stoichiometry, Ken Cassman's Exploitable Yield Ceiling (Y_E = 0.80-0.85 * Y_w) & decomposed NUE (AE_N = RE_N * PE_N), Ken Giller's ISFM non-responsive soil rehabilitation, NUANCES crop-residue/livestock mass balance & mechanistic Biological Nitrogen Fixation (BNF %Ndfa vs NHI), Victor Sadras's Water-Nitrogen Co-Limitation (C_WN), and Gustavo Slafer's GS30/GS31 Floret-Rescue Phasic N Split skill for agrostack in strict SI units.
 file_names:
   - references/wrb_pedotransfer_and_quefts_priors.md
 ---
-# 02-soil-biogeochem-nutrition: MAOM/POM Saturation, RothC, QUEFTS, Cassman NUE & Slafer/Sadras N Timing
+# 02-soil-biogeochem-nutrition: MAOM/POM, RothC, QUEFTS, Cassman NUE, Giller ISFM/BNF & Slafer/Sadras N Timing
 
-Use this skill for all soil carbon modeling, WRB horizon interpretation, chemical extractant harmonization (Olsen, Bray-1/2, Mehlich-1/3, Resin-IAC, Colwell+PBI, CAL), Ken Cassman's Ecological Intensification & Nitrogen Use Efficiency ($\text{AE}_N = \text{RE}_N \times \text{PE}_N$), allometric plant nitrogen diagnosis, and quantitative nutrient recommendations in strict SI units.
+Use this skill for all soil carbon modeling, WRB horizon interpretation, chemical extractant harmonization (Olsen, Bray-1/2, Mehlich-1/3, Resin-IAC, Colwell+PBI, CAL), Ken Cassman's Ecological Intensification & Nitrogen Use Efficiency ($\text{AE}_N = \text{RE}_N \times \text{PE}_N$), Ken Giller's Integrated Soil Fertility Management (ISFM), Biological Nitrogen Fixation ($\text{BNF}$), and crop-livestock residue trade-offs (`NUANCES`), and quantitative nutrient recommendations in strict SI units.
 
 ---
 
@@ -21,68 +21,76 @@ Total Soil Organic Carbon ($\text{SOC}$, $\text{g kg}^{-1}$) is physically split
 
 ---
 
-## 2. RothC-26.3 Five-Pool First-Order Turnover Kinetics
+## 2. RothC-26.3 Five-Pool Turnover & Ken Giller's `NUANCES` Residue Mass-Balance Gate
 
-Active topsoil SOC stock ($\text{Mg C ha}^{-1} = \text{SOC}_{\text{g/kg}} \times d_{\text{m}} \times \rho_b \times 10$) decomposes across four active pools plus one inert pool:
-1. **DPM** (Decomposable Plant Material, $k_{\text{DPM}} = 10.0\,\text{yr}^{-1}$)
-2. **RPM** (Resistant Plant Material, $k_{\text{RPM}} = 0.3\,\text{yr}^{-1}$; agricultural crops enter at $\text{DPM}/\text{RPM} = 1.44$, i.e., $59\%$ DPM, $41\%$ RPM)
-3. **BIO** (Microbial Biomass, $k_{\text{BIO}} = 0.66\,\text{yr}^{-1}$)
-4. **HUM** (Humified Organic Matter, $k_{\text{HUM}} = 0.02\,\text{yr}^{-1}$)
-5. **IOM** (Inert Organic Matter, Falloon et al. 1998: $\text{IOM} = 0.049 \times \text{SOC}_{\text{Mg/ha}}^{1.139}$)
+### A. Strict Stoichiometric Residue Ceiling & Livestock/Termite Off-Take (Giller et al. 2009, 2021)
+Never invent an arbitrary $3\text{--}5\text{ Mg C ha}^{-1}\text{ yr}^{-1}$ surface mulch input in RothC! On low-yielding or mixed crop-livestock farms, crop stover is scarce and faces competing demands for livestock fodder, communal dry-season grazing, fuel, and termite consumption (**Ken Giller's "Heretics' View" of Conservation Agriculture**):
+1. **Maximum In-Situ Crop Residue Carbon Input ($C_{\text{residue, max}}$, $\text{Mg C ha}^{-1}\text{ yr}^{-1}$)**:
+   $$C_{\text{residue, max}} = 0.45 \times \left(\frac{Y_{\text{grain, kg/ha}}}{1000}\right) \times \left(\frac{1 - \text{HI}}{\text{HI}}\right) \times \left(1 - f_{\text{livestock\_fodder}} - f_{\text{fuel/termite}}\right)$$
+2. **The Kraal/Boma Manure Loop**: When crop stover is fed to livestock ($f_{\text{livestock\_fodder}} > 0$), up to $35\text{--}45\%$ of ingested carbon (enriched in humified RPM/HUM and concentrated P/K/Ca/Mg) can be returned as **kraal/farmyard manure ($C_{\text{manure}}$, $\text{Mg C ha}^{-1}$)**, prioritized to rehabilitate degraded outfields.
 
-First-order monthly decay of each active pool $Y_i$:
-$$\Delta Y_i = Y_i \left(1 - \exp(-k_i \cdot a(T) \cdot b(\text{SMD}) \cdot c \cdot \Delta t)\right), \quad a(T) = \frac{47.91}{1 + \exp\left(\frac{106.06}{T + 18.27}\right)}$$
-Clay-dependent partitioning between evolved $\text{CO}_2$ and retained $(\text{BIO} + \text{HUM})$ ($46\%$ BIO, $54\%$ HUM):
-$$x = \frac{\text{CO}_2}{\text{BIO} + \text{HUM}} = 1.67 \left(1.85 + 1.60 \exp(-0.0786 \times \%\,\text{clay})\right), \quad f_{\text{retained}} = \frac{1}{1 + x}$$
+### B. RothC-26.3 Five-Pool First-Order Kinetics
+Active topsoil SOC stock ($\text{Mg C ha}^{-1} = \text{SOC}_{\text{g/kg}} \times d_{\text{m}} \times \rho_b \times 10$) decomposes across **DPM** ($k = 10.0\,\text{yr}^{-1}$), **RPM** ($k = 0.3\,\text{yr}^{-1}$), **BIO** ($k = 0.66\,\text{yr}^{-1}$), **HUM** ($k = 0.02\,\text{yr}^{-1}$), and inert **IOM** ($\text{IOM} = 0.049 \times \text{SOC}_{\text{Mg/ha}}^{1.139}$):
+$$\Delta Y_i = Y_i \left(1 - \exp(-k_i \cdot a(T) \cdot b(\text{SMD}) \cdot c \cdot \Delta t)\right), \quad x = \frac{\text{CO}_2}{\text{BIO} + \text{HUM}} = 1.67 \left(1.85 + 1.60 \exp(-0.0786 \times \%\,\text{clay})\right)$$
 
 ---
 
-## 3. Ken Cassman's Exploitable Yield Ceiling ($Y_E$), Labile $S_N$ Synchrony & Decomposed $\text{NUE}$
+## 3. Ken Giller's Within-Farm Soil Fertility Gradients, Non-Responsive Soils & ISFM Rehabilitation Gate
 
-### A. The $80\text{--}85\%$ Exploitable Yield Ceiling ($Y_E$, Cassman 1999; van Ittersum, Cassman et al. 2013)
-Never set fertilizer target yield $Y_{\text{target}}$ to $95\text{--}100\%$ of water-limited yield potential $Y_w$ (or irrigated $Y_p$). On the flat upper tail of the yield-response curve ($>85\%\,Y_w$), diminishing physiological returns cause marginal recovery efficiency ($\text{RE}_N$) to collapse while $\text{NO}_3^-$ leaching and $\text{N}_2\text{O}$ emissions surge.
-- Enforce **Cassman's Exploitable Yield Ceiling**:
-  $$Y_E = \begin{cases} 0.85 \times Y_p & \text{in precision-irrigated systems with Tier 3 in-season sensing} \\ 0.80 \times Y_w & \text{in rainfed systems} \end{cases}$$
-  Always bound QUEFTS target yield at $Y_{\text{target}} \le Y_E$.
-
-### B. Labile Pool ($S_N$) Synchrony vs. Bulk SOC (Cassman, Dobermann & Walters 1996, 2002)
-Total bulk $\text{SOC}$ correlates poorly with indigenous N supply ($S_N$) because stable $\text{MAOM-C}$ mineralizes too slowly to feed peak crop demand. Partition indigenous N supply into:
-$$S_N \, (\text{kg N ha}^{-1}) = \underbrace{3.2 \cdot f_N(\text{pH}) \cdot \text{MAOM-C}_{\text{g/kg}}}_{\text{Basal slow humic N}} + \underbrace{14.5 \cdot a(T) \cdot b(\text{SMD}) \cdot \text{POM-C}_{\text{g/kg}}}_{\text{Fast labile POM + BIO N flush}} + N_{\text{legume/manure credit}} + N_{\text{irrigation }\text{NO}_3^-}$$
-
-### C. Cassman's Multiplicative Decomposition of Agronomic Efficiency ($\text{AE}_N = \text{RE}_N \times \text{PE}_N$)
-Never treat fertilizer N recovery ($\text{RE}_N$) as a static soil constant. Decompose Nitrogen Use Efficiency into:
-$$\text{AE}_N \, \left(\frac{\text{kg }\Delta\text{grain}}{\text{kg N applied}}\right) = \underbrace{\frac{U_{+N} - U_{0N}}{F_N}}_{\text{Recovery Efficiency } (\text{RE}_N)} \times \underbrace{\frac{Y_{+N} - Y_{0N}}{U_{+N} - U_{0N}}}_{\text{Physiological Efficiency } (\text{PE}_N)}, \quad \text{PFP}_N = \frac{Y_{+N}}{F_N}$$
-- **$\text{RE}_N$ (Recovery Efficiency, target $0.55\text{--}0.75$ vs. global single-pass average $0.35$)**: Governed by **synchrony** between N application timing and rapid crop N uptake ($\text{GS31}$ in cereals; $\text{V6--V10}$ in maize; panicle initiation in rice). Splitting N into the rapid uptake window raises $\text{RE}_N$ by $+0.15\text{ to }+0.22$, reducing required fertilizer dose $F_N$ for the same crop uptake!
-- **$\text{PE}_N$ (Physiological Efficiency, target $45\text{--}60\text{ kg grain kg}^{-1}\text{ N}$ in cereals)**: Governed by post-anthesis sink capacity ($GN$), Hall's stay-green $\text{SLN}$ duration, and the absence of heat/water stress.
+Smallholder and mixed farms exhibit sharp within-farm fertility gradients created by decades of nutrient transfer toward the homestead (Zingore, Murwira, Delve & Giller 2007; Tittonell & Giller 2013; Vanlauwe, Giller et al. 2010, 2015):
+1. **Classify Every Field into Giller's Three Responsiveness Archetypes**:
+   - **Type 1 — Fertile Homefield (Infield)**: High $\text{SOC}$ ($> 15\text{ g kg}^{-1}$), Olsen-P $> 15\text{ mg kg}^{-1}$; requires only maintenance nutrient replacement.
+   - **Type 2 — Responsive Mid-Field**: $\text{SOC}$ above critical threshold ($\ge 7\text{ g kg}^{-1}$ on sandy soils; $\ge 11\text{ g kg}^{-1}$ on clayey soils), $\text{Al}^{3+}\text{ sat} < 20\%$; delivers high Agronomic Efficiency ($\text{AE}_N \ge 20\text{ kg grain kg}^{-1}\text{ N}$).
+   - **Type 3 — Non-Responsive Degraded Outfield ("Poverty-Trap Soil")**:
+     Triggered whenever $\text{SOC}_{\text{g/kg}} < 0.008 \cdot \text{clay}_{\text{g/kg}} + 4.5$, or $\text{Al}^{3+}\text{ saturation} > 30\%$, or $\text{pH}_{\text{H}_2\text{O}} < 4.9$, or severe $\text{Zn}/\text{B}/\text{Mo}$ deficiency or surface crusting exists.
+2. **Giller & Vanlauwe's ISFM Rehabilitation Gate**:
+   - On a **Type 3 Non-Responsive Outfield**, applying standard broadcast mineral NPK alone produces $\text{AE}_N < 8\text{ kg grain kg}^{-1}\text{ N}$ and negative financial return!
+   - **Mandatory ISFM Prescription**: Block high-rate mineral N until combined with:
+     1. **In-furrow / planting-hill organic manure or compost ($1.5\text{--}3.0\text{ Mg dry matter ha}^{-1}$)** to restore microbial buffering, water infiltration, and micronutrients.
+     2. **Targeted liming** to drop $\text{Al}^{3+}\text{ saturation} < 15\%$.
+     3. **P-fertilized, inoculated grain or dual-purpose legumes** (pigeonpea, cowpea, groundnut, promiscuous/inoculated soybean).
 
 ---
 
-## 4. QUEFTS Coupled N-P-K Stoichiometry (Janssen et al. 1990; Sattari et al. 2014)
+## 4. Ken Giller's Mechanistic Biological Nitrogen Fixation ($\text{BNF}$) & Net Soil N Credit (Giller 2001; N2Africa)
 
-1. **Harmonize Extractants**: Convert lab $P$ and $K$ to **Olsen-P ($\text{mg kg}^{-1}$)** and **1 M $\text{NH}_4\text{OAc}$-K ($\text{mg kg}^{-1}$)** per [`00-agro-router/references/si_units_and_wrb_taxonomy_adapters.md`](../00-agro-router/references/si_units_and_wrb_taxonomy_adapters.md).
-2. **Indigenous P & K Supply ($S_P, S_K$ in $\text{kg ha}^{-1}$)**:
-   $$S_P = 0.35 \cdot f_P(\text{pH}) \cdot \text{SOC}_{\text{g/kg}} + 0.50 \cdot P_{\text{Olsen}}, \quad S_K = \frac{400 \cdot f_K(\text{pH}) \cdot K_{\text{cmol/kg}}}{2.0 + 0.9 \cdot \text{SOC}_{\text{g/kg}}}$$
-3. **Balanced Crop Uptake & WRB Recovery ($r_N = \text{RE}_N, r_P, r_K$)**:
-   - At $Y_{\text{target}} \le Y_E$, compute internal efficiency $\text{IE}_i = a_i + \left(0.50 - 0.22 \frac{Y_{\text{target}}}{Y_w}\right)(d_i - a_i)$ from [`references/wrb_pedotransfer_and_quefts_priors.md`](references/wrb_pedotransfer_and_quefts_priors.md).
-   - Required crop uptake: $U_i = \frac{Y_{\text{target}}}{\text{IE}_i}$ ($\text{kg ha}^{-1}$) $\implies \text{Rate}_i = \max\left(0, \; \frac{U_i - S_i}{r_i}\right)$.
+Never assume legumes automatically fix $75\%$ of their N demand or always leave positive N in the soil! Compute symbiotic $\text{N}_2$ fixation and net residue N credit mechanistically (Giller 2001, *Nitrogen Fixation in Tropical Cropping Systems*):
+
+1. **Percentage of N Derived from the Atmosphere ($\%\text{Ndfa}$)**:
+   Nitrogenase requires $16\text{ ATP}$ per $\text{N}_2$ molecule (demanding adequate **Olsen-P $\ge 12\text{ mg kg}^{-1}$**), **Molybdenum ($\text{Mo}$)** and **Iron ($\text{Fe}$)** cofactors (locked up when $\text{pH}_{\text{H}_2\text{O}} < 5.0$), compatible *Rhizobium* / *Bradyrhizobium* nodulation, and low-to-moderate mineral soil nitrate:
+   $$\%\text{Ndfa} = \%\text{Ndfa}_{\max} \times \min\left(1.0, \; \frac{P_{\text{Olsen}}}{12.0}\right) \times f_{\text{pH/Mo}}(\text{pH}) \times f_{\text{inoc}} \times \max\left(0.20, \; 1.0 - \frac{S_{N,\text{mineral}}}{120.0}\right)$$
+   where $\%\text{Ndfa}_{\max} \approx 80\%$ for soybean/faba bean/lupin/pigeonpea/lablab, $70\%$ for groundnut/cowpea/chickpea, and **$40\%$ for common bean (*Phaseolus vulgaris*)**.
+2. **The Net Soil Nitrogen Balance Paradox ($\text{NHI}$ vs. $\%\text{Ndfa}$)**:
+   High-yielding modern soybean varieties export $80\text{--}85\%$ of total plant N in the harvested grain (**Nitrogen Harvest Index $\text{NHI} \approx 0.80\text{--}0.85$**). Including $+30\%$ belowground root/nodule rhizodeposition, the **Net Soil N Credit ($\Delta N_{\text{legume}}$, $\text{kg N ha}^{-1}$)** left for the following cereal crop is:
+   $$\Delta N_{\text{legume}} \, (\text{kg N ha}^{-1}) = N_{\text{shoot}} \times \left[1.30 \times \left(\frac{\%\text{Ndfa}}{100}\right) - \text{NHI} - (1 - \text{NHI}) \cdot f_{\text{stover\_removed}}\right]$$
+   - **Critical Giller Insight**: If $\frac{\%\text{Ndfa}}{100} < \frac{\text{NHI}}{1.30}$ (e.g., $\%\text{Ndfa} < 62\%$ in a high-HI soybean crop, or when legume haulms are carried off for livestock fodder $f_{\text{stover\_removed}} > 0.5$), **$\Delta N_{\text{legume}} < 0$ — the legume mined net soil N!** To build soil N on smallholder farms, use **low-NHI dual-purpose / long-duration legumes** (pigeonpea, mucuna, lablab, leafy cowpea/soybean varieties with $\text{NHI} \le 0.55$) and supply basal P!
 
 ---
 
-## 5. Victor Sadras's Allometric $\text{NNI}$, Water–Nitrogen Co-Limitation ($C_{\text{WN}}$) & Gustavo Slafer's Phasic N Split
+## 5. Ken Cassman's Exploitable Yield Ceiling ($Y_E$), Labile $S_N$ Synchrony & Decomposed $\text{NUE}$
 
-1. **Allometric Critical Nitrogen Dilution Curve (Lemaire, Jeuffroy & Sadras 2008)**:
-   $$\%N_c = a \cdot W^{-b}, \quad \text{NNI} = \frac{\%N_{\text{actual}}}{\%N_c} \quad (W \text{ in Mg DM ha}^{-1}, \; W \ge 1.0)$$
-2. **Sadras Water–Nitrogen Co-Limitation Index (Sadras 2004, 2005)**:
-   $$S_W = 1 - \frac{T_{\text{actual}}}{T_{\text{potential}}}, \quad S_N = \max(0, \; 1 - \min(1.0, \text{NNI})), \quad C_{\text{WN}} = 1 - |S_W - S_N|$$
-3. **Gustavo Slafer & Ken Cassman Synchronized Phasic N Split (Slafer, Savin & Sadras 2014, 2023; Cassman et al. 2002)**:
-   - **Phase 1 ($\text{Sowing / Em--TS}$)**: **$25\text{--}30\%$ of N** + **$100\%$ of banded P** (avoids early leaching/denitrification when root system is small and prevents sterile vegetative tillering).
-   - **Phase 2 ($\text{GS30--GS31 Stem Elongation / V6--V10 Rapid Uptake}$)**: **$60\text{--}65\%$ of N** (synchronizes N supply with peak daily crop N demand $\dot{N}_{\max}$, lifting Cassman's $\text{RE}_N \to 0.65+$ and rescuing Slafer's distal F3/F4 florets).
-   - **Phase 3 ($\text{Booting--Anthesis}$)**: **$0\text{--}10\%$ of N** (maintains Antonio Hall's post-anthesis Specific Leaf Nitrogen $\text{SLN} \ge 1.5\text{ g N m}^{-2}$ for stay-green photosynthesis; set to $0\%$ if Passioura/Sadras haying-off risk $f_{\text{post}} < 0.30$ is detected).
+1. **Cassman's $80\text{--}85\%$ Exploitable Yield Ceiling ($Y_E$, Cassman 1999; van Ittersum, Cassman et al. 2013)**:
+   $$Y_{\text{target}} \le Y_E = \begin{cases} 0.85 \times Y_p & \text{in precision-irrigated Tier 3 systems} \\ 0.80 \times Y_w & \text{in rainfed systems} \end{cases}$$
+2. **Labile Pool ($S_N$) Synchrony**:
+   $$S_N \, (\text{kg N ha}^{-1}) = 3.2 \cdot f_N(\text{pH}) \cdot \text{MAOM-C}_{\text{g/kg}} + 14.5 \cdot a(T) \cdot b(\text{SMD}) \cdot \text{POM-C}_{\text{g/kg}} + \max(0, \Delta N_{\text{legume}}) + N_{\text{manure}} + N_{\text{irrig}}$$
+3. **Multiplicative Decomposition of Agronomic Efficiency ($\text{AE}_N = \text{RE}_N \times \text{PE}_N$)**:
+   $$\text{AE}_N = \underbrace{\frac{U_{+N} - U_{0N}}{F_N}}_{\text{Recovery Efficiency } (\text{RE}_N)} \times \underbrace{\frac{Y_{+N} - Y_{0N}}{U_{+N} - U_{0N}}}_{\text{Physiological Efficiency } (\text{PE}_N)}$$
+
+---
+
+## 6. QUEFTS Stoichiometry, Victor Sadras's Co-Limitation ($C_{\text{WN}}$) & Gustavo Slafer's Phasic N Split
+
+1. **QUEFTS Coupled N-P-K**: Harmonize extractants to **Olsen-P** and **$\text{NH}_4\text{OAc}$-K**, compute $S_P, S_K$, and solve $\text{Rate}_i = \max(0, (U_i - S_i)/r_i)$ at $Y_{\text{target}} \le Y_E$.
+2. **Allometric $\text{NNI}$ & Water–Nitrogen Co-Limitation**: $\%N_c = a W^{-b}$, $\text{NNI} = \%N / \%N_c$, and $C_{\text{WN}} = 1 - |S_W - S_N|$.
+3. **Slafer & Cassman Phasic N Split**:
+   - **Phase 1 ($\text{Sowing / Em--TS}$)**: $25\text{--}30\%$ of N + $100\%$ of banded P (plus in-hole manure on Giller Type 3 soils).
+   - **Phase 2 ($\text{GS30--GS31 Stem Elongation / V6--V10}$)**: $60\text{--}65\%$ of N (maximizes Cassman $\text{RE}_N$ and rescues Slafer F3/F4 florets).
+   - **Phase 3 ($\text{Booting--Anthesis}$)**: $0\text{--}10\%$ of N (maintains Hall's stay-green $\text{SLN} \ge 1.5\text{ g N m}^{-2}$).
 
 ---
 
 ## Stage-Gate Guardrails
 
-- **`GATE-SOIL-1`**: Fine-earth texture must satisfy $\text{sand} + \text{silt} + \text{clay} = 1000 \pm 5\,\text{g kg}^{-1}$ and hydraulic parameters must satisfy $\theta_{\text{wp}} < \theta_{\text{fc}} < \theta_{\text{sat}} \le 1 - \frac{\rho_b}{2.65} + 0.06$.
-- **`GATE-SOIL-2`**: $\text{MAOM-C} \le 1.15 \times C_{\text{sat, MAOM}}$ (except allophanic `Andosol`).
-- **`GATE-SOIL-3`**: Bound QUEFTS target yield at **Cassman's Exploitable Yield Ceiling ($Y_{\text{target}} \le Y_E = 0.80\text{--}0.85 \times Y_w$)**, report $\text{AE}_N = \text{RE}_N \times \text{PE}_N$, and split N across Slafer's $\text{Em--TS}$ and $\text{TS--An}$ phases.
+- **`GATE-SOIL-1`**: Fine-earth texture $\text{sand} + \text{silt} + \text{clay} = 1000 \pm 5\,\text{g kg}^{-1}$ and $\theta_{\text{wp}} < \theta_{\text{fc}} < \theta_{\text{sat}} \le 1 - \frac{\rho_b}{2.65} + 0.06$.
+- **`GATE-SOIL-2`**: $\text{MAOM-C} \le 1.15 \times C_{\text{sat, MAOM}}$ and RothC crop residue input $C_{\text{residue}} \le C_{\text{residue, max}}$ after livestock/termite off-take (`NUANCES` mass-balance gate).
+- **`GATE-SOIL-3`**: Bound QUEFTS target yield at **Cassman's $Y_E = 0.80\text{--}0.85 \times Y_w$**, enforce **Giller's ISFM Rehabilitation Gate** on Type 3 Non-Responsive Outfields before recommending straight mineral NPK, and compute legume N credits via $\%\text{Ndfa}$ vs. $\text{NHI}$.

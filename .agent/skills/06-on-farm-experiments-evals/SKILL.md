@@ -1,18 +1,18 @@
 ---
 name: 06-on-farm-experiments-evals
-description: Spatially explicit On-Farm Experimentation (OFE) strip-trial design, spatial autocorrelation (Moran's I), spherical variogram & ordinary kriging interpolation, Victor Sadras's Finlay-Wilkinson Phenotypic Plasticity Slope (b) & Environmental Crossover Yield (Y_crossover) across Córdoba management zones, and Bayesian return-on-investment (ROI) decision analysis skill for agrostack in strict SI units.
+description: Spatially explicit On-Farm Experimentation (OFE) strip-trial design, spatial autocorrelation (Moran's I), spherical variogram & ordinary kriging interpolation, Victor Sadras's Finlay-Wilkinson Phenotypic Plasticity Slope (b) & Environmental Crossover Yield (Y_crossover) across Córdoba management zones, Ken Giller's Smallholder Value-Cost Ratio (VCR >= 2.0-3.0) & Household Living-Income Viability Gate, and Bayesian return-on-investment (ROI) decision analysis skill for agrostack in strict SI units.
 file_names:
   - references/spatial_ofe_and_bayesian_roi_methods.md
 ---
-# 06-on-farm-experiments-evals: Mirror Strip-Trials, Moran's I, Kriging, Sadras Phenotypic Plasticity & Bayesian ROI
+# 06-on-farm-experiments-evals: Mirror Strip-Trials, Moran's I, Kriging, Sadras Plasticity, Giller Smallholder VCR & Bayesian ROI
 
-Use this skill whenever designing on-farm agronomic trials (fertilizer rates, GS31 floret-rescue splits, seed densities, biologicals, tillage regimes), analyzing spatially autocorrelated yield monitor data from strip trials, evaluating treatment-by-environment crossover across Córdoba management zones, or computing probabilistic return on investment (ROI) in strict SI units.
+Use this skill whenever designing on-farm agronomic trials (fertilizer rates, GS31 floret-rescue splits, ISFM manure+NPK combinations, seed densities, biologicals, tillage regimes), analyzing spatially autocorrelated yield monitor data from strip trials, evaluating treatment-by-environment crossover across Córdoba management zones, or computing probabilistic return on investment (ROI) and smallholder household viability in strict SI units.
 
 ---
 
 ## 1. Why Classical IID ANOVA Fails on Whole-Field Strip Trials
 
-Agricultural fields exhibit strong spatial autocorrelation driven by catenary soil texture gradients, topography, and drainage. Applying standard ordinary least squares (OLS) or IID ANOVA to harvest pass pixels inflates Type I false-positive errors by $3\times\text{--}10\times$. Always enforce:
+Agricultural fields exhibit strong spatial autocorrelation driven by catenary soil texture gradients, topography, and within-farm fertility gradients. Applying standard ordinary least squares (OLS) or IID ANOVA to harvest pass pixels inflates Type I false-positive errors by $3\times\text{--}10\times$. Always enforce:
 
 1. **Spatially Balanced Mirror / Palindromic Strip Allocation ($A\text{-}B \mid B\text{-}A$)**:
    - Align strip width $w_{\text{strip}}$ as an integer multiple of implement boom/seeder width AND combine header width ($w_{\text{strip}} = k \cdot w_{\text{header}}$, see [`references/spatial_ofe_and_bayesian_roi_methods.md`](references/spatial_ofe_and_bayesian_roi_methods.md)) so the combine harvests one pure center pass per strip with zero edge mixing.
@@ -27,7 +27,7 @@ Agricultural fields exhibit strong spatial autocorrelation driven by catenary so
 
 ## 2. Victor Sadras's Phenotypic Plasticity Slope ($b$) & Environmental Crossover Yield ($Y_{\text{crossover}}$)
 
-A field-average treatment response $\overline{\Delta Y}$ hides critical treatment $\times$ zone interactions! Across replicate blocks spanning Córdoba's management zones (`ZONE_1_LOW_POTENTIAL` dry ridge to `ZONE_3_HIGH_POTENTIAL` deep bottomland), fit the **Finlay–Wilkinson / Sadras (2009, 2016) Reaction Norm**:
+A field-average treatment response $\overline{\Delta Y}$ hides critical treatment $\times$ zone interactions! Across replicate blocks spanning Córdoba's management zones (`ZONE_1_LOW_POTENTIAL` dry ridge / degraded outfield to `ZONE_3_HIGH_POTENTIAL` deep bottomland / fertile homefield), fit the **Finlay–Wilkinson / Sadras (2009, 2016) Reaction Norm**:
 
 $$Y_{\text{treated},k} = \alpha + b \cdot Y_{\text{control},k} \implies \Delta Y(Y_{\text{env}}) = \alpha + (b - 1) Y_{\text{env}}$$
 
@@ -47,12 +47,29 @@ where $b$ is the **Phenotypic Plasticity Slope** of the treatment package:
 
 ## 3. Conjugate Bayesian Agronomic Return-on-Investment (ROI)
 
-Farmers make decisions under price and weather risk, not $p < 0.05$ thresholds. From $n$ spatially detrended paired block differences $d_k = Y_{\text{treated},k} - Y_{\text{control},k}$ ($\text{kg ha}^{-1}$) with sample mean $\bar{d}$, sample variance $s_d^2$, and prior $\mathcal{N}(\mu_0, \sigma_0^2)$:
+From $n$ spatially detrended paired block differences $d_k = Y_{\text{treated},k} - Y_{\text{control},k}$ ($\text{kg ha}^{-1}$) with sample mean $\bar{d}$, sample variance $s_d^2$, and prior $\mathcal{N}(\mu_0, \sigma_0^2)$:
 $$\tau_{\text{post}} = \frac{1}{\sigma_0^2} + \frac{n}{s_d^2}, \quad \sigma_{\text{post}} = \frac{1}{\sqrt{\tau_{\text{post}}}}, \quad \mu_{\text{post}} = \sigma_{\text{post}}^2 \left(\frac{\mu_0}{\sigma_0^2} + \frac{n \bar{d}}{s_d^2}\right)$$
 - **Break-Even Yield Response**: $\Delta Y_{\text{BE}} = \frac{\Delta C}{P_{\text{crop}}}$ ($\text{kg ha}^{-1}$)
-- **Expected Net Return**: $E[\text{NR}] = P_{\text{crop}} \mu_{\text{post}} - \Delta C$ ($\text{currency ha}^{-1}$)
+- **Expected Net Return per Hectare**: $E[\text{NR}_{\text{ha}}] = P_{\text{crop}} \mu_{\text{post}} - \Delta C$ ($\text{currency ha}^{-1}$)
 - **Posterior Probability of Positive Net Return**:
   $$P(\text{NR} > 0) = 1 - \Phi\left(\frac{\Delta Y_{\text{BE}} - \mu_{\text{post}}}{\sigma_{\text{post}}}\right)$$
+
+---
+
+## 4. Ken Giller's Smallholder Value–Cost Ratio ($\text{VCR}$), Farm-Size & Living-Income Viability Gate
+
+On `smallholder` farms ($< 2\text{--}5\text{ ha}$, often $0.3\text{--}1.0\text{ ha}$ total cropped area), reporting a positive per-hectare return ($E[\text{NR}_{\text{ha}}] > 0$, or Value–Cost Ratio $\text{VCR} = 1.1$) is a classic agronomic trap (Tittonell & Giller 2013; Harris & Orr 2014; Giller et al. 2021):
+
+1. **Value–Cost Ratio ($\text{VCR}$) Risk-Aversion Threshold**:
+   $$\text{VCR} = \frac{P_{\text{crop}} \cdot \mu_{\text{post}}}{\Delta C} = \frac{\mu_{\text{post}}}{\Delta Y_{\text{BE}}}$$
+   Because cash-constrained smallholders face $30\text{--}100\%$ informal credit interest rates, transport transaction costs, and uninsured rainfall risk:
+   - **Humid / Subhumid Zones (`AEZ_1`, `AEZ_2`, `AEZ_4`, `AEZ_5`)**: Require **$\text{VCR} \ge 2.0$** ($P(\text{VCR} \ge 2.0) \ge 0.75$) before recommending cash expenditure on commercial fertilizer.
+   - **Semiarid / Drought-Prone Zones (`AEZ_3`, `AEZ_6`)**: Require **$\text{VCR} \ge 3.0$**.
+   - **Stepping-Stone Micro-Dosing Fallback**: Whenever full-rate QUEFTS fertilizer has $1.0 < \text{VCR} < 2.0$, pivot to **ISFM Planting-Hill Micro-Dosing** ($2\text{--}3\text{ g}$ fertilizer per hill $\approx 20\text{--}30\text{ kg product ha}^{-1}$ placed with a bottle-cap alongside a handful of kraal manure), which operates on the steepest initial part of the response curve where $\text{VCR} \ge 3.5\text{--}5.0$!
+2. **Whole-Farm Household Net Income vs. Opportunity Cost of Family Labor**:
+   Always scale per-hectare net return by the farmer's actual cropped area $A_{\text{farm, ha}}$ and extra labor days $\Delta L_{\text{days}}$:
+   $$\Delta \text{Income}_{\text{household}} = E[\text{NR}_{\text{ha}}] \times A_{\text{farm, ha}}, \quad \text{Return per Labor Day} = \frac{\Delta \text{Income}_{\text{household}}}{\max(1, \Delta L_{\text{days}})}$$
+   If $\Delta \text{Income}_{\text{household}}$ adds less than $\$30\text{--}\$50\text{ yr}^{-1}$ on a $0.4\text{ ha}$ plot or pays less per labor day than local off-farm casual wages ($W_{\text{off-farm}}$), flag **`SMALLHOLDER_LAND_AND_LABOR_POVERTY_TRAP`** and prioritize labor-saving practices or high-value legume/horticultural diversification.
 
 ---
 
@@ -61,3 +78,4 @@ $$\tau_{\text{post}} = \frac{1}{\sigma_0^2} + \frac{n}{s_d^2}, \quad \sigma_{\te
 - **`GATE-OFE-1`**: Every strip-trial design must verify implement/harvester width compatibility and spatial balance ($|r(\text{treatment}, x)| < 0.25$).
 - **`GATE-OFE-2`**: Always report Moran's $I$ on OLS residuals and use mirror-paired block differences to remove spatial trend bias.
 - **`GATE-OFE-3`**: Always report the **Sadras Phenotypic Plasticity Slope ($b$)**, **Environmental Crossover Yield ($Y_{\text{crossover}}$)**, **Break-Even Yield ($\Delta Y_{\text{BE}}$)**, and **Bayesian $P(\text{Net Return} > 0)$** with 95% credible intervals.
+- **`GATE-OFE-4`**: When `farming_scale == "smallholder"`, enforce **Ken Giller's $\text{VCR} \ge 2.0$ ($\ge 3.0$ in semiarid AEZs)** and report **Whole-Farm Household Income Lift ($\Delta \text{Income}_{\text{household}} = E[\text{NR}_{\text{ha}}] \times A_{\text{farm, ha}}$)** plus **Return per Family Labor Day**.
