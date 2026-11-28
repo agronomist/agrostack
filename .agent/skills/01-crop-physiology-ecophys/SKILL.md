@@ -1,99 +1,112 @@
 ---
 name: 01-crop-physiology-ecophys
-description: Mechanistic crop ecophysiology skill for agrostack (integrating Victor Sadras & Gustavo Slafer). Computes Wang-Engel nonlinear thermal time, Slafer independent pre-anthesis phasic partitioning (Em-TS vs TS-An stem elongation via Ppd x Vrn), Fischer-Slafer Grain Number (GN = SDW_a x FE) & floret survival, constitutive F1/F2 vs F3/F4 carpel ovary size, post-anthesis sink limitation, Sadras-Angus Boundary-Line WUE & haying-off, PROSAIL radiative transfer, and Medlyn VPD stomatal hydraulics with Jarvis-McNaughton canopy decoupling (Omega) in strict SI units.
+description: Mechanistic crop ecophysiology skill for agrostack (integrating Victor Sadras, Gustavo Slafer, María Elena Otegui, John Passioura, Antonio Hall & Ken Cassman). Computes Wang-Engel thermal time, Slafer Em-TS vs TS-An phasic partitioning & SDW_a x FE fruiting efficiency, Otegui hyperbolic plant-growth-rate kernel set (PGR_s vs KN_p), stand uniformity & ASI barrenness, Passioura 30% post-anthesis water banking & biopore root-clumping ESW, Hall SLN stay-green senescence & reproductive organ heat-shock (T_organ > 35 degC), Sadras-Angus Boundary-Line WUE, PROSAIL, and Medlyn VPD / Jarvis-McNaughton Omega in strict SI units.
 file_names:
   - references/global_cultivar_cardinal_parameters.md
 ---
-# 01-crop-physiology-ecophys: Phasic Development, Floret Survival, Boundary-Line WUE, PROSAIL & Canopy Hydraulics
+# 01-crop-physiology-ecophys: Phasic Development, Floret/Kernel Set, Boundary-Line WUE, Stay-Green & Canopy Hydraulics
 
-Use this skill whenever modeling crop phenology, sub-phase durations, sink vs. source yield determination, canopy reflectance, radiation use efficiency ($\text{RUE}$), vapor pressure deficit ($\text{VPD}$) transpiration limits, or Genotype $\times$ Environment $\times$ Management ($G \times E \times M$) yield ceilings ($Y_p, Y_w$) in strict SI units.
+Use this skill whenever modeling crop phenology, sub-phase durations, sink vs. source yield determination, individual-plant stand hierarchy, subsoil water metering, heat shock, canopy reflectance, radiation use efficiency ($\text{RUE}$), vapor pressure deficit ($\text{VPD}$), or Genotype $\times$ Environment $\times$ Management ($G \times E \times M$) yield ceilings ($Y_p, Y_w, Y_E$) in strict SI units.
 
 ---
 
 ## 1. Wang-Engel Nonlinear Thermal Time & Gustavo Slafer's Independent Pre-Anthesis Sub-Phases
 
-### A. Why Linear GDD Fails Globally (Wang-Engel Beta Function)
-Linear Growing Degree Days ($\text{GDD} = \max(0, \bar{T} - T_{\text{base}})$) falsely assume crop development accelerates above $T_{\text{opt}}$. Always use the **Wang-Engel (1998) unimodal beta thermal response** $f_T(T) \in [0, 1]$:
+### A. Wang-Engel (1998) Unimodal Beta Thermal Response
+Linear Growing Degree Days ($\text{GDD} = \max(0, \bar{T} - T_{\text{base}})$) falsely assume crop development accelerates above $T_{\text{opt}}$. Always use the **Wang-Engel unimodal beta thermal response** $f_T(T) \in [0, 1]$:
 
 $$f_T(T) = \frac{2(T - T_{\min})^\alpha (T_{\text{opt}} - T_{\min})^\alpha - (T - T_{\min})^{2\alpha}}{(T_{\text{opt}} - T_{\min})^{2\alpha}}, \quad \alpha = \frac{\ln 2}{\ln\left(\frac{T_{\max} - T_{\min}}{T_{\text{opt}} - T_{\min}}\right)}$$
 
 for $T_{\min} < T < T_{\max}$, and $f_T(T) = 0$ outside $[T_{\min}, T_{\max}]$.
 
 ### B. Gustavo Slafer's Two Independent Pre-Anthesis Sub-Phases (Slafer & Rawson 1994; Miralles & Slafer 1995; Slafer et al. 2001, 2015, 2023)
-Never model "Sowing to Anthesis" as one single homogeneous phase. Partition pre-anthesis development into two physiologically distinct sub-phases with independent photoperiod ($Ppd\text{-}1$), vernalization ($Vrn\text{-}1$), and earliness *per se* ($Eps$) modifiers:
+Partition pre-anthesis development into two physiologically independent sub-phases modulated by Photoperiod ($Ppd\text{-}1$), Vernalization ($Vrn\text{-}1$), and Earliness *per se* ($Eps$):
 1. **Phase 1 — Vegetative & Spikelet Initiation ($\text{Emergence} \to \text{Terminal Spikelet / Floral Transition}$, $\text{Em--TS}$)**:
-   - Leaves and spikelet primordia are initiated in excess.
    - Daily progression rate: $R_{\text{Em--TS}} = f_T(T) \times f_{Ppd,\text{Em--TS}}(\text{DL}) \times f_{Vrn}(V_{\text{days}})$.
 2. **Phase 2 — Late Reproductive / Stem Elongation & Floret Survival ($\text{Terminal Spikelet} \to \text{Anthesis}$, $\text{TS--An}$, GS31–GS65)**:
-   - Stems and the juvenile spike/ear elongate simultaneously in fierce competition for assimilate.
    - Daily progression rate: $R_{\text{TS--An}} = f_T(T) \times f_{Ppd,\text{TS--An}}(\text{DL})$.
-   - **Slafer's Phasic Tuning Lever**: Lengthening the fraction of pre-anthesis time spent in $\text{TS--An}$ ($\frac{t_{\text{TS--An}}}{t_{\text{Em--TS}} + t_{\text{TS--An}}} \ge 0.42$) *without* delaying the calendar date of anthesis increases **Spike/Ear Dry Weight at Anthesis ($\text{SDW}_a$)** and rescues labile floret primordia from abortion.
+   - **Slafer's Phasic Tuning Lever**: Lengthening $\text{TS--An}$ ($\frac{t_{\text{TS--An}}}{t_{\text{Em--TS}} + t_{\text{TS--An}}} \ge 0.42$) *without* delaying the calendar date of anthesis increases **Spike/Ear Dry Weight at Anthesis ($\text{SDW}_a$)** and rescues labile floret primordia from abortion.
 
 ---
 
-## 2. Yield Determination: Sink (Grain Number $GN$) vs. Conserved Seed Weight ($GW$) (Slafer & Sadras Synthesis)
+## 2. Yield Determination in Plastic Tillering Crops: Fischer–Slafer Identity & Constitutive Ovary Size
 
-Across evolution, **seed number per $\text{m}^2$ ($GN$) is highly plastic** and explains $>85\%$ of yield variation, whereas **individual seed weight ($GW$, $\text{mg}$) is evolutionarily conserved** (Sadras 2007; Sadras & Slafer 2012). Never compute yield simply as $\text{Total Biomass} \times \text{Constant HI}$.
-
-### A. The Fischer–Slafer Multiplicative Identity for Grain Number ($GN$) (Fischer 1985; Slafer et al. 1990, 2015, 2022; Ferrante et al. 2012)
-Compute Grain Number ($GN$, $\text{grains m}^{-2}$) mechanistically from stem-elongation growth, spike partitioning, and fruiting efficiency:
-
+### A. Fischer–Slafer Multiplicative Identity for Grain Number ($GN$) (Fischer 1985; Slafer et al. 1990, 2015, 2022; Ferrante et al. 2012)
 $$GN \, (\text{grains m}^{-2}) = \underbrace{\left(\Delta W_{\text{TS--An}} \times \text{SPI}\right)}_{\text{Spike/Ear Dry Weight at Anthesis } (\text{SDW}_a, \; \text{g m}^{-2})} \times \underbrace{\text{FE}}_{\text{Fruiting Efficiency } (\text{grains g}^{-1}\;\text{SDW}_a)}$$
+where $\Delta W_{\text{TS--An}}$ ($\text{g m}^{-2}$) is driven by the critical-window **Photothermal Quotient ($\text{PTQ}_{\text{crit}} = \frac{\text{SRAD}}{\bar{T} - T_{\text{base}}}$)**, $\text{SPI} \in [0.24, 0.36]$ is the Spike Partitioning Index, and $\text{FE}$ reflects the survival of distal florets (**F3, F4**) rescued by spike N status at GS30/GS31.
 
-where:
-- **$\Delta W_{\text{TS--An}}$ ($\text{g m}^{-2}$, where $1\text{ g m}^{-2} = 10\text{ kg ha}^{-1}$)**: Crop dry matter accumulated during the critical stem-elongation window ($\text{TS--An}$), governed by the **Photothermal Quotient ($\text{PTQ}_{\text{crit}} = \frac{\text{SRAD}}{\bar{T} - T_{\text{base}}}$)**.
-- **$\text{SPI}$ (Spike Partitioning Index, typically $0.24\text{--}0.36$)**: Fraction of stem-elongation assimilate partitioned to the juvenile spike/ear vs. structural stems.
-- **$\text{FE}$ (Fruiting Efficiency, typically $75\text{--}115\text{ grains g}^{-1}\;\text{SDW}_a$ in wheat)**:
-  - Each spikelet initiates $8\text{--}11$ floret primordia, but **$60\text{--}80\%$ die (abort)** during the last 15 days before anthesis.
-  - High spike N status at GS30/GS31 ($\text{NNI}_{\text{GS31}} \to 1.0$) suppresses floret autophagy in distal positions (**F3, F4**), raising floret survival and $\text{FE}$ by up to $+18\%$ (Ferrante, Savin & Slafer 2012, 2017).
-
-### B. Constitutive Carpel/Ovary Size vs. Post-Anthesis Source–Sink Balance (Slafer & Savin 1994; Calderini et al. 1999; Borrás, Slafer & Otegui 2004)
-1. **Pre-Anthesis Carpel/Ovary Weight Ceiling**:
-   Potential individual grain weight ($GW_{\text{pot}}$, $\text{mg}$) is fixed during the **10-day booting-to-anthesis window** when the maternal ovary expands. Heat stress above $T_{\text{boot,opt}}$ ($17^\circ\text{C}$ wheat, $25^\circ\text{C}$ maize) shrinks carpel size permanently:
-   $$GW_{\text{pot}} = GW_{\text{ref}} \times \max\left(0.72, \; 1.0 - 0.022 \times \max(0, \; T_{\text{boot}} - T_{\text{boot,opt}})\right)$$
-2. **Constitutive (Non-Competitive) Distal Floret Grain Weight**:
-   When high $\text{SDW}_a \times \text{FE}$ rescues distal florets (**F3, F4**), those distal florets have **structurally smaller ovaries** ($GW_{\text{F3/F4}} \approx 31\text{ mg}$ in wheat; $245\text{ mg}$ apical kernels in maize) than proximal basal florets (**F1, F2**: $GW_{\text{F1/F2}} \approx 45.5\text{ mg}$ in wheat; $325\text{ mg}$ in maize).
-   $$\overline{GW}_{\text{constitutive}} = (1 - f_{\text{distal}})\,GW_{\text{F1/F2}} + f_{\text{distal}}\,GW_{\text{F3/F4}}$$
-   A lower mean grain weight in high-yielding crops is **constitutive** (more F3/F4 grains), NOT post-anthesis starvation!
-3. **Post-Anthesis Sink Limitation & Stem WSC Buffer (Borrás, Slafer & Otegui 2004)**:
-   - Total Post-Anthesis Sink Demand: $D_{\text{sink}} = GN \times \overline{GW}_{\text{constitutive}} \times 10^{-3}$ ($\text{g m}^{-2}$).
-   - Total Post-Anthesis Source Supply: $S_{\text{source}} = \Delta W_{\text{post}} + 0.28 \times \Delta W_{\text{TS--An}}(1 - \text{SPI})$ (including remobilizable stem Water-Soluble Carbohydrates, $\text{WSC}$).
-   - When $S_{\text{source}} / D_{\text{sink}} \ge 0.85$, the crop is **sink-limited** during grain fill and achieves $100\%$ of $\overline{GW}_{\text{constitutive}}$.
-4. **Victor Sadras's Post-Anthesis "Haying-Off" Penalty (Sadras & Angus 2006)**:
-   - Only when lush pre-anthesis vegetative growth ($\text{NNI} > 0.95$) exhausts limited soil moisture ($W_{\text{total}} < 320\text{ mm}$) such that post-anthesis transpiration share drops below $f_{\text{post}} = \frac{T_{\text{post}}}{T_{\text{pre}} + T_{\text{post}}} < 0.25$ does the crop suffer **haying-off**, pinching grain weight by $\text{Scalar}_{\text{hay}} = \max(0.45, 0.55 + 1.80 f_{\text{post}})$.
+### B. Constitutive Carpel/Ovary Size & Post-Anthesis Sink Limitation (Calderini et al. 1999; Borrás, Slafer & Otegui 2004)
+- Potential individual grain weight ($GW_{\text{pot}}$) is determined during the **10-day pre-anthesis booting window** by maternal carpel/ovary expansion.
+- Rescued distal florets (**F3, F4**) have **constitutively smaller ovaries** ($31\text{ mg}$ vs. $45.5\text{ mg}$ in F1/F2 wheat; $245\text{ mg}$ apical vs. $325\text{ mg}$ basal kernels in maize):
+  $$\overline{GW}_{\text{constitutive}} = (1 - f_{\text{distal}})\,GW_{\text{F1/F2}} + f_{\text{distal}}\,GW_{\text{F3/F4}}$$
+- Annual grain crops are **sink-limited during grain fill** (Borrás, Slafer & Otegui 2004) and buffered by stem Water-Soluble Carbohydrate ($\text{WSC} \approx 0.28 \, \Delta W_{\text{stem, TS--An}}$) remobilization unless severe post-anthesis haying-off or foliar senescence occurs.
 
 ---
 
-## 3. French & Schultz (1984) / Sadras & Angus (2006) Boundary-Line $WUE_b$ & Yield-Gap Diagnostics
+## 3. María Elena Otegui's Allometric Hyperbolic Kernel Set, Stand Uniformity & $\text{ASI}$ in Non-Tillering Row Crops
 
-Always benchmark water-limited yield ceiling $Y_{w,\text{boundary}}$ ($\text{kg ha}^{-1}$) against seasonal water supply $W_{\text{supply}}$ ($\text{mm}$ = stored sowing PAW + in-season rain):
+In non-tillering crops with strong apical dominance (**maize, sunflower, sorghum**), whole-canopy biomass per $\text{m}^2$ fails to predict kernel set under high plant density or uneven emergence (Andrade, Vega, Uhart, Cirilo, Cantarero & Otegui 1999; Vega, Andrade, Sadras & Uhart 2001; Rossini, Maddonni & Otegui 2011; Cárcova & Otegui 2001):
 
-$$Y_{w,\text{boundary}} \, (\text{kg ha}^{-1}) = TE_{\text{VPD}} \times \max\left(0, \; W_{\text{supply}} - E_{\text{loss}}\right)$$
-
-1. **Unproductive Soil Evaporation Intercept ($E_{\text{loss}}$, $\text{mm}$)**:
-   $$E_{\text{loss}} = \text{clip}\Big(95 - 22 f_{\text{stubble}} + 28 \max(0, f_{\text{rain}<5\text{mm}} - 0.20) - 18 \max(0, \text{NNI} - 0.50), \; 45, \; 140\Big)$$
-   where small $<5\text{ mm}$ rain events increase evaporative loss (Sadras & Rodriguez 2007), while stubble cover ($f_{\text{stubble}}$) and vigorous N-driven canopy closure ($\text{NNI}$) save $15\text{--}22\text{ mm}$.
-2. **VPD-Adjusted Transpiration Efficiency ($TE_{\text{VPD}}$, $\text{kg grain ha}^{-1}\text{ mm}^{-1}$)**:
-   $$TE_{\text{VPD}} = TE_{\text{ref}} \times \left(\frac{1.25}{\text{VPD}_{\text{day}}}\right)^{0.55}$$
-   ($TE_{\text{ref}} = 32\text{ kg ha}^{-1}\text{ mm}^{-1}$ for C4 maize, $22$ for C3 wheat/rice, $24$ for barley, $15$ for soybean, $14$ for canola).
-3. **`Attack the Premise` Diagnostic Gate**:
-   If observed yield $Y_a < 0.70 \times Y_{w,\text{boundary}}$, **water is NOT the primary limiter**. Diagnose root disease (*Rhizoctonia*, take-all, nematodes), subsoil $\text{Al}^{3+}/\text{sodicity}/\text{boron}$, or critical-window frost/heat.
+1. **Hyperbolic Threshold Response of Kernel Number per Plant ($KN_p$) to Plant Growth Rate around Silking ($\text{PGR}_s$, $\text{g plant}^{-1}\text{ d}^{-1}$)**:
+   During the 30-day critical bracket around silking/anthesis ($\text{R1} \pm 15\text{ d}$), mean plant growth rate is $\overline{\text{PGR}}_s = \frac{\text{CGR}_{\text{crit}} \, (\text{g m}^{-2}\text{ d}^{-1})}{D_{\text{plants}} \, (\text{plants m}^{-2})}$. Individual plant kernel set follows Otegui & Andrade's threshold hyperbola:
+   $$KN_p(\text{PGR}_s) = \begin{cases} 0 \quad (\text{Barren Plant!}) & \text{if } \text{PGR}_s \le \text{PGR}_{\text{barren}} \\ \dfrac{a_1 (\text{PGR}_s - \text{PGR}_{\text{barren}})}{1 + b_1 (\text{PGR}_s - \text{PGR}_{\text{barren}})} + \max\left(0, \; a_2(\text{PGR}_s - \text{PGR}_{\text{prolific}})\right) & \text{if } \text{PGR}_s > \text{PGR}_{\text{barren}} \end{cases}$$
+   where $\text{PGR}_{\text{barren}} \approx 0.90\text{--}1.10\text{ g plant}^{-1}\text{ d}^{-1}$ is the **Ear Barrenness Threshold**, $a_1 \approx 420$, $b_1 \approx 0.55$, and $\text{PGR}_{\text{prolific}} \approx 6.0\text{ g plant}^{-1}\text{ d}^{-1}$ (second-ear threshold).
+2. **Asymmetric Stand Uniformity Penalty (Jensen's Inequality on Dominant vs. Dominated Plants)**:
+   Because $KN_p(\text{PGR}_s)$ is strictly concave above $\text{PGR}_{\text{barren}}$ and drops to zero below $\text{PGR}_{\text{barren}}$, plant-to-plant variability ($\text{CV}_{\text{PGR}}$ from uneven emergence $> 2\text{ days}$ or planter spacing $\text{CV} > 20\%$) causes severe yield loss:
+   $$E\left[KN_p(\text{PGR}_s)\right] \approx KN_p(\overline{\text{PGR}}_s) - \frac{1}{2} \left|KN_p''(\overline{\text{PGR}}_s)\right| \left(\text{CV}_{\text{PGR}} \cdot \overline{\text{PGR}}_s\right)^2 - P(\text{PGR}_s \le \text{PGR}_{\text{barren}}) \cdot KN_{\text{nominal}}$$
+   **A dominant plant on the flat plateau of the hyperbola NEVER compensates for the barren ear of its dominated neighbor!**
+3. **Anther–Silk Interval ($\text{ASI}$) & Pollination Synchrony (Otegui et al. 1995; Cárcova & Otegui 2001)**:
+   When water or N stress at V14–R1 slows silk elongation, $\text{ASI}$ widens ($> 3\text{ days}$). Every day of $\text{ASI} > 2.0\text{ days}$ reduces fertile ear spikelets by $8\text{--}12\%$ due to early-pollinated basal kernel dominance inhibiting apical tip ovaries.
 
 ---
 
-## 4. PROSAIL-5B Radiative Transfer, Medlyn VPD Hydraulics & Canopy Decoupling ($\Omega$)
+## 4. John Passioura's Water-Banking Rule, Subsoil Hydraulic Resistance & Biopore Root Clumping
 
-1. **Tetens VPD & Medlyn (2011) Leaf Stomatal Conductance ($g_s$)**:
-   $$e_s(T) = 0.61078 \exp\left(\frac{17.27 T}{T + 237.3}\right)\text{ kPa}, \quad g_s = g_0 + 1.6 \left(1 + \frac{g_1}{\sqrt{\text{VPD}_{\text{day}}}}\right)\frac{A_n}{C_a}$$
-2. **Level-of-Organization Guardrail — Jarvis & McNaughton (1986) / Sadras & Richards (2014) Canopy Decoupling ($\Omega$)**:
-   Never extrapolate single-leaf $g_s$ $1:1$ to communal stand transpiration! Compute the aerodynamic decoupling factor $\Omega \in [0, 1]$:
-   $$g_a = \frac{0.45 \sqrt{u_{\text{wind}}}}{1 + 0.22\,\text{LAI}}, \quad g_c = g_s \frac{1 - e^{-0.55\,\text{LAI}}}{0.55}, \quad \Omega = \frac{\epsilon + 1}{\epsilon + 1 + g_a / g_c} \quad (\epsilon \approx 2.2)$$
-   At high $\text{LAI}$, $\Omega \to 0.65\text{--}0.80$, meaning communal stand transpiration is buffered by boundary-layer aerodynamic resistance and driven primarily by net radiation rather than single-leaf stomatal fluctuations.
+### A. Passioura's (1977) Water-Limited Identity & The $30\%$ Post-Anthesis Water Banking Rule
+$$Y_w = T \times TE_{\text{VPD}} \times \text{HI}, \quad \text{where } \text{HI} = \text{HI}_{\max} \times \min\left(1.0, \; \max\left(0.25, \; \frac{f_{\text{post}}}{0.30}\right)\right), \quad f_{\text{post}} = \frac{T_{\text{post}}}{T_{\text{pre}} + T_{\text{post}}}$$
+Passioura (1977) proved that when a crop relies on stored subsoil moisture, **at least $30\%$ of total seasonal transpiration must be conserved for post-anthesis grain filling ($f_{\text{post}} \ge 0.30$)** to achieve potential Harvest Index.
+- **Metering the Water Bank (Richards & Passioura 1989)**: Conservative seminal root axial conductance (narrower metaxylem vessels $< 55\,\mu\text{m}$, where Poiseuille resistance $R_{\text{xylem}} \propto r^{-4}$) or conservative Phase-1 ($\text{Em--TS}$) N and plant density prevents pre-anthesis canopy exhaustion of subsoil water.
+
+### B. Passioura's (1991, 2002) Soil Penetrometer Strength ($Q_p > 2000\text{ kPa}$) & Biopore Root Clumping ($\kappa_{\text{root}}$)
+Laboratory Plant Available Water ($\text{PAW}_{\text{lab}} = (\theta_{\text{fc}} - \theta_{\text{wp}}) \cdot d$) systematically overestimates **Field Extractable Soil Water ($\text{ESW}$)** in dense or duplex subsoils (`Acrisol`, `Luvisol`, `Solonetz`, `Planosol`, `Vertisol`) for two physical reasons:
+1. **Mechanical Penetration Impedance**: As soil dries, penetrometer resistance $Q_p$ ($\text{kPa}$) rises above **$2000\text{ kPa}$ ($2.0\text{ MPa}$)**, halting root tip elongation long before matric potential reaches $-1500\text{ kPa}$ (**Least Limiting Water Range, $\text{LLWR}$**).
+2. **Biopore / Crack Root Clumping**: In dense subsoils ($\rho_b > 1.55\text{ Mg m}^{-3}$), roots are trapped inside widely spaced ($2\text{--}6\text{ cm}$) old root channels and shrinkage cracks. Because water and phosphate diffusion time across dense clay peds scales with distance squared ($t_{\text{diff}} \sim L_{\text{ped}}^2 / D$), the crop can only extract:
+   $$\text{ESW} \, (\text{mm}) = \kappa_{\text{root}} \times \text{PAW}_{\text{lab}}, \quad \kappa_{\text{root}} = \text{clip}\left(1.0 - 0.35 \max\left(0, \frac{Q_p - 1500}{1500}\right) - 0.25 \, I_{\text{clumped}}, \; 0.35, \; 1.0\right)$$
+
+---
+
+## 5. Antonio Hall's Stay-Green $\text{SLN}$ Senescence Dynamics & Reproductive Organ Heat-Shock ($T_{\text{organ}} > 35^\circ\text{C}$)
+
+### A. Specific Leaf Nitrogen ($\text{SLN}$) & Post-Anthesis Stay-Green Collapse (Hall, Connor & Whitfield 1989, 1990; Sinclair & Horie 1989)
+Leaf radiation use efficiency depends asymptotically on **Specific Leaf Nitrogen ($\text{SLN}$, $\text{g N m}^{-2}\text{ green leaf}$)**:
+$$\text{RUE}(\text{SLN}) = \text{RUE}_{\max} \times \max\left(0.0, \; \frac{2.0}{1 + \exp\left(-2.2(\text{SLN} - \text{SLN}_{\text{base}})\right)} - 1.0\right)$$
+where $\text{SLN}_{\text{base}} \approx 0.4\text{ g N m}^{-2}$ and $\text{RUE}$ saturates above $\text{SLN}_{\text{crit}} \approx 1.5\text{--}1.8\text{ g N m}^{-2}$. During grain filling, if daily grain N demand ($\dot{N}_{\text{grain}}$) exceeds post-anthesis root N uptake ($\dot{N}_{\text{uptake}}$), the plant translocates Rubisco N out of leaves:
+$$\frac{\text{d}(\text{LAI} \cdot \text{SLN})}{\text{d}t} = -\max\left(0, \; \dot{N}_{\text{grain}} - \dot{N}_{\text{uptake}}\right)$$
+accelerating leaf senescence and truncating the grain-filling duration!
+
+### B. Reproductive Organ Radiative Heating & Brief Acute Heat-Shock Episodes (Rondanini, Savin & Hall 2003, 2006)
+1. **Organ Temperature $\ne$ Screen Air Temperature**:
+   While transpiring leaves cool below air temperature, exposed reproductive organs (sunflower capitula, cereal spikes, maize tassels/silks) have low transpiration and heat **$+3^\circ\text{C}$ to $+6^\circ\text{C}$ ABOVE screen air temperature** under high solar irradiance and low wind:
+   $$T_{\text{organ}} \, (^\circ\text{C}) \approx T_{\text{air,max}} + 0.22 \cdot \text{SRAD}_{\text{MJ/m}^2} \cdot u_{\text{wind}}^{-0.5} \quad (\text{for low-transpiring spikes/capitula})$$
+2. **Acute Heat-Shock Penalty ($T_{\text{organ}} > 35^\circ\text{C}$)**:
+   Daily mean temperature $\bar{T}$ hides brief midday heat shocks! Each day with $T_{\text{organ}} > 35^\circ\text{C}$ for $\ge 4\text{ hours}$ during anthesis or early grain/achene filling irreversibly reduces final grain weight and oil concentration by **$3.5\text{--}6.0\%$ per heat-shock day** (Rondanini, Savin & Hall 2003).
+
+---
+
+## 6. French & Schultz / Sadras & Angus Boundary-Line $WUE_b$ & Jarvis–McNaughton Canopy Decoupling ($\Omega$)
+
+1. **Sadras–Angus Boundary-Line Frontier**:
+   $$Y_{w,\text{boundary}} \, (\text{kg ha}^{-1}) = TE_{\text{VPD}} \times \max\left(0, \; W_{\text{supply}} - E_{\text{loss}}\right)$$
+   If $Y_a < 0.70 \times Y_{w,\text{boundary}}$, trigger **`Attack the Premise`** (inspect Passioura subsoil $Q_p > 2000\text{ kPa}$, root disease, or Otegui stand non-uniformity).
+2. **Jarvis–McNaughton / Sadras & Richards (2014) Canopy Aerodynamic Decoupling ($\Omega \in [0, 1]$)**:
+   $$\Omega = \frac{\epsilon + 1}{\epsilon + 1 + g_a / g_c} \quad (\epsilon \approx 2.2)$$
+   Damps leaf-level Medlyn $g_s$ sensitivity at the communal stand level when $\text{LAI} > 3.5$.
 
 ---
 
 ## Stage-Gate Guardrails
 
-- **`GATE-ECOPHYS-1`**: Cardinal temperatures must satisfy $T_{\min} < T_{\text{opt}} < T_{\max}$ in $^\circ\text{C}$.
-- **`GATE-ECOPHYS-2`**: Effective $\text{RUE}$ must stay within thermodynamic bounds ($C_3 \le 3.8\text{ g MJ}^{-1}\text{ PAR}$; $C_4 \le 5.2\text{ g MJ}^{-1}\text{ PAR}$).
-- **`GATE-ECOPHYS-3`**: Pre-anthesis development must be partitioned into $\text{Em--TS}$ and $\text{TS--An}$, and $GN$ must be evaluated via $\text{SDW}_a \times \text{FE}$ alongside the Sadras–Angus $WUE_b$ boundary line.
+- **`GATE-ECOPHYS-1`**: Cardinal temperatures must satisfy $T_{\min} < T_{\text{opt}} < T_{\max}$ in $^\circ\text{C}$; reproductive heat-shock checks must use $T_{\text{organ}}$, not daily mean $\bar{T}_{\text{air}}$.
+- **`GATE-ECOPHYS-2`**: Effective $\text{RUE}$ must stay within thermodynamic bounds ($C_3 \le 3.8\text{ g MJ}^{-1}\text{ PAR}$; $C_4 \le 5.2\text{ g MJ}^{-1}\text{ PAR}$) and down-regulate when Hall's $\text{SLN} < 1.4\text{ g N m}^{-2}$.
+- **`GATE-ECOPHYS-3`**: Evaluate $GN$ via Fischer–Slafer ($\text{SDW}_a \times \text{FE}$) for tillering cereals and Otegui's hyperbolic $\text{PGR}_s$ threshold (including stand uniformity $\text{CV}_{\text{PGR}}$) for non-tillering row crops.
+- **`GATE-ECOPHYS-4`**: Replace laboratory $\text{PAW}$ with Passioura's field Extractable Soil Water ($\text{ESW} = \kappa_{\text{root}} \cdot \text{PAW}$) whenever subsoil penetrometer resistance $Q_p > 1500\text{ kPa}$ or biopore root clumping is present, and enforce $f_{\text{post}} \ge 0.30$.

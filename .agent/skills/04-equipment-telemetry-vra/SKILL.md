@@ -1,12 +1,12 @@
 ---
 name: 04-equipment-telemetry-vra
-description: Precision agricultural machinery telemetry, ISO 11783 (ISOBUS) / ISOXML parsing & generation, yield monitor cleaning, Variable-Rate Application (VRA) prescription mapping, and sprayer nozzle / solid spreader hydraulic calibration skill for agrostack in strict SI units.
+description: Precision agricultural machinery telemetry, ISO 11783 (ISOBUS) / ISOXML parsing & generation, yield monitor cleaning, Variable-Rate Application (VRA) prescription mapping, María Elena Otegui's planter singulation & emergence uniformity calibration (preventing dominated-plant barrenness PGR_s < PGR_barren), and sprayer nozzle / solid spreader hydraulic calibration skill for agrostack in strict SI units.
 file_names:
   - references/iso11783_ddi_and_nozzle_standards.md
 ---
-# 04-equipment-telemetry-vra: ISO 11783 (ISOBUS), Yield Monitor Cleaning & VRA Calibration
+# 04-equipment-telemetry-vra: ISO 11783 (ISOBUS), Yield Monitor Cleaning, Otegui Seeding Uniformity & VRA Calibration
 
-Use this skill whenever parsing or generating ISO 11783-10 (`TASKDATA.XML`) files, cleaning raw combine yield monitor point clouds, compiling zonal Variable-Rate Application (VRA) prescriptions across Córdoba management zones (and Slafer GS30/GS31 floret-rescue windows), or calibrating sprayer nozzles and spinner spreaders in strict SI units.
+Use this skill whenever parsing or generating ISO 11783-10 (`TASKDATA.XML`) files, cleaning raw combine yield monitor point clouds, calibrating planter singulation/downforce to prevent **María Elena Otegui's dominated-plant barrenness**, compiling zonal Variable-Rate Application (VRA) prescriptions across Córdoba management zones (and Slafer/Cassman GS31 floret-rescue windows), or calibrating sprayer nozzles and spinner spreaders in strict SI units.
 
 ---
 
@@ -27,16 +27,29 @@ Raw combine yield monitor streams suffer from physical transport lag, header pas
 
 ---
 
-## 2. Variable-Rate Application (VRA) & ISO 11783-10 (`TASKDATA.XML`)
+## 2. María Elena Otegui's Planter Singulation, Downforce & Emergence Uniformity Gate (Row-Crop VRA Seeding)
+
+In non-tillering row crops (**maize, sunflower**), pushing Variable-Rate Seeding (`DDI 0010`, $\text{seeds m}^{-2}$) to high populations ($8.5\text{--}10.5\text{ plants m}^{-2}$) without controlling **plant-to-plant stand uniformity** backfires (Andrade et al. 1999; Maddonni & Otegui 2004; Rossini, Maddonni & Otegui 2011):
+1. **Minimum Mean Plant Growth Rate Guardrail ($\overline{\text{PGR}}_s \ge 1.45 \times \text{PGR}_{\text{barren}}$)**:
+   At target seeding density $D_{\text{plants}}$ ($\text{plants m}^{-2}$) in a Córdoba zone with critical-window crop growth rate $\text{CGR}_{\text{crit}}$ ($\text{g m}^{-2}\text{ d}^{-1}$):
+   $$\overline{\text{PGR}}_s = \frac{\text{CGR}_{\text{crit}}}{D_{\text{plants}}} \quad (\text{g plant}^{-1}\text{ d}^{-1})$$
+   Never prescribe a VRA seeding density where $\overline{\text{PGR}}_s < 1.45\text{ g plant}^{-1}\text{ d}^{-1}$ in maize (where $\text{PGR}_{\text{barren}} \approx 1.0\text{ g plant}^{-1}\text{ d}^{-1}$), especially in Córdoba `ZONE_1_LOW_POTENTIAL` dry ridges.
+2. **Planter Speed, Singulation & Furrow Depth Uniformity**:
+   - A seedling emerging **$2\text{--}3\text{ days}$ late** (from shallow dry-soil placement, residue hair-pinning, or gauge-wheel bounce at high planter ground speed $> 2.8\text{ m s}^{-1}$ without active brush/belt delivery) becomes a **dominated plant** whose $\text{PGR}_s$ falls below $\text{PGR}_{\text{barren}} = 1.0\text{ g plant}^{-1}\text{ d}^{-1}$, producing a barren stalk.
+   - Because Otegui's hyperbolic curve ($KN_p$ vs. $\text{PGR}_s$) plateaus at the top, **the adjacent dominant plant cannot add enough kernels to compensate for a barren neighbor**.
+   - Enforce: Singulation $\ge 98.5\%$, intra-row spacing $\text{CV}_{\text{spacing}} \le 20\%$, and active downforce margin $350\text{--}550\text{ N}$ to ensure uniform moisture-line seed depth ($4.5\text{--}6.0\text{ cm}$).
+
+---
+
+## 3. Variable-Rate Application (VRA) & ISO 11783-10 (`TASKDATA.XML`)
 
 1. **ISO 11783-11 Data Dictionary Identifier (DDI) Resolution**:
-   - **Solid Granular Fertilizer / Seed Mass (`DDI 0006` Setpoint / `DDI 0007` Actual)**: Native ISOXML unit is $\text{mg m}^{-2}$, where:
-     $$1\,\text{kg ha}^{-1} = 100\,\text{mg m}^{-2} \implies \text{PDV}_{\text{DDI 0006}} = \text{round}\left(100 \times \text{Rate}_{\text{kg/ha}}\right)$$
-   - **Liquid Spray Volume (`DDI 0001` Setpoint / `DDI 0002` Actual)**: Native ISOXML unit is $\text{mm}^3\text{ m}^{-2}$, where:
-     $$1\,\text{L ha}^{-1} = 100\,\text{mm}^3\text{ m}^{-2} \implies \text{PDV}_{\text{DDI 0001}} = \text{round}\left(100 \times \text{Rate}_{\text{L/ha}}\right)$$
+   - **Solid Granular Fertilizer / Seed Mass (`DDI 0006` Setpoint / `DDI 0007` Actual)**: Native ISOXML unit is $\text{mg m}^{-2}$, where $1\,\text{kg ha}^{-1} = 100\,\text{mg m}^{-2}$.
+   - **Liquid Spray Volume (`DDI 0001` Setpoint / `DDI 0002` Actual)**: Native ISOXML unit is $\text{mm}^3\text{ m}^{-2}$, where $1\,\text{L ha}^{-1} = 100\,\text{mm}^3\text{ m}^{-2}$.
+   - **Seed Count per Area (`DDI 0010` Setpoint)**: Native ISOXML unit is $10^{-3}\text{ seeds m}^{-2}$ ($1\text{ seed m}^{-2} = 10,000\text{ seeds ha}^{-1} = 1000\text{ in DDI 0010}$).
 2. **ISO 11783-10 `TASKDATA.XML` Template**:
    ```xml
-   <ISO11783_TaskData VersionMajor="4" VersionMinor="3" ManagementSoftwareManufacturer="agrostack" ManagementSoftwareVersion="0.3.0" DataTransferOrigin="1">
+   <ISO11783_TaskData VersionMajor="4" VersionMinor="3" ManagementSoftwareManufacturer="agrostack" ManagementSoftwareVersion="0.4.0" DataTransferOrigin="1">
      <PDT A="PDT1" B="Urea_46N_Granular_GS31_FloretRescue" />
      <TSK A="TSK-2026-VRA-01" B="VRA_GS31_StemElongation" G="1">
        <TZN A="1" B="ZONE_1_LOW_POTENTIAL_CROSSOVER_CAP">
@@ -45,26 +58,24 @@ Raw combine yield monitor streams suffer from physical transport lag, header pas
        <TZN A="2" B="ZONE_2_MEDIUM_POTENTIAL">
          <PDV A="0006" B="19500" C="PDT1" /> <!-- 195.0 kg ha^-1 -->
        </TZN>
-       <TZN A="3" B="ZONE_3_HIGH_POTENTIAL_PLASTIC_LIFT">
+       <TZN A="3" B="ZONE_3_HIGH_POTENTIAL_CASSMAN_80PCT_CEILING">
          <PDV A="0006" B="24500" C="PDT1" /> <!-- 245.0 kg ha^-1 -->
        </TZN>
      </TSK>
    </ISO11783_TaskData>
    ```
-3. **Smallholder Scale Adaptation**: When `farming_scale == "smallholder"`, replace `TASKDATA.XML` with a 3-zone human-readable field card ($\text{kg ha}^{-1}$, $50\text{-kg bags ha}^{-1}$, and $\text{grams per } 10\text{-m crop row}$).
 
 ---
 
-## 3. Hydraulic Nozzle & Implement Calibration Equations
+## 4. Hydraulic Nozzle & Implement Calibration Equations
 
 For a boom sprayer operating at application rate $Q_{\text{target}}$ ($\text{L ha}^{-1}$), ground speed $v$ ($\text{m s}^{-1}$), and nozzle spacing $s_{\text{nozzle}}$ ($\text{m}$):
-$$q_{\text{nozzle}} \, (\text{L min}^{-1}) = \frac{Q_{\text{target}} \times v \times s_{\text{nozzle}} \times 60}{10000}$$
-Select the ISO 10625 orifice code (`ISO-01` Orange through `ISO-08` White in [`references/iso11783_ddi_and_nozzle_standards.md`](references/iso11783_ddi_and_nozzle_standards.md)) whose reference flow $q_{\text{ref}}$ at $P_{\text{ref}} = 300\,\text{kPa}$ places required pressure inside the drift-safe envelope via Bernoulli's square-root law:
-$$P_{\text{req}} \, (\text{kPa}) = 300.0 \times \left(\frac{q_{\text{nozzle}}}{q_{\text{ref}}}\right)^2$$
+$$q_{\text{nozzle}} \, (\text{L min}^{-1}) = \frac{Q_{\text{target}} \times v \times s_{\text{nozzle}} \times 60}{10000}, \quad P_{\text{req}} \, (\text{kPa}) = 300.0 \times \left(\frac{q_{\text{nozzle}}}{q_{\text{ref}}}\right)^2$$
 
 ---
 
 ## Stage-Gate Guardrails
 
-- **`GATE-VRA-1`**: Operating nozzle pressure $P_{\text{req}}$ must stay within the ISO 10625 droplet-spectrum envelope ($[150, 450]\,\text{kPa}$ for standard flat-fan/low-drift; $[200, 600]\,\text{kPa}$ for air-induction) to prevent off-target drift or boom pattern collapse.
-- **`GATE-VRA-2`**: Zone prescription rates must respect Sadras's **Environmental Crossover Yield ($Y_{\text{crossover}}$)** (reducing rates on Zone 1 dry ridges where plasticity slope $b > 1$ causes haying-off) and controller turn-down limits ($Q_{\max} / Q_{\min} \le 2.2$ for non-PWM hydraulic nozzles; $\le 5.0$ for PWM).
+- **`GATE-VRA-1`**: Operating nozzle pressure $P_{\text{req}}$ must stay within the ISO 10625 droplet-spectrum envelope ($[150, 450]\,\text{kPa}$ for standard flat-fan/low-drift; $[200, 600]\,\text{kPa}$ for air-induction).
+- **`GATE-VRA-2`**: Zone fertilizer prescription rates must respect **Sadras's Environmental Crossover Yield ($Y_{\text{crossover}}$)** at the bottom end and **Cassman's $80\text{--}85\%$ Exploitable Yield Ceiling ($Y_E$)** at the top end.
+- **`GATE-VRA-3`**: Row-crop VRA seeding prescriptions (`DDI 0010`) must keep mean silking plant growth rate $\overline{\text{PGR}}_s \ge 1.45\text{ g plant}^{-1}\text{ d}^{-1}$ and intra-row spacing $\text{CV}_{\text{spacing}} \le 20\%$ per Otegui's barrenness threshold.
