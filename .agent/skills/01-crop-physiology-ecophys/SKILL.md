@@ -1,6 +1,6 @@
 ---
 name: 01-crop-physiology-ecophys
-description: Mechanistic crop ecophysiology skill for agrostack. Computes Wang-Engel thermal time, Em-TS vs TS-An phasic partitioning & SDW_a x FE fruiting efficiency, hyperbolic plant-growth-rate kernel set (PGR_s vs KN_p), stand uniformity & ASI barrenness, 30% post-anthesis water banking & biopore root-clumping ESW, SLN stay-green senescence & reproductive organ heat-shock (T_organ > 35 degC), Boundary-Line WUE, PROSAIL, and Medlyn VPD / Omega in strict SI units.
+description: Mechanistic crop ecophysiology skill for agrostack. Computes unimodal beta thermal time, Em-TS vs TS-An phasic partitioning & SDW_a x FE fruiting efficiency, hyperbolic plant-growth-rate kernel set (PGR_s vs KN_p), stand uniformity & ASI barrenness, 30% post-anthesis water banking & biopore root-clumping ESW, SLN stay-green senescence & reproductive organ heat-shock (T_organ > 35 degC), Boundary-Line WUE, PROSAIL, and stomatal VPD / Omega in strict SI units.
 file_names:
   - references/global_cultivar_cardinal_parameters.md
 ---
@@ -10,10 +10,10 @@ Use this skill whenever modeling crop phenology, sub-phase durations, sink vs. s
 
 ---
 
-## 1. Wang-Engel Nonlinear Thermal Time & Independent Pre-Anthesis Sub-Phases
+## 1. Nonlinear Unimodal Beta Thermal Time & Independent Pre-Anthesis Sub-Phases
 
-### A. Wang-Engel (1998) Unimodal Beta Thermal Response
-Linear Growing Degree Days ($\text{GDD} = \max(0, \bar{T} - T_{\text{base}})$) falsely assume crop development accelerates above $T_{\text{opt}}$. Always use the **Wang-Engel unimodal beta thermal response** $f_T(T) \in [0, 1]$:
+### A. Unimodal Beta Thermal Response
+Linear Growing Degree Days ($\text{GDD} = \max(0, \bar{T} - T_{\text{base}})$) falsely assume crop development accelerates above $T_{\text{opt}}$. Always use the **unimodal beta thermal response** $f_T(T) \in [0, 1]$:
 
 $$f_T(T) = \frac{2(T - T_{\min})^\alpha (T_{\text{opt}} - T_{\min})^\alpha - (T - T_{\min})^{2\alpha}}{(T_{\text{opt}} - T_{\min})^{2\alpha}}, \quad \alpha = \frac{\ln 2}{\ln\left(\frac{T_{\max} - T_{\min}}{T_{\text{opt}} - T_{\min}}\right)}$$
 
@@ -100,7 +100,7 @@ accelerating leaf senescence and truncating the grain-filling duration!
    If $Y_a < 0.70 \times Y_{w,\text{boundary}}$, trigger **`Attack the Premise`** (inspect subsoil $Q_p > 2000\text{ kPa}$, root disease, or stand non-uniformity).
 2. **Canopy Aerodynamic Decoupling ($\Omega \in [0, 1]$)**:
    $$\Omega = \frac{\epsilon + 1}{\epsilon + 1 + g_a / g_c} \quad (\epsilon \approx 2.2)$$
-   Damps leaf-level Medlyn $g_s$ sensitivity at the communal stand level when $\text{LAI} > 3.5$.
+   Damps leaf-level stomatal $g_s$ sensitivity at the communal stand level when $\text{LAI} > 3.5$.
 
 ---
 

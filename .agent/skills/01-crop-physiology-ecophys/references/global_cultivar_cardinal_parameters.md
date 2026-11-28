@@ -1,8 +1,8 @@
 # Global Crop Cardinal Temperatures, Boundary-Line $WUE_b$ & Fruiting Efficiency Reference (SI Units)
 
-## 1. Wang-Engel Cardinal Temperatures, RUE & Medlyn VPD Parameters
+## 1. Unimodal Beta Cardinal Temperatures, RUE & Stomatal VPD Parameters
 
-| Crop Species | Pathway | $T_{\min}$ ($^\circ\text{C}$) | $T_{\text{opt}}$ ($^\circ\text{C}$) | $T_{\max}$ ($^\circ\text{C}$) | $\text{RUE}_{\max}$ ($\text{g MJ}^{-1}\text{ PAR}$) | Extinction $k$ | Medlyn $g_1$ ($\text{kPa}^{0.5}$) | VPD Breakpoint ($\text{kPa}$) |
+| Crop Species | Pathway | $T_{\min}$ ($^\circ\text{C}$) | $T_{\text{opt}}$ ($^\circ\text{C}$) | $T_{\max}$ ($^\circ\text{C}$) | $\text{RUE}_{\max}$ ($\text{g MJ}^{-1}\text{ PAR}$) | Extinction $k$ | Stomatal $g_1$ ($\text{kPa}^{0.5}$) | VPD Breakpoint ($\text{kPa}$) |
 |---|---|---|---|---|---|---|---|---|
 | Maize (*Zea mays*) | C4 | 8.0 | 30.0 | 42.0 | 4.20 | 0.65 | 1.8 | 2.1 |
 | Sorghum (*Sorghum bicolor*) | C4 | 10.0 | 32.0 | 44.0 | 3.90 | 0.60 | 1.6 | 2.4 |

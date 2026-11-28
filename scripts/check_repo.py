@@ -25,7 +25,7 @@ for d in dirs:
     need(link.is_symlink() and link.resolve() == d.resolve(), f"{d.name}: bad .claude symlink")
 
 # 2. Relative Markdown links
-for md in [p for p in ROOT.rglob("*.md") if ".git" not in p.parts and ".claude" not in p.parts]:
+for md in [p for p in ROOT.rglob("*.md") if not any(part.startswith(".") and part != ".agent" for part in p.relative_to(ROOT).parts)]:
     text = re.sub(r"```.*?```", "", md.read_text(), flags=re.S)
     for target in re.findall(r"\]\(([^)\s]+)\)", text):
         if re.match(r"(https?:|mailto:|#)", target): continue

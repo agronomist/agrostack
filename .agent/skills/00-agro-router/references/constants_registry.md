@@ -12,7 +12,7 @@ Covers the main constants that drive rates and field decisions. It is not yet co
 | K02 | si_units | Unit and bushel conversions | all inputs | exact | unit definitions | stated test weight |
 | K03 | 07 | Product rate from nutrient content | bag and row doses | exact | stoichiometry | stated grade |
 | K04 | 02 | Maize critical N curve 3.4 W^-0.37 | N status | published | https://doi.org/10.1023/A:1004783431055 | irrigated maize, W 1-22 Mg/ha; 3.4 below 1 |
-| K05 | si_units | Soil P and K extractant regressions | P and K rates | heuristic | some rows name a paper; not checked | unknown |
+| K05 | si_units | Soil P and K extractant regressions | P and K rates | heuristic | none checked | unknown |
 | K06 | 02 reference | Fertilizer recovery r_N, r_P, r_K by soil group | N, P, K rates | heuristic | none given | unknown |
 | K07 | 02 reference | QUEFTS a and d envelopes | N, P, K rates | heuristic | none given | unknown |
 | K08 | 02 | Soil N supply coefficients 3.2 and 14.5 | N rate | heuristic | none given | unknown |

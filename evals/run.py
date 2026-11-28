@@ -45,7 +45,11 @@ if __name__ == "__main__":
         for arm in ARMS:
             for c in cases:
                 for t in range(a.trials):
-                    r = ask(c, workspace(arm), a)
+                    cwd = workspace(arm)
+                    try:
+                        r = ask(c, cwd, a)
+                    finally:
+                        shutil.rmtree(cwd, ignore_errors=True)
                     r.update(arm=arm, id=c["id"], kind=c["kind"], trial=t, model=a.model,
                              passed=r["ok"] and score(r["reply"], c["expect"]))
                     f.write(json.dumps(r)+"\n"); f.flush()

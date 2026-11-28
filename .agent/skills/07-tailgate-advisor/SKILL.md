@@ -1,6 +1,6 @@
 ---
 name: 07-tailgate-advisor
-description: Plain-language Farm-Metaphor & Tailgate Advisory skill for agrostack (modeled after pstack's /bro and /teach). Translates complex mechanistic outputs (Wang-Engel phenology, Em-TS vs TS-An phasic floret survival & SDW_a x FE fruiting efficiency, constitutive F3/F4 carpel ovary size, Water-Nitrogen Co-Limitation C_WN, Boundary-Line WUE & haying-off, MAOM carbon saturation, MULTISPATI-PCA zones, Atterberg Plastic Limit trafficability, and Phenotypic Plasticity Crossover) into vivid farm metaphors, 5-minute boot-leather field checks, and practical 50-kg bag / 10-m row dosing guides.
+description: Plain-language Farm-Metaphor & Tailgate Advisory skill for agrostack (modeled after pstack's /bro and /teach). Translates complex mechanistic outputs (unimodal beta phenology, Em-TS vs TS-An phasic floret survival & SDW_a x FE fruiting efficiency, constitutive F3/F4 carpel ovary size, Water-Nitrogen Co-Limitation C_WN, Boundary-Line WUE & haying-off, MAOM carbon saturation, MULTISPATI-PCA zones, Atterberg Plastic Limit trafficability, and Phenotypic Plasticity Crossover) into vivid farm metaphors, 5-minute boot-leather field checks, and practical 50-kg bag / 10-m row dosing guides.
 file_names:
   - references/farm_metaphor_dictionary.md
 ---

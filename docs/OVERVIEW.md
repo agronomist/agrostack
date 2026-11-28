@@ -1,6 +1,6 @@
 # `agrostack` — Overview
 
-> **100% Pure-Markdown Agentic Skill Suite** (`.agent/skills/` & `.claude/skills/`) modeled after [`pstack`](https://github.com/cursor/plugins/tree/main/pstack) (by poteto), encoding mechanistic crop physiology and agronomy principles—with plain-language **Tailgate Farm Metaphors** and **5-Minute Boot-Leather Field Checks**.
+> **100% Pure-Markdown Agentic Skill Suite** (`.agent/skills/` & `.claude/skills/`) modeled after [`pstack`](https://github.com/cursor/plugins/tree/main/pstack), encoding mechanistic crop physiology and agronomy principles—with plain-language **Tailgate Farm Metaphors** and **5-Minute Boot-Leather Field Checks**.
 
 ---
 
@@ -61,7 +61,7 @@ agrostack/
 │   │       ├── aez_tier_routing_matrix.md
 │   │       ├── practical_recipes_and_workflows.md
 │   │       └── si_units_and_wrb_taxonomy_adapters.md
-│   ├── 01-crop-physiology-ecophys/    # Wang-Engel, Em-TS/TS-An & SDW_a*FE, PGR_s, ESW, SLN, WUE_b
+│   ├── 01-crop-physiology-ecophys/    # Unimodal beta, Em-TS/TS-An & SDW_a*FE, PGR_s, ESW, SLN, WUE_b
 │   │   ├── SKILL.md
 │   │   └── references/
 │   │       └── global_cultivar_cardinal_parameters.md
@@ -77,7 +77,7 @@ agrostack/
 │   │   ├── SKILL.md
 │   │   └── references/
 │   │       └── iso11783_ddi_and_nozzle_standards.md
-│   ├── 05-field-ops-logistics/        # Atterberg Plastic Limit, 2.0 MPa penetrometer gate, Clarke-Wright + 2-Opt CVRP, Q10 cold-chain
+│   ├── 05-field-ops-logistics/        # Atterberg Plastic Limit, 2.0 MPa penetrometer gate, Savings Heuristic + 2-Opt CVRP, Q10 cold-chain
 │   │   ├── SKILL.md
 │   │   └── references/
 │   │       └── trafficability_and_q10_coldchain_specs.md
@@ -99,7 +99,7 @@ agrostack/
 ```mermaid
 flowchart TD
     U["User Query / Field Observations / Lab Report"] --> R["00-agro-router<br/>SI Harmonization + WRB Translation + AEZ/Tier DAG"]
-    R --> S1["01-crop-physiology-ecophys<br/>Wang-Engel + Em-TS/TS-An & SDW_a*FE + PGR_s + ESW + SLN"]
+    R --> S1["01-crop-physiology-ecophys<br/>Unimodal beta + Em-TS/TS-An & SDW_a*FE + PGR_s + ESW + SLN"]
     R --> S2["02-soil-biogeochem-nutrition<br/>MAOM/POM + RothC/NUANCES + QUEFTS + Y_E/NUE + ISFM/BNF + GS31 Split"]
     S1 --> S3["03-remote-sensing-geospatial<br/>Sentinel-1/2 + MULTISPATI-PCA Fuzzy c-Means + EnKF"]
     S2 --> S4["04-equipment-telemetry-vra<br/>Yield Monitor Cleaning + Seeding Uniformity + ISO 11783 TASKDATA.XML + Nozzles"]
@@ -131,6 +131,6 @@ git clone https://github.com/agronomist/agrostack.git
    - `/02-soil-biogeochem-nutrition` — Harmonize soil test P/K, check MAOM clay-silt saturation vault, run QUEFTS bounded by $80\text{--}85\%$ Exploitable Yield Ceiling ($Y_E$), apply ISFM non-responsive outfield gate & $\text{BNF}$ balance ($\Delta N_{\text{legume}}$), and split N into GS30/GS31 floret-rescue window.
    - `/03-remote-sensing-geospatial` — Fuse Sentinel-2 Red-Edge with all-weather Sentinel-1 SAR $\text{RVI}$ under monsoon clouds and delineate contiguous **MULTISPATI-PCA + Fuzzy $c$-Means** management zones.
    - `/04-equipment-telemetry-vra` — Clean raw combine yield monitor logs, check planter singulation/speed limits, generate ISO 11783-10 `TASKDATA.XML` prescriptions, and select ISO 10625 nozzles.
-   - `/05-field-ops-logistics` — Run the $0.92 \times \text{Atterberg Plastic Limit}$ trafficability gate and $2.0\text{ MPa}$ penetrometer impedance gate, route machinery fleets via Clarke–Wright + 2-Opt CVRP, and schedule $Q_{10}$ cold-chain precooling.
+   - `/05-field-ops-logistics` — Run the $0.92 \times \text{Atterberg Plastic Limit}$ trafficability gate and $2.0\text{ MPa}$ penetrometer impedance gate, route machinery fleets via Savings Heuristic + 2-Opt CVRP, and schedule $Q_{10}$ cold-chain precooling.
    - `/06-on-farm-experiments-evals` — Design mirror strip trials ($A\text{-}B \mid B\text{-}A$), map Phenotypic Plasticity Crossover Yield ($Y_{\text{crossover}}$) across zones, check smallholder $\text{VCR} \ge 2.0\text{--}3.0$ & whole-farm household income, and compute Bayesian $P(\text{Net Return} > 0)$.
    - `/07-tailgate-advisor` — Translate any technical analysis into plain-spoken **Farm Metaphors**, stoichiometric **MAP/Urea/MOP $50\text{-kg bag}$ & $10\text{-m row}$ guides**, and **5-Minute Boot-Leather Field Checks**.

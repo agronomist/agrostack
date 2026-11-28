@@ -31,7 +31,7 @@ $$Q_p \, (\text{kPa}) \approx 180 \cdot \theta_v^{-1.65} \cdot \rho_b^{3.4}$$
 ## 2. Capacitated Vehicle Routing Problem (CVRP) for Field & Harvest Fleet Logistics
 
 For a fleet of harvesters, sprayers, or tender vehicles servicing $M$ spatially dispersed parcels or unload waypoints from a central depot $(x_0, y_0)$:
-1. **Clarke–Wright Savings Construction**:
+1. **Pairwise Savings Heuristic Construction**:
    - Compute pairwise Euclidean/road distances $d_{ij}$ ($\text{km}$) and savings $s_{ij} = d_{0i} + d_{0j} - d_{ij}$.
    - Sort pairs $(i, j)$ descending by $s_{ij}$ and merge routes $[0 \to \dots \to i \to 0]$ and $[0 \to j \to \dots \to 0]$ whenever merged payload satisfies $\sum_{k \in \text{route}} q_k \le C_{\max}$ ($\text{kg}$) and shift duration $\le T_{\max}$ ($\text{hr}$).
 2. **2-Opt Intra-Route Refinement**:
@@ -41,7 +41,7 @@ For a fleet of harvesters, sprayers, or tender vehicles servicing $M$ spatially 
 
 ## 3. Post-Harvest $Q_{10}$ Respiration & Cold-Chain Precooling Kinetics
 
-Perishable produce and high-moisture grain lose marketable shelf life exponentially with field heat according to van 't Hoff's $Q_{10}$ temperature quotient ($Q_{10} \in [2.0, 3.2]$ in [`references/trafficability_and_q10_coldchain_specs.md`](references/trafficability_and_q10_coldchain_specs.md)):
+Perishable produce and high-moisture grain lose marketable shelf life exponentially with field heat according to the $Q_{10}$ temperature quotient ($Q_{10} \in [2.0, 3.2]$ in [`references/trafficability_and_q10_coldchain_specs.md`](references/trafficability_and_q10_coldchain_specs.md)):
 $$\text{Acceleration Factor } A_{Q_{10}} = Q_{10}^{\frac{T_{\text{ambient}} - T_{\text{cold}}}{10}}, \quad \text{Shelf-Life Lost (days)} = \frac{\Delta t_{\text{delay, hr}} \times A_{Q_{10}}}{24.0}$$
 $$\text{Remaining Shelf Life (days)} = \max\left(0, \; L_{\text{nominal}}(T_{\text{cold}}) - \text{Shelf-Life Lost}\right)$$
 
