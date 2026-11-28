@@ -94,6 +94,18 @@ Never assume legumes automatically fix $75\%$ of their N demand or always leave 
 
 ---
 
+## 7. Field Nitrogen Balance (Input, Output, Surplus)
+
+$$N_{\text{surplus}} = N_{\text{in}} - N_{\text{out}}, \qquad \text{NUE} = \frac{N_{\text{out}}}{N_{\text{in}}}, \qquad N_{\text{out}} = \sum \text{harvested dry or fresh mass} \times \text{N concentration on the same basis}$$
+
+- All terms in $\text{kg N ha}^{-1}\text{ yr}^{-1}$. $N_{\text{in}}$: fertilizer, manure and other organic inputs, biological fixation, deposition, irrigation and seed. $N_{\text{out}}$: N removed in harvested products, including residue carried off.
+- **List every input or output left out** or estimated. This NUE is not $\text{AE}_N$ or $\text{RE}_N$ (Section 5), which need an unfertilized reference.
+- **Read all three together**: NUE, surplus and N output. A high NUE can come with low output.
+- **Reference values** ([EU Nitrogen Expert Panel guidance](https://www.eunep.com/wp-content/uploads/2023/12/NUE-Guidance-Document.pdf)): the panel's example cropping system shows NUE $0.50\text{--}0.90$, N output $> 80$ and surplus $< 80$. These are **illustrative** and vary with soil, climate and farming system. Low NUE points to higher loss risk; very high NUE points to soil N mining.
+- Surplus is not measured loss: soil N stocks can rise or fall. Prefer several years over one.
+
+---
+
 ## Stage-Gate Guardrails
 
 - **`GATE-SOIL-1`**: Fine-earth texture $\text{sand} + \text{silt} + \text{clay} = 1000 \pm 5\,\text{g kg}^{-1}$ and $\theta_{\text{wp}} < \theta_{\text{fc}} < \theta_{\text{sat}} \le 1 - \frac{\rho_b}{2.65} + 0.06$.
@@ -101,3 +113,4 @@ Never assume legumes automatically fix $75\%$ of their N demand or always leave 
 - **`GATE-SOIL-3`**: Bound QUEFTS target yield at **$Y_E = 0.80\text{--}0.85 \times Y_w$**, enforce **ISFM Rehabilitation Gate** on Type 3 Non-Responsive Outfields before recommending straight mineral NPK, and compute legume N credits via $\%\text{Ndfa}$ vs. $\text{NHI}$.
 - **`GATE-SOIL-4`**: Never convert NNI into an N rate without the extra inputs listed in Section 6, and never report N deficiency from NNI without stating the crop's water status (or that it is unknown).
 - **`GATE-SAFETY`**: Apply the [safety rules](../00-agro-router/references/safety_rules.md) before giving any rate, product or machine setting.
+- **`GATE-SOIL-5`**: Report an N balance with its omitted terms, and never present the example reference values as local targets or legal limits.

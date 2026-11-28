@@ -28,3 +28,4 @@ Covers the main constants that drive rates and field decisions. It is not yet co
 | K18 | 05 | Plastic limit regression and 0.92 gate | field entry | heuristic | none given | unknown |
 | K19 | 05 | Penetrometer equation and 2000 kPa limit | tillage, rooting | heuristic | none checked | unknown |
 | K20 | 03 | LAI and soil water retrievals from optical and radar | zone and model inputs | heuristic | none given | unknown |
+| K21 | 02 | N balance example references: NUE 0.50-0.90, output >80, surplus <80 kg N/ha/yr | N balance reading | published | https://www.eunep.com/wp-content/uploads/2023/12/NUE-Guidance-Document.pdf | illustrative example cropping system; not a local target |

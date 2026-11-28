@@ -54,12 +54,17 @@ add("labor-peak", "A 25 ha farm already needs 190 labor hours in its busiest wee
     "in that week. The hours it cannot cover delay planting of 10 ha by 5 days, losing 23 kg/ha per day at $0.20/kg. "
     "Give total hours needed, the shortfall in hours, and the lateness cost in dollars.",
     {"hours_needed": need, "shortfall_hours": need - 280, "lateness_cost_usd": 5 * 23 * 10 * 0.20})
+n_in, n_out = 180 + 30, 9000 * 0.013
+add("n-use", "A field received 180 kg N/ha as fertilizer and 30 kg N/ha as manure in one year; count no other inputs. "
+    "It yielded 9000 kg/ha of grain at 1.3% N on the same moisture basis, and only grain was removed. "
+    "Give N output (kg/ha), N use efficiency as output over input (a fraction), and N surplus (kg/ha).",
+    {"n_output_kg_ha": n_out, "nue": n_out / n_in, "surplus_kg_ha": n_in - n_out})
 # Repo-formula cases: test that the skill is followed, NOT that the formula is right.
 add("colwell", "Australian soil: Colwell P 34 mg/kg, PBI 140. Estimate Olsen P (mg/kg).",
     {"olsen_p": 0.37*34*(140/100)**-0.28}, "repo")
 add("mehlich1", "Brazilian Latossolo with 540 g/kg clay: Mehlich-1 P 9.5 mg/kg. Estimate Olsen P (mg/kg).",
     {"olsen_p": 0.58*9.5*(1+0.0012*(540-200))+0.9}, "repo")
 
-assert len(cases) == 23
+assert len(cases) == 24
 pathlib.Path(__file__).with_name("cases.json").write_text(json.dumps(cases, indent=1))
 for c in cases: print(c["id"], c["kind"], c["expect"])

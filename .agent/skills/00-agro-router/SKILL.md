@@ -41,6 +41,19 @@ When spawning any domain subagent, the first line of its prompt MUST be:
 5. **`GATE-4` — Safety**:
    - Apply [`references/safety_rules.md`](references/safety_rules.md) before giving any rate, product or machine setting, and mark estimates that rest on `heuristic` constants in [`references/constants_registry.md`](references/constants_registry.md).
 
+6. **`GATE-5` — Yield-Level Diagnosis (before prescribing inputs)**:
+   Production ecology separates three levels ([a Wageningen field study that applies them](https://edepot.wur.nl/654570)):
+
+   | Level | Set by | Ask |
+   |---|---|---|
+   | Potential, $Y_p$ | **Defining**: radiation, temperature, $\text{CO}_2$, cultivar (water and nutrients ample, pests controlled) | Are sowing date and cultivar right for the site? |
+   | Limited | **Limiting**: water (including waterlogging), nutrients | Which is short, and when? |
+   | Actual, $Y_a$ | **Reducing**: weeds, pests, diseases, poor practices | What was seen in the field this season? |
+
+   - State $Y_a$ and the benchmark used ($Y_p$ irrigated, $Y_w$ rainfed) with its source. If there is no benchmark, say the gap is unknown.
+   - Check reducing factors and name any that are **not observed or unknown**. Unknown is not absent.
+   - Do not assign the whole gap to a nutrient or water unless the other factors were checked. This diagnosis does not authorize pesticide advice (`SAFE-6`).
+
 ---
 
 ## Core Agronomic & `pstack` Principles
