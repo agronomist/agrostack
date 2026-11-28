@@ -105,35 +105,54 @@ class TailgateExplainer:
         we_rate = float(ecophys_block.get("wang_engel_daily_rate", 0.85))
         yw = float(ecophys_block.get("water_limited_yield_kg_ha", 8500.0))
         rue = float(ecophys_block.get("rue_g_mj_par", 3.2))
+        omega = float(ecophys_block.get("jarvis_mcnaughton_canopy_omega", 0.62))
+        crit = ecophys_block.get("sadras_critical_period_sink_source", {})
+        haying_off = bool(crit.get("haying_off_triggered", False)) if isinstance(crit, Mapping) else False
+        gn_m2 = float(crit.get("plastic_grain_number_m2", 3400.0)) if isinstance(crit, Mapping) else 3400.0
+        gw_mg = float(crit.get("realized_grain_weight_mg", 295.0)) if isinstance(crit, Mapping) else 295.0
+        b_wue = ecophys_block.get("sadras_angus_boundary_wue", {})
+        e_loss = float(b_wue.get("unproductive_soil_evap_intercept_mm", 78.0)) if isinstance(b_wue, Mapping) else 78.0
 
-        if vpd > 2.1:
-            title = "Shutting the Barn Louvers in a Hot, Thirsty Wind"
+        if haying_off:
+            title = "Don't Outgrow Your Water Tank Before Grain-Fill (Sadras Haying-Off Alert)"
             metaphor = (
-                f"Afternoon air dryness hit {vpd:.2f} kPa. Even with moisture down in the roots, "
-                "when the air gets that thirsty the crop slams its leaf vents (stomata) shut so its internal "
-                "plumbing doesn't cavitate. While the vents are shut, the plant stops breathing in carbon "
-                f"dioxide, capping your water-limited yield ceiling at {yw:.0f} kg ha^-1."
+                f"Your crop built a big, lush green factory early on, setting {gn_m2:.0f} grains m^-2 during the critical "
+                "flowering window—but it drank almost all the subsoil moisture before flowering finished. Now the water tank "
+                f"is running dry during grain fill, pinching individual grain weight down to {gw_mg:.1f} mg ('haying-off')."
             )
-            action = "Hold off on heavy foliar sprays or high-salt topdressing during peak afternoon heat; apply early morning when VPD < 1.5 kPa."
+            action = "Hold back any late vegetative N boost on shallow/dry zones so the crop saves at least 30% of its water budget for post-flowering grain fill."
+        elif vpd > 2.1:
+            title = "Shutting the Barn Louvers in a Hot, Thirsty Wind (Plus the 90-mm Evaporation Entry Tax)"
+            metaphor = (
+                f"Afternoon air dryness hit {vpd:.2f} kPa (with canopy decoupling Omega={omega:.2f}). First, you always pay an "
+                f"upfront 'evaporation tax' of ~{e_loss:.0f} mm lost directly off bare soil before the crop drinks a drop (Sadras-Angus boundary). "
+                "Second, when the afternoon air gets this thirsty, the crop slams its leaf vents (stomata) shut so its plumbing doesn't cavitate. "
+                f"And remember Victor Sadras's golden rule: individual seed weight (~{gw_mg:.0f} mg) barely budgets, so 85% of your harvest is "
+                f"decided by how many grains ({gn_m2:.0f} grains m^-2) survive the 3-week flowering window toward your {yw:.0f} kg ha^-1 ceiling."
+            )
+            action = "Protect the 3-week critical window bracketing flowering from heat/water shock, and apply foliar sprays early morning when VPD < 1.5 kPa."
         else:
-            title = "Solar Engine Running in the Sweet Spot"
+            title = "Solar Engine & Critical Flowering Window in the Sweet Spot"
             metaphor = (
-                f"Your crop's thermal speedometer (Wang-Engel rate = {we_rate:.2f} of max speed) and air humidity "
-                f"(VPD = {vpd:.2f} kPa) are right in the green zone. The canopy leaves are wide open like solar panels "
-                f"converting sunlight at {rue:.2f} g dry matter per MJ PAR toward a {yw:.0f} kg ha^-1 ceiling."
+                f"After paying the {e_loss:.0f} mm soil-evaporation entry tax, your crop's thermal speedometer (Wang-Engel = {we_rate:.2f}) "
+                f"and air humidity (VPD = {vpd:.2f} kPa, canopy Omega = {omega:.2f}) are right in the green zone, setting {gn_m2:.0f} grains m^-2 "
+                f"at {gw_mg:.1f} mg per grain toward a {yw:.0f} kg ha^-1 water-limited ceiling."
             )
-            action = "Keep canopy nutrition and disease protection on schedule so the top 3 solar-collector leaves stay clean through grain fill."
+            action = "Keep the top 3 solar-collector leaves clean through the critical flowering window so grain number per m^2 hits full sink potential."
 
         return MetaphorExplanation(
             domain="01-crop-physiology-ecophys",
-            technical_term="Wang-Engel Thermal Response + Medlyn VPD Stomatal Hydraulics",
-            measured_si_summary=f"VPD={vpd:.2f} kPa, Wang-Engel={we_rate:.2f}, RUE={rue:.2f} g MJ^-1 PAR, Yw={yw:.0f} kg ha^-1",
+            technical_term="Wang-Engel Thermal Time + Sadras Critical Window (GN vs GW) + Sadras-Angus Boundary WUE",
+            measured_si_summary=(
+                f"VPD={vpd:.2f} kPa, Omega={omega:.2f}, GN={gn_m2:.0f} m^-2, GW={gw_mg:.1f} mg, "
+                f"E_loss={e_loss:.0f} mm, Yw={yw:.0f} kg ha^-1"
+            ),
             metaphor_title=title,
             farm_metaphor=metaphor,
             what_to_do_now=action,
             five_minute_boot_leather_check=(
-                "Walk 20 paces into the crop at 2:00 PM: if upper leaves are rolling inward like green onions "
-                "or feel warm to the touch instead of cool, the stomata have slammed shut from VPD stress."
+                "Walk 20 paces into the crop at 2:00 PM during the critical pre-flowering window: if upper leaves are rolling inward "
+                "like green onions or feel warm to the touch instead of cool, VPD stress is trimming grain number per ear/head."
             ),
         )
 
@@ -142,6 +161,7 @@ class TailgateExplainer:
         soil_block: Mapping[str, Any],
         maom_block: Mapping[str, Any] | None = None,
         quefts_block: Mapping[str, Any] | None = None,
+        colim_block: Mapping[str, Any] | None = None,
     ) -> list[MetaphorExplanation]:
         explanations: list[MetaphorExplanation] = []
         wrb = str(soil_block.get("wrb_reference_group", "Ferralsol"))
@@ -178,26 +198,33 @@ class TailgateExplainer:
         p_rec = float(soil_block.get("quefts_p_kg_ha", 50.0))
         k_rec = float(soil_block.get("quefts_k_kg_ha", 60.0))
         r_p = 0.12 if wrb in ("Ferralsol", "Andosol", "Acrisol") else 0.25
+        nni = float(colim_block.get("nni", 0.96)) if isinstance(colim_block, Mapping) else 0.96
+        c_wn = float(colim_block.get("co_limitation_index_cwn", 0.89)) if isinstance(colim_block, Mapping) else 0.89
+        evap_save = float(colim_block.get("n_canopy_evap_saving_mm", 18.5)) if isinstance(colim_block, Mapping) else 18.5
 
         explanations.append(
             MetaphorExplanation(
-                domain="02-soil-biogeochem-nutrition (QUEFTS)",
-                technical_term=f"QUEFTS Coupled N-P-K Stoichiometry on WRB {wrb}",
-                measured_si_summary=f"Elemental N={n_rec:.1f}, P={p_rec:.1f}, K={k_rec:.1f} kg ha^-1 (Apparent P recovery r_P={r_p:.2f})",
-                metaphor_title="The Wooden Barrel Staves & The Red-Clay Rust Magnet",
+                domain="02-soil-biogeochem-nutrition (Sadras Co-Limitation & QUEFTS)",
+                technical_term=f"Sadras Water-Nitrogen Co-Limitation (C_WN), Allometric NNI & QUEFTS on WRB {wrb}",
+                measured_si_summary=(
+                    f"Elemental N={n_rec:.1f}, P={p_rec:.1f}, K={k_rec:.1f} kg ha^-1 | "
+                    f"Allometric NNI={nni:.2f}, Co-Limitation C_WN={c_wn:.2f} (r_P={r_p:.2f})"
+                ),
+                metaphor_title="Two Horses Pulling One Plow (Water–Nitrogen Co-Limitation) & The Red-Clay Rust Magnet",
                 farm_metaphor=(
-                    f"Nitrogen, Phosphorus, and Potassium work like the wooden staves of a water barrel: your harvest only fills "
-                    f"up to the shortest stave. On this {wrb}, iron and aluminum oxides act like a giant rust magnet that grabs "
-                    f"{(1.0 - r_p) * 100:.0f}% of raw phosphorus before roots can drink it. Pouring extra Nitrogen without paying "
-                    f"that phosphorus tax ({p_rec:.1f} kg elemental P ha^-1) just spills fertilizer dollars over the short stave."
+                    f"Forget the old textbook myth that a crop is a wooden barrel limited by one single stave. As Victor Sadras proved, "
+                    f"Water and Nitrogen are two horses hitched to the same plow (Co-Limitation Index C_WN = {c_wn:.2f}, Allometric NNI = {nni:.2f}): "
+                    f"feeding the Nitrogen horse closes the leaf canopy faster, shading the dirt so ~{evap_save:.0f} mm of rain goes through the crop "
+                    f"instead of evaporating off bare mud. Meanwhile, on this {wrb}, iron and aluminum oxides act like a giant rust magnet that locks up "
+                    f"{(1.0 - r_p) * 100:.0f}% of broadcast phosphorus—so we band {p_rec:.1f} kg elemental P ha^-1 right beside the seed so roots beat the magnet."
                 ),
                 what_to_do_now=(
-                    f"Band {p_rec:.1f} kg P ha^-1 ({SIConverter.elemental_p_to_p2o5(p_rec):.1f} kg P2O5 ha^-1) close to the seed furrow "
-                    "so roots beat the soil's oxide magnet, and split Nitrogen between planting and vegetative V6 rapid growth."
+                    f"Band {p_rec:.1f} kg P ha^-1 ({SIConverter.elemental_p_to_p2o5(p_rec):.1f} kg P2O5 ha^-1) in the seed furrow, "
+                    f"and meter topdress N ({n_rec:.1f} kg N ha^-1 total) to keep Water and Nitrogen pulling evenly (C_WN -> 1.0) without over-building canopy on dry ridges."
                 ),
                 five_minute_boot_leather_check=(
-                    "Check the oldest bottom leaves at knee height: a yellow 'V' starting at the leaf tip moving down the midrib "
-                    "means Nitrogen is the short stave; yellow scorched outer leaf edges mean Potassium is short; dark purplish stunted leaves mean Phosphorus is locked up."
+                    "Compare a thick stand against a thin patch after a 15 mm rain: under the well-fed closed canopy, the soil surface stays cool and damp "
+                    "for days; also check oldest bottom leaves for a tip-down yellow 'V' (N horse lagging) or scorched outer edges (K deficit)."
                 ),
             )
         )
@@ -282,26 +309,35 @@ class TailgateExplainer:
         net_ret = float(roi.get("expected_net_return_per_ha", 30.5))
         years_out_of_10 = int(round(prob * 10.0))
 
+        plast = ofe_block.get("sadras_phenotypic_plasticity_crossover", {})
+        slope_b = float(plast.get("plasticity_slope_b", 1.32)) if isinstance(plast, Mapping) else 1.32
+        y_cross = plast.get("environmental_crossover_yield_kg_ha", 7430.0) if isinstance(plast, Mapping) else 7430.0
+        y_env_be = plast.get("economic_breakeven_environment_yield_kg_ha", 8320.0) if isinstance(plast, Mapping) else 8320.0
+        cross_str = f"{float(y_cross):.0f}" if y_cross is not None else "7430"
+        be_env_str = f"{float(y_env_be):.0f}" if y_env_be is not None else "8320"
+
         return MetaphorExplanation(
             domain="06-on-farm-experiments-evals",
-            technical_term="Spatially Detrended Mirror Strip-Trial (Moran's I) & Conjugate Bayesian ROI",
-            measured_si_summary=f"Delta Yield=+{delta_y:.0f} kg ha^-1, Breakeven=+{be_y:.0f} kg ha^-1, P(Net Return > 0)={prob:.2f}",
-            metaphor_title="Don't Credit the Fertilizer for the Bottomland Dirt — Plus Your 10-Season Batting Average",
+            technical_term="Mirror Strip-Trial (Moran's I), Sadras Phenotypic Plasticity Crossover (b) & Bayesian ROI",
+            measured_si_summary=(
+                f"Mean Delta=+{delta_y:.0f} kg ha^-1, Breakeven=+{be_y:.0f} kg ha^-1, P(ROI>0)={prob:.2f} | "
+                f"Plasticity b={slope_b:.2f}, Crossover Yield={cross_str} kg ha^-1"
+            ),
+            metaphor_title="Don't Credit the Fertilizer for the Bottomland Dirt — Plus the Crossover Line & 10-Season Batting Average",
             farm_metaphor=(
-                "If you put a new fertilizer rate on the richer side of the paddock, ordinary statistics gives the jug credit "
-                "for the better soil. By laying out mirrored bookend strips (A-B | B-A) across the slope, we subtracted out the natural "
-                f"lay of the land. Instead of a confusing 'p-value', Bayesian ROI gives you your real farming odds: it takes +{be_y:.0f} kg ha^-1 "
-                f"just to pay for the extra input, the trial delivered +{delta_y:.0f} kg ha^-1, and in roughly {years_out_of_10} out of 10 "
-                f"seasons ({prob * 100:.0f}% probability) this rate puts net cash (+{net_ret:.1f} currency ha^-1) in your pocket."
+                "By laying out mirrored bookend strips (A-B | B-A) across the slope, we subtracted out the natural lay of the land. "
+                f"Even better, Victor Sadras's Plasticity Slope (b = {slope_b:.2f}) reveals the 'Crossover Line': a high-input gear "
+                f"is like a turbocharger that pays off big in deep-moisture zones yielding above {be_env_str} kg ha^-1, but actually "
+                f"backfires below {cross_str} kg ha^-1 on the dry ridge where water runs out. Across the whole trial, your batting average "
+                f"is {years_out_of_10} winning seasons out of 10 ({prob * 100:.0f}% probability, +{net_ret:.1f} currency ha^-1 net)."
             ),
             what_to_do_now=(
-                f"At {years_out_of_10}-in-10 odds, adopt this rate on responsive zones"
-                if prob >= 0.70
-                else "Keep the cheaper baseline rate on most of the farm and only test a few check strips next year."
+                f"Apply the enriched rate ONLY in Córdoba zones where baseline yield exceeds {be_env_str} kg ha^-1, "
+                f"and dial back below the {cross_str} kg ha^-1 crossover line."
             ),
             five_minute_boot_leather_check=(
                 "Flag the GPS corners of your mirror check strips at planting so the combine harvests one pure center header pass "
-                "right down the middle of each strip without straddling the border rows."
+                "right down the middle of each strip across both the dry ridge (Zone 1) and the deep bottomland (Zone 3)."
             ),
         )
 
@@ -323,6 +359,7 @@ class TailgateExplainer:
                 soil_block=full_pipeline_payload["soil"],
                 maom_block=full_pipeline_payload.get("maom_pom_partition"),
                 quefts_block=full_pipeline_payload.get("quefts_stoichiometry"),
+                colim_block=full_pipeline_payload.get("sadras_nni_and_colimitation"),
             )
             for sc in soil_cards:
                 cards.append(asdict(sc))

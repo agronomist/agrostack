@@ -256,14 +256,16 @@ def run_ofe_spatial_pipeline(
     coords_m = np.array([[s["x_center_m"], 200.0] for s in strips], dtype=float)
     is_enriched = np.array([1.0 if s["rate_kg_ha"] > control_rate_kg_ha else 0.0 for s in strips])
 
-    # Simulate realistic spatially autocorrelated field yield gradient (+850 kg ha^-1 across field) + true +460 kg ha^-1 treatment lift
-    spatial_fertility_gradient = 720.0 * np.sin(coords_m[:, 0] / 85.0) + 2.8 * coords_m[:, 0]
-    true_treatment_effect_kg_ha = 460.0
+    # Simulate realistic spatially autocorrelated field yield gradient (+1200 kg ha^-1 across field)
+    # and Sadras phenotypic plasticity (b > 1): treatment lift increases in high-water-holding zones
+    spatial_fertility_gradient = 720.0 * np.sin(coords_m[:, 0] / 85.0) + 4.5 * coords_m[:, 0]
+    env_baseline = 7600.0 + spatial_fertility_gradient
+    # Plasticity reaction norm: below ~7400 kg ha^-1 (dry ridge), extra N risks haying-off; above 8000 kg ha^-1, strong lift
+    plastic_treatment_lift = -2380.0 + 0.32 * env_baseline
     observed_yields_kg_ha = (
-        8400.0
-        + spatial_fertility_gradient
-        + true_treatment_effect_kg_ha * is_enriched
-        + rng.normal(0.0, 115.0, size=len(strips))
+        env_baseline
+        + plastic_treatment_lift * is_enriched
+        + rng.normal(0.0, 95.0, size=len(strips))
     )
 
     # Raw OLS residual Moran's I (shows strong spatial autocorrelation before spatial detrending)
@@ -274,12 +276,18 @@ def run_ofe_spatial_pipeline(
 
     # Block-paired spatial detrending across adjacent replicate blocks
     paired_deltas_kg_ha: list[float] = []
+    block_control_yields: list[float] = []
+    block_treated_yields: list[float] = []
     for rep in range(1, replicates + 1):
         rep_indices = [idx for idx, s in enumerate(strips) if s["replicate_block"] == rep]
         y_t1 = [observed_yields_kg_ha[i] for i in rep_indices if is_enriched[i] == 1.0]
         y_t0 = [observed_yields_kg_ha[i] for i in rep_indices if is_enriched[i] == 0.0]
         if y_t1 and y_t0:
-            paired_deltas_kg_ha.append(float(np.mean(y_t1) - np.mean(y_t0)))
+            c_mean = float(np.mean(y_t0))
+            t_mean = float(np.mean(y_t1))
+            block_control_yields.append(c_mean)
+            block_treated_yields.append(t_mean)
+            paired_deltas_kg_ha.append(t_mean - c_mean)
 
     # Ordinary kriging prediction at unsampled midpoints
     target_coords = np.array([[45.0, 200.0], [90.0, 200.0], [135.0, 200.0]], dtype=float)
@@ -295,12 +303,27 @@ def run_ofe_spatial_pipeline(
         marginal_treatment_cost_per_ha=marginal_cost_per_ha,
     )
 
+    from agrostack_core.sadras_ecophys import evaluate_phenotypic_plasticity_and_crossover
+
+    plasticity_res = evaluate_phenotypic_plasticity_and_crossover(
+        control_env_yields_kg_ha=block_control_yields,
+        treated_yields_kg_ha=block_treated_yields,
+        crop_price_per_kg=crop_price_per_kg,
+        marginal_treatment_cost_per_ha=marginal_cost_per_ha,
+        cordoba_zone_mean_yields_kg_ha={
+            "ZONE_1_LOW_POTENTIAL": 7150.0,
+            "ZONE_2_MEDIUM_POTENTIAL": 8350.0,
+            "ZONE_3_HIGH_POTENTIAL": 9650.0,
+        },
+    )
+
     return {
         "strip_trial_design": design,
         "raw_ols_residual_morans_i": moran_raw,
         "paired_block_yield_deltas_kg_ha": [round(d, 1) for d in paired_deltas_kg_ha],
         "ordinary_kriging_interpolation": kriging_res,
         "bayesian_roi_evaluation": roi_res,
+        "sadras_phenotypic_plasticity_crossover": plasticity_res.to_dict(),
     }
 
 

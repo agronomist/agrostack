@@ -179,8 +179,16 @@ def simulate_prosail_canopy(
     )
 
 
+from agrostack_core.sadras_ecophys import (
+    compute_canopy_aerodynamic_decoupling_omega,
+    compute_critical_period_grain_number_and_haying_off,
+    compute_sadras_angus_boundary_wue,
+)
+
+
 def simulate_crop_cycle_gxexm(
     pathway: str = "C4",
+    crop: str = "maize",
     t_min_cardinal_c: float = 8.0,
     t_opt_cardinal_c: float = 30.0,
     t_max_cardinal_c: float = 42.0,
@@ -193,8 +201,13 @@ def simulate_crop_cycle_gxexm(
     daily_srad_mj_m2: float = 21.0,
     daily_rh_pct: float = 62.0,
     soil_water_satisfaction_ratio: float = 0.88,
+    seasonal_water_supply_mm: float = 460.0,
+    post_anthesis_water_ratio: float = 0.34,
 ) -> dict[str, Any]:
-    """Run a daily GxExM crop simulation integrating Wang-Engel phenology, VPD hydraulics, PROSAIL canopy, and yield."""
+    """Run a daily GxExM crop simulation integrating Wang-Engel phenology, VPD hydraulics, PROSAIL canopy,
+    Jarvis-McNaughton canopy aerodynamic decoupling (Omega), Sadras critical photothermal window for Grain Number (GN)
+    vs. conserved Seed Weight (GW), and French-Schultz / Sadras-Angus boundary-line Water Use Efficiency (WUE_b).
+    """
     cum_thermal_days = 0.0
     cum_biomass_kg_ha = 0.0
     peak_lai = 0.0
@@ -241,12 +254,44 @@ def simulate_crop_cycle_gxexm(
             break
 
     mid_season_canopy = simulate_prosail_canopy(lai_m2_m2=peak_lai)
-    # Apply heat/water penalty around anthesis to harvest index
-    actual_hi = harvest_index * min(1.0, 0.75 + 0.25 * water_scalar)
-    dry_grain_yield_kg_ha = cum_biomass_kg_ha * actual_hi
+
+    # Sadras & Richards (2014) Level-of-Organization Canopy Aerodynamic Decoupling (Omega)
+    canopy_omega = compute_canopy_aerodynamic_decoupling_omega(
+        lai_m2_m2=peak_lai,
+        leaf_gs_mol_m2_s=hydraulics["medlyn_gs_mol_m2_s"],
+    )
+
+    # Sadras & Angus (2006) Boundary-Line WUE
+    boundary_wue = compute_sadras_angus_boundary_wue(
+        crop=crop,
+        seasonal_water_supply_mm=seasonal_water_supply_mm,
+        vpd_day_kpa=hydraulics["vpd_day_kpa"],
+    )
+
+    # Sadras (2007) Critical Window Grain Number (GN) vs Conserved Grain Weight (GW) & Haying-Off
+    eff_t_mm = boundary_wue.effective_transpiration_mm
+    t_post_mm = eff_t_mm * max(0.05, min(0.65, post_anthesis_water_ratio))
+    t_pre_mm = max(10.0, eff_t_mm - t_post_mm)
+    critical_sink_source = compute_critical_period_grain_number_and_haying_off(
+        crop=crop,
+        total_aboveground_biomass_kg_ha=cum_biomass_kg_ha,
+        critical_window_srad_mj_m2_d=daily_srad_mj_m2,
+        critical_window_tmean_c=t_mean_c,
+        t_base_c=t_min_cardinal_c,
+        critical_window_water_stress_scalar=water_scalar,
+        pre_anthesis_transpiration_mm=t_pre_mm,
+        post_anthesis_transpiration_mm=t_post_mm,
+    )
+
+    # Realized water-limited yield is bounded by both critical-period sink/source yield and Sadras-Angus water frontier
+    dry_grain_yield_kg_ha = min(
+        critical_sink_source.sink_limited_yield_kg_ha,
+        boundary_wue.boundary_water_limited_yield_kg_ha,
+    )
 
     payload = {
         "ecophys": {
+            "crop": crop,
             "pathway": pathway.upper(),
             "wang_engel_daily_rate": round(we_rate, 4),
             "cumulative_thermal_days": round(cum_thermal_days, 2),
@@ -254,9 +299,12 @@ def simulate_crop_cycle_gxexm(
             "rue_g_mj_par": round(effective_rue, 3),
             "vpd_kpa": hydraulics["vpd_day_kpa"],
             "medlyn_gs_mol_m2_s": hydraulics["medlyn_gs_mol_m2_s"],
+            "jarvis_mcnaughton_canopy_omega": canopy_omega["jarvis_mcnaughton_omega"],
             "peak_lai_m2_m2": round(peak_lai, 3),
             "aboveground_biomass_kg_ha": round(cum_biomass_kg_ha, 1),
             "water_limited_yield_kg_ha": round(dry_grain_yield_kg_ha, 1),
+            "sadras_critical_period_sink_source": critical_sink_source.to_dict(),
+            "sadras_angus_boundary_wue": boundary_wue.to_dict(),
             "prosail_peak_canopy": asdict(mid_season_canopy),
         }
     }

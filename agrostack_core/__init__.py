@@ -54,6 +54,17 @@ from agrostack_core.tailgate_explainer import (
     TailgateExplainer,
     compute_practical_fertilizer_dosing,
 )
+from agrostack_core.sadras_ecophys import (
+    AllometricNNICoLimitationResult,
+    BoundaryLineWUEResult,
+    CriticalPeriodSinkSourceResult,
+    PhenotypicPlasticityCrossoverResult,
+    compute_allometric_nni_and_colimitation,
+    compute_canopy_aerodynamic_decoupling_omega,
+    compute_critical_period_grain_number_and_haying_off,
+    compute_sadras_angus_boundary_wue,
+    evaluate_phenotypic_plasticity_and_crossover,
+)
 
 __all__ = [
     "__version__",
@@ -95,5 +106,15 @@ __all__ = [
     "PracticalFieldDosing",
     "TailgateExplainer",
     "compute_practical_fertilizer_dosing",
+    "AllometricNNICoLimitationResult",
+    "BoundaryLineWUEResult",
+    "CriticalPeriodSinkSourceResult",
+    "PhenotypicPlasticityCrossoverResult",
+    "compute_allometric_nni_and_colimitation",
+    "compute_canopy_aerodynamic_decoupling_omega",
+    "compute_critical_period_grain_number_and_haying_off",
+    "compute_sadras_angus_boundary_wue",
+    "evaluate_phenotypic_plasticity_and_crossover",
 ]
+
 

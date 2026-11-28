@@ -320,6 +320,16 @@ def run_soil_biogeochem_pipeline(
         clay_g_kg=clay_g_kg,
     )
 
+    from agrostack_core.sadras_ecophys import compute_allometric_nni_and_colimitation
+
+    sadras_colim = compute_allometric_nni_and_colimitation(
+        crop=crop,
+        standing_biomass_mg_dm_ha=round((target_yield_kg_ha / 0.50) / 1000.0 * 0.45, 2),
+        actual_shoot_n_pct=1.78,
+        actual_transpiration_mm=255.0 * (target_yield_kg_ha / max(1000.0, yw_ceiling_kg_ha)),
+        potential_transpiration_mm=280.0,
+    )
+
     payload: dict[str, Any] = {
         "soil": {
             "wrb_reference_group": wrb_group.value,
@@ -337,6 +347,7 @@ def run_soil_biogeochem_pipeline(
         "maom_pom_partition": maom_pom,
         "rothc_10yr_projection": rothc,
         "quefts_stoichiometry": quefts,
+        "sadras_nni_and_colimitation": sadras_colim.to_dict(),
     }
     eval_report = EvalRunner.evaluate_payload(payload)
     payload["guardrail_verification"] = eval_report.to_dict()

@@ -359,9 +359,86 @@ def test_tailgate_farm_metaphors_and_practical_dosing():
     titles = [c["metaphor_title"] for c in brief["metaphor_cards"]]
     assert any("Barn Louvers" in t for t in titles)
     assert any("Concrete Grain Silo" in t for t in titles)
-    assert any("Wooden Barrel Staves" in t for t in titles)
+    assert any("Two Horses Pulling One Plow" in t for t in titles)
     assert any("Potter's Clay" in t for t in titles)
     assert all(c["five_minute_boot_leather_check"] != "" for c in brief["metaphor_cards"])
     assert "# Tailgate Field Brief" in brief["markdown_card"]
+
+
+def test_victor_sadras_ecophys_colimitation_and_plasticity():
+    from agrostack_core.sadras_ecophys import (
+        compute_allometric_nni_and_colimitation,
+        compute_canopy_aerodynamic_decoupling_omega,
+        compute_critical_period_grain_number_and_haying_off,
+        compute_sadras_angus_boundary_wue,
+        evaluate_phenotypic_plasticity_and_crossover,
+    )
+
+    # 1. French & Schultz / Sadras & Angus Boundary-Line WUE + Attack-the-Premise yield-gap trigger
+    wue_gap = compute_sadras_angus_boundary_wue(
+        crop="wheat",
+        seasonal_water_supply_mm=340.0,
+        vpd_day_kpa=1.35,
+        stubble_cover_fraction=0.40,
+        actual_yield_kg_ha=2100.0,
+    )
+    assert wue_gap.boundary_water_limited_yield_kg_ha > 4500.0
+    assert wue_gap.attack_the_premise_non_water_constraint is True
+    assert "ATTACK THE PREMISE" in wue_gap.diagnostic_note
+
+    # 2. Critical Window Grain Number (GN) vs Conserved Seed Weight (GW) & Haying-Off
+    normal_fill = compute_critical_period_grain_number_and_haying_off(
+        crop="wheat",
+        total_aboveground_biomass_kg_ha=11500.0,
+        pre_anthesis_transpiration_mm=160.0,
+        post_anthesis_transpiration_mm=90.0,
+        nni_at_anthesis=0.98,
+    )
+    haying_off = compute_critical_period_grain_number_and_haying_off(
+        crop="wheat",
+        total_aboveground_biomass_kg_ha=11500.0,
+        pre_anthesis_transpiration_mm=215.0,
+        post_anthesis_transpiration_mm=30.0,
+        nni_at_anthesis=1.10,
+    )
+    assert normal_fill.haying_off_triggered is False
+    assert haying_off.haying_off_triggered is True
+    assert haying_off.realized_grain_weight_mg < normal_fill.realized_grain_weight_mg * 0.85
+
+    # 3. Lemaire, Jeuffroy & Sadras Allometric NNI + Water-Nitrogen Co-Limitation Index (C_WN)
+    colim = compute_allometric_nni_and_colimitation(
+        crop="maize",
+        standing_biomass_mg_dm_ha=6.5,
+        actual_shoot_n_pct=1.62,
+        actual_transpiration_mm=240.0,
+        potential_transpiration_mm=265.0,
+    )
+    assert 0.85 <= colim.nni <= 1.05
+    assert colim.co_limitation_index_cwn > 0.85
+
+    # 4. Jarvis-McNaughton Canopy Aerodynamic Decoupling (Omega)
+    omega_sparse = compute_canopy_aerodynamic_decoupling_omega(lai_m2_m2=0.8, leaf_gs_mol_m2_s=0.25, wind_speed_m_s=4.0)
+    omega_dense = compute_canopy_aerodynamic_decoupling_omega(lai_m2_m2=5.2, leaf_gs_mol_m2_s=0.25, wind_speed_m_s=1.8)
+    assert omega_dense["jarvis_mcnaughton_omega"] > omega_sparse["jarvis_mcnaughton_omega"]
+
+    # 5. Finlay-Wilkinson Phenotypic Plasticity Slope (b) & Environmental Crossover Yield (Y_crossover)
+    plast = evaluate_phenotypic_plasticity_and_crossover(
+        control_env_yields_kg_ha=[6800.0, 7400.0, 8100.0, 8900.0, 9600.0, 10200.0],
+        treated_yields_kg_ha=[6620.0, 7380.0, 8340.0, 9380.0, 10310.0, 11100.0],
+        crop_price_per_kg=0.24,
+        marginal_treatment_cost_per_ha=68.0,
+        cordoba_zone_mean_yields_kg_ha={
+            "ZONE_1_LOW_POTENTIAL": 6900.0,
+            "ZONE_2_MEDIUM_POTENTIAL": 8400.0,
+            "ZONE_3_HIGH_POTENTIAL": 9900.0,
+        },
+    )
+    assert plast.plasticity_slope_b > 1.25
+    assert plast.environmental_crossover_yield_kg_ha is not None
+    assert 7200.0 <= plast.environmental_crossover_yield_kg_ha <= 7600.0
+    z_decisions = {z["zone_id"]: z["sadras_plasticity_decision"] for z in plast.zone_recommendations}
+    assert z_decisions["ZONE_1_LOW_POTENTIAL"] == "CROSSOVER_PENALTY_REDUCE_INPUT_BELOW_CONTROL"
+    assert z_decisions["ZONE_3_HIGH_POTENTIAL"] == "PROFITABLE_PLASTIC_RESPONSE_ADOPT_ENRICHED_RATE"
+
 
 
