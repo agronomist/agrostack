@@ -5,6 +5,7 @@ file_names:
   - worker.md
   - references/aez_tier_routing_matrix.md
   - references/si_units_and_wrb_taxonomy_adapters.md
+  - references/practical_recipes_and_workflows.md
   - playbooks/adversarial-interrogation.md
 ---
 # 00-agro-router: Master Stage-Gated Agronomic Orchestrator

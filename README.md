@@ -81,13 +81,40 @@ agrostack/
 ```mermaid
 flowchart TD
     U["User Query / Field Observations / Lab Report"] --> R["00-agro-router<br/>SI Harmonization + WRB Translation + AEZ/Tier DAG"]
-    R --> S1["01-crop-physiology-ecophys<br/>Wang-Engel + Slafer Em-TS/TS-An & SDW_a*FE + Sadras WUE_b + PROSAIL"]
-    R --> S2["02-soil-biogeochem-nutrition<br/>MAOM/POM Hassink + RothC + QUEFTS + Sadras C_WN + Slafer GS31 Split"]
+    R --> S1["01-crop-physiology-ecophys<br/>Wang-Engel + Slafer Em-TS/TS-An & SDW_a*FE + Otegui PGR_s + Passioura ESW + Hall SLN"]
+    R --> S2["02-soil-biogeochem-nutrition<br/>MAOM/POM + RothC/NUANCES + QUEFTS + Cassman Y_E/NUE + Giller ISFM/BNF + Slafer GS31 Split"]
     S1 --> S3["03-remote-sensing-geospatial<br/>Sentinel-1/2 + Córdoba MULTISPATI-PCA Fuzzy c-Means + EnKF"]
-    S2 --> S4["04-equipment-telemetry-vra<br/>Yield Monitor Cleaning + ISO 11783 TASKDATA.XML + ISO 10625 Nozzles"]
+    S2 --> S4["04-equipment-telemetry-vra<br/>Yield Monitor Cleaning + Otegui Seeding Uniformity + ISO 11783 TASKDATA.XML + Nozzles"]
     S3 --> S4
-    S2 --> S5["05-field-ops-logistics<br/>Atterberg Plastic Limit Trafficability + Capacitated VRP + Q10 Cold-Chain"]
+    S2 --> S5["05-field-ops-logistics<br/>Atterberg Plastic Limit + Passioura 2.0 MPa Penetrometer Gate + CVRP + Q10 Cold-Chain"]
     S3 --> S5
-    S4 --> S6["06-on-farm-experiments-evals<br/>Mirror Strip Trials + Moran's I + Kriging + Sadras Plasticity Crossover + Bayesian ROI"]
+    S4 --> S6["06-on-farm-experiments-evals<br/>Mirror Strip Trials + Moran's I + Kriging + Sadras Plasticity Crossover + Giller VCR + Bayesian ROI"]
     S1 & S2 & S3 & S4 & S5 & S6 --> S7["07-tailgate-advisor<br/>Farm Metaphors + 5-Min Boot-Leather Checks + 50-kg Bag / 10-m Row Dosing"]
 ```
+
+---
+
+## How to Use `agrostack` in Practice
+
+See [`00-agro-router/references/practical_recipes_and_workflows.md`](.agent/skills/00-agro-router/references/practical_recipes_and_workflows.md) for five complete, copy-pasteable end-to-end recipes across smallholder, mid-scale, and broadacre systems.
+
+### 1. Install into Any Workspace (Zero Dependencies)
+```bash
+git clone https://github.com/agronomist/agrostack.git
+```
+- **Claude Code**: Automatically loads `.claude/skills/00-agro-router` through `.claude/skills/07-tailgate-advisor`.
+- **Cursor / Antigravity / Agent Skills**: Automatically loads `.agent/skills/00-agro-router` through `.agent/skills/07-tailgate-advisor`.
+
+### 2. How to Prompt `agrostack` (The `pstack` Pattern)
+1. **Default Orchestrated Run (`/00-agro-router`)**:
+   Give your raw regional numbers (in `bu/ac`, `sacas/ha`, `ppm` Mehlich/Bray/Colwell, USDA/SiBCS/ASC soil names, or satellite readings) and state the decision you need to make. `00-agro-router` automatically converts everything to canonical SI units (`GATE-0`) and IUSS WRB 2022 soil groups (`GATE-1`), scales uncertainty by Data Tier (`GATE-2`), adapts to farming scale (`GATE-3`), and chains the required domain skills (`01` through `07`).
+2. **Direct Domain Skill Invocation**:
+   Invoke a specific leaf skill directly when you want focused work on one subsystem:
+   - `/01-crop-physiology-ecophys` — Diagnose yield gaps against the Sadras–Angus $WUE_b$ boundary line, partition Slafer's $\text{Em--TS}$ vs. $\text{TS--An}$ floret-survival phases, check Otegui's silking $\text{PGR}_s$ barrenness cliff, discount lab $\text{PAW}$ by Passioura's $2.0\text{ MPa}$ biopore root-clumping factor, or check Hall's $+5^\circ\text{C}$ organ heat shock.
+   - `/02-soil-biogeochem-nutrition` — Harmonize soil test P/K, check Hassink's MAOM clay-silt saturation vault, run QUEFTS bounded by Cassman's $80\text{--}85\%$ Exploitable Yield Ceiling ($Y_E$), apply Giller's ISFM non-responsive outfield gate & $\text{BNF}$ balance ($\Delta N_{\text{legume}}$), and split N into Slafer's GS30/GS31 floret-rescue window.
+   - `/03-remote-sensing-geospatial` — Fuse Sentinel-2 Red-Edge with all-weather Sentinel-1 SAR $\text{RVI}$ under monsoon clouds and delineate contiguous **Córdoba et al. MULTISPATI-PCA + Fuzzy $c$-Means** management zones.
+   - `/04-equipment-telemetry-vra` — Clean raw combine yield monitor logs, check Otegui planter singulation/speed limits, generate ISO 11783-10 `TASKDATA.XML` prescriptions, and select ISO 10625 nozzles.
+   - `/05-field-ops-logistics` — Run the $0.92 \times \text{Atterberg Plastic Limit}$ trafficability gate, route machinery fleets via Clarke–Wright + 2-Opt CVRP, and schedule $Q_{10}$ cold-chain precooling.
+   - `/06-on-farm-experiments-evals` — Design mirror strip trials ($A\text{-}B \mid B\text{-}A$), map Sadras's Phenotypic Plasticity Crossover Yield ($Y_{\text{crossover}}$) across Córdoba zones, check Giller's smallholder $\text{VCR} \ge 2.0\text{--}3.0$ & whole-farm household income, and compute Bayesian $P(\text{Net Return} > 0)$.
+   - `/07-tailgate-advisor` — Translate any technical analysis into plain-spoken **Farm Metaphors**, stoichiometric **MAP/Urea/MOP $50\text{-kg bag}$ & $10\text{-m row}$ guides**, and **5-Minute Boot-Leather Field Checks**.
+
