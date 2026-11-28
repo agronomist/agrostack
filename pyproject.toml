@@ -1,0 +1,35 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "agrostack"
+version = "0.2.0"
+description = "Globally calibrated, open-source agentic skill suite and mechanistic evaluation engine for global agriculture (SI units, WRB soils, AEZ routing)"
+readme = "README.md"
+requires-python = ">=3.11"
+license = { text = "Apache-2.0" }
+authors = [
+    { name = "agrostack Contributors" }
+]
+keywords = ["agriculture", "agronomy", "ecophysiology", "biogeochemistry", "remote-sensing", "isobus", "wrb", "si-units", "agent-skills"]
+dependencies = [
+    "pydantic>=2.7.0",
+    "numpy>=1.26.0",
+    "scipy>=1.13.0",
+    "xarray>=2024.3.0",
+    "rasterio>=1.3.10",
+    "pyyaml>=6.0.1",
+    "pytest>=8.1.0",
+]
+
+[project.scripts]
+agrostack-eval = "agrostack_core.eval_runner:main"
+agrostack-route = "agrostack_core.dag_router:main"
+
+[tool.hatch.build.targets.wheel]
+packages = ["agrostack_core"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-v --tb=short"

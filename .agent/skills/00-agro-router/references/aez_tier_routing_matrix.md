@@ -1,0 +1,14 @@
+# FAO Agro-Ecological Zone (AEZ) & Data Tier Routing Matrix
+
+| FAO AEZ Macro-Zone | Latitude / Climate Envelope | Dominant WRB Soil Groups | Key Routing Adaptations |
+|---|---|---|---|
+| `AEZ_1_TROPICAL_WARM_HUMID` | $\|\phi\| \le 23.5^\circ$, $P \ge 1500\text{ mm}$, $T \ge 18^\circ\text{C}$ | Ferralsol, Acrisol, Plinthosol, Gleysol | High optical cloud cover (>70%): force Sentinel-1 SAR VH/VV fusion in `03-remote-sensing-geospatial`; account for strong P-fixation & $\text{Al}^{3+}$ toxicity in `02-soil-biogeochem-nutrition`. |
+| `AEZ_2_TROPICAL_WARM_SUBHUMID` | $\|\phi\| \le 23.5^\circ$, $800 \le P < 1500\text{ mm}$ | Ferralsol, Lixisol, Nitisol, Arenosol |Cerrado/Savanna double-cropping window (Soybean-Maize Safrinha): enforce strict trafficability & harvest-to-sowing turnaround in `05-field-ops-logistics`. |
+| `AEZ_3_TROPICAL_WARM_SEMIARID` | $\|\phi\| \le 23.5^\circ$, $P < 800\text{ mm}$ | Lixisol, Vertisol, Calcisol, Arenosol | High VPD (>2.5 kPa) stomatal closure and vapor-pressure limit in `01-crop-physiology-ecophys`; cap N topdressing under soil moisture deficit. |
+| `AEZ_4_TROPICAL_COOL_HIGHLAND` | $\|\phi\| \le 23.5^\circ$, Elevation $\ge 1500\text{ m}$ | Andosol, Nitisol, Cambisol, Umbrisol | Allophanic Andosol P-retention (>85%) & high MAOM saturation ceilings; night frost risk check in Wang-Engel thermal time. |
+| `AEZ_5_SUBTROPICAL_HUMID` | $23.5^\circ < \|\phi\| \le 38^\circ$, $P \ge 900\text{ mm}$ | Acrisol, Luvisol, Phaeozem, Fluvisol | Rice-wheat / humid subtropical rotation: monitor anaerobic-aerobic N mineralization shifts in RothC/QUEFTS. |
+| `AEZ_6_SUBTROPICAL_SEMIARID_ARID` | $23.5^\circ < \|\phi\| \le 38^\circ$, $P < 900\text{ mm}$ | Calcisol, Vertisol, Solonetz, Solonchak | Alkaline pH (>7.5) & sodicity (ESP >= 6%): enforce Olsen/Colwell P extraction rules and salinity ECe osmotic penalty. |
+| `AEZ_7_MEDITERRANEAN` | $30^\circ \le \|\phi\| \le 42^\circ$, winter rain $350\text{--}900\text{ mm}$ | Luvisol, Calcisol, Cambisol, Vertisol | Terminal anthesis heat/drought stress in winter cereals & tree crops; prioritize thermal LST water stress index. |
+| `AEZ_8_TEMPERATE_OCEANIC_SUBCONTINENTAL` | $38^\circ < \|\phi\| \le 58^\circ$, $P \ge 650\text{ mm}$ | Luvisol, Cambisol, Stagnosol, Retisol | Wet autumn/spring compaction hazard: enforce Atterberg plastic limit & wheel-load rutting gate in `05-field-ops-logistics`. |
+| `AEZ_9_TEMPERATE_CONTINENTAL_STEPPE` | $38^\circ < \|\phi\| \le 58^\circ$, $P < 650\text{ mm}$ | Chernozem, Kastanozem, Phaeozem | High inherent SOM/MAOM stocks: evaluate POM vs MAOM depletion and snowmelt soil moisture storage. |
+| `AEZ_10_BOREAL_COLD` | $\|\phi\| > 58^\circ$ | Podzol, Histosol, Cryosol, Gleysol | Photoperiod + vernalization coupling in Wang-Engel phenology; short frost-free workability windows. |

@@ -1,0 +1,35 @@
+# Python & uv virtual environments / caches
+.venv/
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+*.egg-info/
+dist/
+build/
+
+# Working decision logs (per pstack /show-me-your-work: local by default)
+decisions.tsv
+.audit/
+
+# Home directory / VM environment files (when repo root is /home/antigravity)
+.android/
+.bash_history
+.bash_logout
+.bashrc
+.cache/
+.config/
+.gemini/
+.gitconfig
+.gradle/
+.local/
+.npm/
+.pyenv/
+.profile
+.python_history
+.ssh/
+.viminfo
+.wget-hsts
+agrostack/
+agronomist/
+upload/
