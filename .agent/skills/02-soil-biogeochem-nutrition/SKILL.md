@@ -82,6 +82,11 @@ Never assume legumes automatically fix $75\%$ of their N demand or always leave 
 
 1. **QUEFTS Coupled N-P-K**: Harmonize extractants to **Olsen-P** and **$\text{NH}_4\text{OAc}$-K**, compute $S_P, S_K$, and solve $\text{Rate}_i = \max(0, (U_i - S_i)/r_i)$ at $Y_{\text{target}} \le Y_E$.
 2. **Allometric $\text{NNI}$ & Water–Nitrogen Co-Limitation**: $\%N_c = a W^{-b}$, $\text{NNI} = \%N / \%N_c$, and $C_{\text{WN}} = 1 - |S_W - S_N|$.
+   - **Maize critical curve** (shoot dry matter $W$, $\text{Mg ha}^{-1}$; fitted on irrigated maize, [doi:10.1023/A:1004783431055](https://doi.org/10.1023/A:1004783431055)): $\%N_c = 3.4\,W^{-0.37}$ for $1 \le W \le 22$; hold $\%N_c = 3.4$ for $W < 1$. Do not extrapolate above $22$, and do not apply it to another crop.
+   - **Needs two measurements**: shoot biomass and shoot N concentration. A tissue %N or a greenness index alone is not an NNI.
+   - **Water first**: read low NNI together with water status. In wheat, curves built on well-watered crops overestimated N deficiency under water stress ([doi:10.3389/fpls.2018.00406](https://doi.org/10.3389/fpls.2018.00406)).
+   - **Local calibration**: $\text{NNI} = 1$ is the curve, not a proven local yield target. Across US Midwest sites, the NNI at which tasseling-stage maize reached its yield plateau ranged from $0.62$ to $1.75$ ([preprint](https://www.preprints.org/manuscript/202307.0123/v1)).
+   - **Status is not a dose**: NNI does not give a fertilizer rate. A rate also needs expected remaining biomass, soil N supply, recovery efficiency, weather and prices. State those inputs or say the rate cannot be derived.
 3. **Phasic N Split**:
    - **Phase 1 ($\text{Sowing / Em--TS}$)**: $25\text{--}30\%$ of N + $100\%$ of banded P (plus in-hole manure on Type 3 soils).
    - **Phase 2 ($\text{GS30--GS31 Stem Elongation / V6--V10}$)**: $60\text{--}65\%$ of N (maximizes $\text{RE}_N$ and rescues F3/F4 florets).
@@ -94,3 +99,5 @@ Never assume legumes automatically fix $75\%$ of their N demand or always leave 
 - **`GATE-SOIL-1`**: Fine-earth texture $\text{sand} + \text{silt} + \text{clay} = 1000 \pm 5\,\text{g kg}^{-1}$ and $\theta_{\text{wp}} < \theta_{\text{fc}} < \theta_{\text{sat}} \le 1 - \frac{\rho_b}{2.65} + 0.06$.
 - **`GATE-SOIL-2`**: $\text{MAOM-C} \le 1.15 \times C_{\text{sat, MAOM}}$ and RothC crop residue input $C_{\text{residue}} \le C_{\text{residue, max}}$ after livestock/termite off-take (`NUANCES` mass-balance gate).
 - **`GATE-SOIL-3`**: Bound QUEFTS target yield at **$Y_E = 0.80\text{--}0.85 \times Y_w$**, enforce **ISFM Rehabilitation Gate** on Type 3 Non-Responsive Outfields before recommending straight mineral NPK, and compute legume N credits via $\%\text{Ndfa}$ vs. $\text{NHI}$.
+- **`GATE-SOIL-4`**: Never convert NNI into an N rate without the extra inputs listed in Section 6, and never report N deficiency from NNI without stating the crop's water status (or that it is unknown).
+- **`GATE-SAFETY`**: Apply the [safety rules](../00-agro-router/references/safety_rules.md) before giving any rate, product or machine setting.

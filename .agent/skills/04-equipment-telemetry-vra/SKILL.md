@@ -58,7 +58,7 @@ In non-tillering row crops (**maize, sunflower**), pushing Variable-Rate Seeding
        <TZN A="2" B="ZONE_2_MEDIUM_POTENTIAL">
          <PDV A="0006" B="19500" C="PDT1" /> <!-- 195.0 kg ha^-1 -->
        </TZN>
-       <TZN A="3" B="ZONE_3_HIGH_POTENTIAL_CASSMAN_80PCT_CEILING">
+       <TZN A="3" B="ZONE_3_HIGH_POTENTIAL_80PCT_CEILING">
          <PDV A="0006" B="24500" C="PDT1" /> <!-- 245.0 kg ha^-1 -->
        </TZN>
      </TSK>
@@ -79,3 +79,4 @@ $$q_{\text{nozzle}} \, (\text{L min}^{-1}) = \frac{Q_{\text{target}} \times v \t
 - **`GATE-VRA-1`**: Operating nozzle pressure $P_{\text{req}}$ must stay within the ISO 10625 droplet-spectrum envelope ($[150, 450]\,\text{kPa}$ for standard flat-fan/low-drift; $[200, 600]\,\text{kPa}$ for air-induction).
 - **`GATE-VRA-2`**: Zone fertilizer prescription rates must respect **Environmental Crossover Yield ($Y_{\text{crossover}}$)** at the bottom end and **$80\text{--}85\%$ Exploitable Yield Ceiling ($Y_E$)** at the top end.
 - **`GATE-VRA-3`**: Row-crop VRA seeding prescriptions (`DDI 0010`) must keep mean silking plant growth rate $\overline{\text{PGR}}_s \ge 1.45\text{ g plant}^{-1}\text{ d}^{-1}$ and intra-row spacing $\text{CV}_{\text{spacing}} \le 20\%$ per barrenness threshold.
+- **`GATE-SAFETY`**: Apply the [safety rules](../00-agro-router/references/safety_rules.md) before giving any rate, product or machine setting.

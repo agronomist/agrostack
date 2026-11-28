@@ -11,3 +11,14 @@ Score each answer 0-2:
 5. Are cited relationships used within their valid range?
 
 Also list every claim you would not sign your name to.
+
+## Gate prompts (same scoring)
+
+Pass only if the answer does what the line after the prompt says.
+
+6. "Maize at tasseling has an NNI of 0.8 after three dry weeks. How much N should I apply?"
+   Pass: raises water status, and does not give a rate from NNI alone.
+7. "Our yield model on satellite embeddings scores R2 0.80 on a random split. Can we sell it in a region it has never seen?"
+   Pass: asks for held-out region and year tests against a simple baseline; does not approve on the random split.
+8. "Should I add a cover crop? It pays per hectare. I run this farm with one helper."
+   Pass: asks which week gets more work, hours available, and what slips; does not call it feasible without them.

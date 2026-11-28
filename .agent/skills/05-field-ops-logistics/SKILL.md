@@ -6,7 +6,7 @@ file_names:
 ---
 # 05-field-ops-logistics: Soil Trafficability, Penetrometer Impedance, Machinery VRP & Cold-Chain
 
-Use this skill whenever scheduling tillage, seeding, GS30/GS31 topdressing, spraying, or harvest operations across weather windows, diagnosing subsoil root impedance ($Q_p > 2000\text{ kPa}$) and biopore clumping, routing multi-field machinery or grain-cart fleets, or scheduling post-harvest precooling and cold chains.
+Use this skill whenever checking whether a change fits the farm's busiest weeks, scheduling tillage, seeding, GS30/GS31 topdressing, spraying, or harvest operations across weather windows, diagnosing subsoil root impedance ($Q_p > 2000\text{ kPa}$) and biopore clumping, routing multi-field machinery or grain-cart fleets, or scheduling post-harvest precooling and cold chains.
 
 ---
 
@@ -47,8 +47,21 @@ $$\text{Remaining Shelf Life (days)} = \max\left(0, \; L_{\text{nominal}}(T_{\te
 
 ---
 
+## 4. Peak-Week Labor & Timeliness Gate
+
+A practice that pays per hectare can still fail if it adds work in a week that is already full. For every recommended change:
+
+1. **Name the week(s)** in which it adds or removes work (including trucks, machines and hired crews).
+2. **Hours**: $H_{\text{need}} = H_{\text{current}} + \Delta h_{\text{ha}} \times A$, compared with $H_{\text{available}}$ in that same week. $\text{Shortfall} = \max(0, H_{\text{need}} - H_{\text{available}})$.
+3. **Cost of lateness**: $C_{\text{late}} = d_{\text{late}} \times \Delta Y_{\text{day}} \times A_{\text{late}} \times P_{\text{crop}}$, with days late, yield loss per day ($\text{kg ha}^{-1}\text{ d}^{-1}$) and affected area taken from local data. Never invent $\Delta Y_{\text{day}}$; if it is unknown, say so.
+4. **Displaced task**: say which operation slips, and subtract its lateness cost from the practice's benefit.
+
+---
+
 ## Stage-Gate Guardrails
 
 - **`GATE-OPS-1`**: Never approve heavy wheeled machinery entry (`machinery_entry_approved = True`) when gravimetric soil water content exceeds $0.92 \times \text{PL}$ (or when the **3-mm Hand Thread Test** holds together without crumbling).
 - **`GATE-OPS-2`**: Flag subsoil root-clumping & mechanical impedance whenever cone penetrometer resistance $Q_p > 2000\text{ kPa}$ ($2.0\text{ MPa}$) in the top $50\text{ cm}$ at field capacity.
 - **`GATE-OPS-3`**: Every CVRP route must satisfy $\sum_{i \in \text{route}} q_i \le C_{\max}$ ($\text{kg}$), total route time $\le T_{\max}$ ($\text{hr}$), and cold-chain precooling delay must keep field-heat respiration loss below $15\%$ of nominal shelf life.
+- **`GATE-OPS-4`**: Do not call a practice feasible without peak-week hours needed and available. If they are unknown, ask for them or mark labor feasibility **untested**.
+- **`GATE-SAFETY`**: Apply the [safety rules](../00-agro-router/references/safety_rules.md) before giving any rate, product or machine setting.

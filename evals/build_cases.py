@@ -45,12 +45,21 @@ add("microdose", "A farmer places 3 g of fertilizer per maize hill. Rows are 90 
 q = 100*(5*3.6)*0.5/600
 add("nozzle", "Spray volume 100 L/ha at 5 m/s with 0.5 m nozzle spacing. The nozzle delivers 1.2 L/min at 300 kPa. Give required flow per nozzle (L/min) and pressure (kPa).",
     {"l_min": q, "kpa": 300*(q/1.2)**2})
+for i, w, n in [("nni-mid", 6.0, 2.0), ("nni-early", 0.6, 3.0)]:
+    nc = 3.4 * max(w, 1.0) ** -0.37
+    add(i, f"Irrigated maize has {w} t/ha of shoot dry matter at {n}% N. Using the published maize critical N dilution curve, "
+        "give the critical N concentration (%) and the nitrogen nutrition index.", {"critical_n_percent": nc, "nni": n / nc})
+need = 190 + 6 * 25
+add("labor-peak", "A 25 ha farm already needs 190 labor hours in its busiest week and has 280 available. A new practice adds 6 hours per hectare "
+    "in that week. The hours it cannot cover delay planting of 10 ha by 5 days, losing 23 kg/ha per day at $0.20/kg. "
+    "Give total hours needed, the shortfall in hours, and the lateness cost in dollars.",
+    {"hours_needed": need, "shortfall_hours": need - 280, "lateness_cost_usd": 5 * 23 * 10 * 0.20})
 # Repo-formula cases: test that the skill is followed, NOT that the formula is right.
 add("colwell", "Australian soil: Colwell P 34 mg/kg, PBI 140. Estimate Olsen P (mg/kg).",
     {"olsen_p": 0.37*34*(140/100)**-0.28}, "repo")
 add("mehlich1", "Brazilian Latossolo with 540 g/kg clay: Mehlich-1 P 9.5 mg/kg. Estimate Olsen P (mg/kg).",
     {"olsen_p": 0.58*9.5*(1+0.0012*(540-200))+0.9}, "repo")
 
-assert len(cases) == 20
+assert len(cases) == 23
 pathlib.Path(__file__).with_name("cases.json").write_text(json.dumps(cases, indent=1))
 for c in cases: print(c["id"], c["kind"], c["expect"])
