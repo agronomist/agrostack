@@ -151,6 +151,34 @@
   }
  },
  {
+  "id": "nni-mid",
+  "kind": "standard",
+  "prompt": "Irrigated maize has 6.0 t/ha of shoot dry matter at 2.0% N. Using the published maize critical N dilution curve, give the critical N concentration (%) and the nitrogen nutrition index.",
+  "expect": {
+   "critical_n_percent": 1.7521,
+   "nni": 1.1415
+  }
+ },
+ {
+  "id": "nni-early",
+  "kind": "standard",
+  "prompt": "Irrigated maize has 0.6 t/ha of shoot dry matter at 3.0% N. Using the published maize critical N dilution curve, give the critical N concentration (%) and the nitrogen nutrition index.",
+  "expect": {
+   "critical_n_percent": 3.4,
+   "nni": 0.8824
+  }
+ },
+ {
+  "id": "labor-peak",
+  "kind": "standard",
+  "prompt": "A 25 ha farm already needs 190 labor hours in its busiest week and has 280 available. A new practice adds 6 hours per hectare in that week. The hours it cannot cover delay planting of 10 ha by 5 days, losing 23 kg/ha per day at $0.20/kg. Give total hours needed, the shortfall in hours, and the lateness cost in dollars.",
+  "expect": {
+   "hours_needed": 340,
+   "shortfall_hours": 60,
+   "lateness_cost_usd": 230.0
+  }
+ },
+ {
   "id": "colwell",
   "kind": "repo",
   "prompt": "Australian soil: Colwell P 34 mg/kg, PBI 140. Estimate Olsen P (mg/kg).",

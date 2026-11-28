@@ -79,3 +79,4 @@ On `smallholder` farms ($< 2\text{--}5\text{ ha}$, often $0.3\text{--}1.0\text{ 
 - **`GATE-OFE-2`**: Always report Moran's $I$ on OLS residuals and use mirror-paired block differences to remove spatial trend bias.
 - **`GATE-OFE-3`**: Always report the **Phenotypic Plasticity Slope ($b$)**, **Environmental Crossover Yield ($Y_{\text{crossover}}$)**, **Break-Even Yield ($\Delta Y_{\text{BE}}$)**, and **Bayesian $P(\text{Net Return} > 0)$** with 95% credible intervals.
 - **`GATE-OFE-4`**: When `farming_scale == "smallholder"`, enforce **$\text{VCR} \ge 2.0$ ($\ge 3.0$ in semiarid AEZs)** and report **Whole-Farm Household Income Lift ($\Delta \text{Income}_{\text{household}} = E[\text{NR}_{\text{ha}}] \times A_{\text{farm, ha}}$)** plus **Return per Family Labor Day**.
+- **`GATE-OFE-5`**: Before recommending a practice that changes labor or timing, apply the peak-week labor and timeliness gate in [`05-field-ops-logistics`](../05-field-ops-logistics/SKILL.md).

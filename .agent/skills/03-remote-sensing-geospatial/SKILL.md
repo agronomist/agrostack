@@ -1,6 +1,6 @@
 ---
 name: 03-remote-sensing-geospatial
-description: Multi-sensor earth observation fusion, MULTISPATI-PCA + Fuzzy c-Means management zone delineation, and Ensemble Kalman Filter (EnKF) data assimilation skill for agrostack. Handles Sentinel-2 L2A / PlanetScope optical reflectance, SCL cloud & shadow masking, Sentinel-1 C-band SAR (VH/VV backscatter & Radar Vegetation Index RVI), Thermal Land Surface Temperature (LST) / CWSI, and EnKF crop state assimilation (LAI, SWC) in strict SI units.
+description: Multi-sensor earth observation fusion, MULTISPATI-PCA + Fuzzy c-Means management zone delineation, Ensemble Kalman Filter (EnKF) data assimilation, and hold-out testing of yield models and embeddings skill for agrostack. Handles Sentinel-2 L2A / PlanetScope optical reflectance, SCL cloud & shadow masking, Sentinel-1 C-band SAR (VH/VV backscatter & Radar Vegetation Index RVI), Thermal Land Surface Temperature (LST) / CWSI, and EnKF crop state assimilation (LAI, SWC) in strict SI units.
 file_names:
   - references/multisensor_band_and_sar_specs.md
 ---
@@ -64,9 +64,23 @@ where $\mathbf{P}_t^f$ is the sample forecast covariance and $\mathbf{R}_t = \te
 
 ---
 
+## 4. Test Gate for Predictive Models & Embeddings
+
+Run this before trusting any model that predicts yield, crop type, N status or "similar fields" from imagery or learned embeddings.
+
+1. **Baseline**: compare against something simple on the same split (vegetation indices plus weather, or the training-set mean).
+2. **Hold out whole regions and whole years.** Random splits let near-duplicate neighbors leak into the test set. In one US county-yield test of annual satellite embeddings, training east and testing west gave corn $R^2 = 0.02$, against $0.66$ for conventional remote-sensing features; US-to-Argentina soybean gave $-2.13$ against $0.27$ ([arXiv:2601.00857](https://arxiv.org/abs/2601.00857), preprint). These results apply to that model and those tasks.
+3. **Neighbor check**: before using nearest-neighbor similarity, have an agronomist judge pairs already known to be alike or different.
+4. **Confounding check**: confirm each class or yield level spans several locations and years.
+5. **Versioning**: store the embedding model name and version with every vector; do not compare vectors across versions without a compatibility test.
+6. **Report by subgroup**: errors by region, farm size and management practice.
+
+---
+
 ## Stage-Gate Guardrails
 
 - **`GATE-EO-1`**: Never compute optical indices on pixels with $\text{SCL} \in \{0, 1, 3, 8, 9, 10, 11\}$.
 - **`GATE-EO-2`**: SAR backscatter $\sigma^0_{\text{VV}}, \sigma^0_{\text{VH}}$ must fall in $[-32.0, +5.0]\,\text{dB}$.
 - **`GATE-EO-3`**: EnKF posterior trace variance $\text{Tr}(\mathbf{P}_t^a)$ must be strictly less than prior trace variance $\text{Tr}(\mathbf{P}_t^f)$.
 - **`GATE-EO-4`**: MULTISPATI-PCA zones must satisfy $\text{Moran's } I(\text{sPC}_1) > 0.25$, $\text{FPI} \le 0.75$, and $\text{NCE} \le 0.75$.
+- **`GATE-EO-5`**: State the held-out regions and years and the baseline score with every predictive result. If neither was tested, label the output **unvalidated for this region and season**.
