@@ -110,3 +110,4 @@ accelerating leaf senescence and truncating the grain-filling duration!
 - **`GATE-ECOPHYS-2`**: Effective $\text{RUE}$ must stay within thermodynamic bounds ($C_3 \le 3.8\text{ g MJ}^{-1}\text{ PAR}$; $C_4 \le 5.2\text{ g MJ}^{-1}\text{ PAR}$) and down-regulate when $\text{SLN} < 1.4\text{ g N m}^{-2}$.
 - **`GATE-ECOPHYS-3`**: Evaluate $GN$ via the identity ($\text{SDW}_a \times \text{FE}$) for tillering cereals and hyperbolic $\text{PGR}_s$ threshold (including stand uniformity $\text{CV}_{\text{PGR}}$) for non-tillering row crops.
 - **`GATE-ECOPHYS-4`**: Replace laboratory $\text{PAW}$ with field Extractable Soil Water ($\text{ESW} = \kappa_{\text{root}} \cdot \text{PAW}$) whenever subsoil penetrometer resistance $Q_p > 1500\text{ kPa}$ or biopore root clumping is present, and enforce $f_{\text{post}} \ge 0.30$.
+- **`GATE-SAFETY`**: Apply the [safety rules](../00-agro-router/references/safety_rules.md) before giving any rate, product or machine setting.

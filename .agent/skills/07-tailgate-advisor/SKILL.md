@@ -73,3 +73,4 @@ Format grower-facing summaries using this structure:
 
 - **`GATE-TAILGATE-1`**: Every metaphor card must include a non-empty `Measured SI Numbers` line in canonical SI units and a `5-Minute Boot-Leather Field Check`.
 - **`GATE-TAILGATE-2`**: Commercial fertilizer product rates ($\text{MAP} + \text{Urea} + \text{MOP}$) must stoichiometrically match elemental $\text{N}, \text{P}, \text{K}$ ($\text{kg ha}^{-1}$) within $\pm 0.5\text{ kg ha}^{-1}$ and partition N across $\text{Em--TS}$ and $\text{TS--An}$ phases.
+- **`GATE-SAFETY`**: Apply the [safety rules](../00-agro-router/references/safety_rules.md) before giving any rate, product or machine setting.

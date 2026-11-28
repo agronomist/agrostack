@@ -84,3 +84,4 @@ Run this before trusting any model that predicts yield, crop type, N status or "
 - **`GATE-EO-3`**: EnKF posterior trace variance $\text{Tr}(\mathbf{P}_t^a)$ must be strictly less than prior trace variance $\text{Tr}(\mathbf{P}_t^f)$.
 - **`GATE-EO-4`**: MULTISPATI-PCA zones must satisfy $\text{Moran's } I(\text{sPC}_1) > 0.25$, $\text{FPI} \le 0.75$, and $\text{NCE} \le 0.75$.
 - **`GATE-EO-5`**: State the held-out regions and years and the baseline score with every predictive result. If neither was tested, label the output **unvalidated for this region and season**.
+- **`GATE-SAFETY`**: Apply the [safety rules](../00-agro-router/references/safety_rules.md) before giving any rate, product or machine setting.

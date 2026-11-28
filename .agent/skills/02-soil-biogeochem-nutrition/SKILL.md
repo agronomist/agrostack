@@ -100,3 +100,4 @@ Never assume legumes automatically fix $75\%$ of their N demand or always leave 
 - **`GATE-SOIL-2`**: $\text{MAOM-C} \le 1.15 \times C_{\text{sat, MAOM}}$ and RothC crop residue input $C_{\text{residue}} \le C_{\text{residue, max}}$ after livestock/termite off-take (`NUANCES` mass-balance gate).
 - **`GATE-SOIL-3`**: Bound QUEFTS target yield at **$Y_E = 0.80\text{--}0.85 \times Y_w$**, enforce **ISFM Rehabilitation Gate** on Type 3 Non-Responsive Outfields before recommending straight mineral NPK, and compute legume N credits via $\%\text{Ndfa}$ vs. $\text{NHI}$.
 - **`GATE-SOIL-4`**: Never convert NNI into an N rate without the extra inputs listed in Section 6, and never report N deficiency from NNI without stating the crop's water status (or that it is unknown).
+- **`GATE-SAFETY`**: Apply the [safety rules](../00-agro-router/references/safety_rules.md) before giving any rate, product or machine setting.

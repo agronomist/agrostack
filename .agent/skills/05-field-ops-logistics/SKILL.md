@@ -64,3 +64,4 @@ A practice that pays per hectare can still fail if it adds work in a week that i
 - **`GATE-OPS-2`**: Flag subsoil root-clumping & mechanical impedance whenever cone penetrometer resistance $Q_p > 2000\text{ kPa}$ ($2.0\text{ MPa}$) in the top $50\text{ cm}$ at field capacity.
 - **`GATE-OPS-3`**: Every CVRP route must satisfy $\sum_{i \in \text{route}} q_i \le C_{\max}$ ($\text{kg}$), total route time $\le T_{\max}$ ($\text{hr}$), and cold-chain precooling delay must keep field-heat respiration loss below $15\%$ of nominal shelf life.
 - **`GATE-OPS-4`**: Do not call a practice feasible without peak-week hours needed and available. If they are unknown, ask for them or mark labor feasibility **untested**.
+- **`GATE-SAFETY`**: Apply the [safety rules](../00-agro-router/references/safety_rules.md) before giving any rate, product or machine setting.

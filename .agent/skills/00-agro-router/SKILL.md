@@ -4,6 +4,8 @@ description: Master stage-gated orchestrator for agrostack (modeled after pstack
 file_names:
   - worker.md
   - references/aez_tier_routing_matrix.md
+  - references/safety_rules.md
+  - references/constants_registry.md
   - references/si_units_and_wrb_taxonomy_adapters.md
   - references/practical_recipes_and_workflows.md
   - playbooks/adversarial-interrogation.md
@@ -35,6 +37,9 @@ When spawning any domain subagent, the first line of its prompt MUST be:
    - `smallholder` ($< 5\text{ ha}$): Emit actionable 3-zone field guides ($\text{kg ha}^{-1}$, $50\text{-kg bags ha}^{-1}$, and $\text{grams per } 10\text{-m crop row}$), relay/intercrop resilience rules, and low-overhead mirror check strips.
    - `mid_scale` ($5\text{--}200\text{ ha}$): Emit contiguous management zone prescriptions, tractor plastic-limit workability windows, and mirror strip trials.
    - `broadacre` ($> 200\text{ ha}$): Emit ISO 11783-10 (`TASKDATA.XML`) DDI specifications, multi-machine Capacitated VRP schedules, and Sentinel-1/2 EnKF assimilation updates.
+
+5. **`GATE-4` — Safety**:
+   - Apply [`references/safety_rules.md`](references/safety_rules.md) before giving any rate, product or machine setting, and mark estimates that rest on `heuristic` constants in [`references/constants_registry.md`](references/constants_registry.md).
 
 ---
 
