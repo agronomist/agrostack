@@ -21,9 +21,9 @@ Before finalizing a fertilizer prescription, sowing density, or machinery schedu
 - **Perturbation**: A $40\text{ mm}$ rain event raises topsoil ($0\text{--}20\text{ cm}$) volumetric water content to $\theta_v = 0.38\text{ m}^3\text{ m}^{-3}$ right before the scheduled topdressing or fungicide pass.
 - **Calculation**:
   1. Compute gravimetric water content: $w = \frac{\theta_v}{\rho_b} \times 100$ ($\%$).
-  2. Compute Atterberg Lower Plastic Limit: $\text{PL} = 11.2 + 0.31(\%\text{clay}) + 1.85(\%\text{SOC})$ ($+3.5\%$ if `Vertisol`, $+6.0\%$ if `Andosol`).
-  3. **Pass/Fail Criterion**: If $w > 0.92 \times \text{PL}$, ground wheeled machinery entry is **BLOCKED (`NO_GO_COMPACTION_HAZARD`)**.
-  4. **Required Mitigation**: Delay ground entry until $w \le 0.92 \times \text{PL}$ (verified by the **3-mm Hand Thread Test**), or switch to aerial/drone application or ultra-low-ground-pressure tracks ($< 55\text{ kPa}$).
+  2. Compute Atterberg Lower Plastic Limit ($\text{OM}_{\%} = 1.724 \times \%\text{SOC}$): $\text{PL} = 14.22 + 0.005(\%\text{clay})^2 + 3.63(\%\text{OM}) - 0.048(\%\text{clay})(\%\text{OM})$.
+  3. **Pass/Fail Criterion**: If $w > 0.90 \times \text{PL}$, ground wheeled machinery entry is **BLOCKED (`NO_GO_COMPACTION_HAZARD`)**.
+  4. **Required Mitigation**: Delay ground entry until $w \le 0.90 \times \text{PL}$ (verified by the **3-mm Hand Thread Test**), or switch to aerial/drone application or ultra-low-ground-pressure tracks ($< 55\text{ kPa}$).
 
 ### Adversary 3: `ADV-3-BOOTING-HEAT-WAVE-CARPEL-SHRINKAGE` (Pre-Anthesis Ovary Stress Test)
 - **Perturbation**: Mean temperature during the 10-day booting-to-anthesis window ($\text{late TS--An}$) rises $6^\circ\text{C}$ above optimum ($>23^\circ\text{C}$ in temperate cereals; $>31^\circ\text{C}$ in maize).
@@ -41,6 +41,6 @@ For multi-turn or seasonal management runs, maintain an append-only `decisions.t
 ```text
 ts	phase	decision	why	evidence	result
 2026-11-27T14:00:00Z	03-eo-fusion	switched LAI retrieval to Sentinel-1 SAR RVI + delineated 3 MULTISPATI-PCA zones	Sentinel-2 cloud cover was 88% in AEZ_1; sPC1 Moran's I=0.74, FPI=0.22, NCE=0.24	SCL_cloud=0.88, sigma0_VH=-13.8dB	3 contiguous zones delineated
-2026-11-27T14:05:00Z	02-nutrition	split 150 kg N/ha into 45 kg basal (Em-TS) + 90 kg at GS31 (TS-An) + 15 kg booting	floret-rescue rule + C_WN=0.91 co-limitation on Rhodic Ferralsol	Mehlich1_P=9.5->Olsen_P=8.3 mg/kg, NNI=0.94	rescues F3/F4 florets, avoids haying-off
-2026-11-27T14:10:00Z	05-field-ops	blocked wheeled tractor entry on Zone 3 bottomland	gravimetric SWC 26.8% exceeded 0.92 * Plastic Limit (25.3%)	theta_v=0.335, BD=1.25, PL=27.5%	NO_GO_COMPACTION_HAZARD
+2026-11-27T14:05:00Z	02-nutrition	split 150 kg N/ha into 45 kg basal (Em-TS) + 90 kg at GS31 (TS-An) + 15 kg booting	floret-rescue rule + C_WN=0.91 co-limitation on Rhodic Ferralsol	Mehlich1_P=9.5->Olsen_P=8.7 mg/kg, NNI=0.94	rescues F3/F4 florets, avoids haying-off
+2026-11-27T14:10:00Z	05-field-ops	blocked wheeled tractor entry on Zone 3 bottomland	gravimetric SWC 26.8% exceeded 0.90 * Plastic Limit (24.8%)	theta_v=0.335, BD=1.25, PL=27.5%	NO_GO_COMPACTION_HAZARD
 ```

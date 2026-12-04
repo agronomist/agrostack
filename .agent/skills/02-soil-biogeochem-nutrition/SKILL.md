@@ -13,9 +13,9 @@ Use this skill for all soil carbon modeling, WRB horizon interpretation, chemica
 ## 1. Physical Soil Carbon Partitioning: MAOM vs. POM & Saturation
 
 Total Soil Organic Carbon ($\text{SOC}$, $\text{g kg}^{-1}$) is physically split into:
-- **Mineral-Associated Organic Matter ($\text{MAOM-C}$, $< 53\,\mu\text{m}$)**: Decadal-to-centennial residence time, protected by mineral sorption onto clay + fine silt surfaces. Subject to the **mineral saturation ceiling**:
-  $$C_{\text{sat, MAOM}} \, (\text{g kg}^{-1}) = 4.09 + 0.37 \times \left(\frac{\text{clay}_{\text{g/kg}} + 0.5 \times \text{silt}_{\text{g/kg}}}{10}\right)$$
-  As $\text{MAOM-C} / C_{\text{sat, MAOM}} \to 1.0$, marginal mineral stabilization efficiency drops toward zero:
+- **Mineral-Associated Organic Matter ($\text{MAOM-C}$, $< 53\,\mu\text{m}$)**: Decadal-to-centennial residence time, protected by mineral sorption onto clay + fine silt surfaces. Subject to the **mineral saturation ceiling** fitted on uncultivated temperate and tropical soils ([doi:10.1023/A:1004213929699](https://doi.org/10.1023/A:1004213929699)):
+  $$C_{\text{sat, MAOM}} \, (\text{g kg}^{-1}) = 4.09 + 0.37 \times (\%\text{ particles } < 20\,\mu\text{m})$$
+  When the $<20\,\mu\text{m}$ fraction (clay + fine silt) is not measured directly, $\frac{\text{clay}_{\text{g/kg}} + 0.5 \times \text{silt}_{\text{g/kg}}}{10}$ is a heuristic approximation for USDA silt ($2\text{--}50\,\mu\text{m}$). As $\text{MAOM-C} / C_{\text{sat, MAOM}} \to 1.0$, marginal mineral stabilization efficiency drops toward zero:
   $$\eta_{\text{MAOM}} = \max\left(0.05, \; 0.45 \times \left(1 - \min\left(1.0, \frac{\text{MAOM-C}}{C_{\text{sat, MAOM}}}\right)\right)\right)$$
 - **Particulate Organic Matter ($\text{POM-C}$, $> 53\,\mu\text{m}$)**: Labile structural plant fragments ($\text{POM-C} = \text{SOC} - \text{MAOM-C}$) with fast turnover ($1\text{--}5\text{ yr}$) that drive in-season nitrogen mineralization.
 
@@ -57,19 +57,20 @@ Smallholder and mixed farms exhibit sharp within-farm fertility gradients create
 Never assume legumes automatically fix $75\%$ of their N demand or always leave positive N in the soil! Compute symbiotic $\text{N}_2$ fixation and net residue N credit mechanistically:
 
 1. **Percentage of N Derived from the Atmosphere ($\%\text{Ndfa}$)**:
-   Nitrogenase requires $16\text{ ATP}$ per $\text{N}_2$ molecule (demanding adequate **Olsen-P $\ge 12\text{ mg kg}^{-1}$**), **Molybdenum ($\text{Mo}$)** and **Iron ($\text{Fe}$)** cofactors (locked up when $\text{pH}_{\text{H}_2\text{O}} < 5.0$), compatible *Rhizobium* / *Bradyrhizobium* nodulation, and low-to-moderate mineral soil nitrate:
+   Nitrogenase requires $16\text{ ATP}$ per $\text{N}_2$ molecule (demanding adequate **Olsen-P $\ge 12\text{ mg kg}^{-1}$**), **Molybdenum ($\text{Mo}$)** and **Iron ($\text{Fe}$)** cofactors (locked up when $\text{pH}_{\text{H}_2\text{O}} < 5.0$), compatible *Rhizobium* / *Bradyrhizobium* nodulation, and low-to-moderate mineral soil nitrate. As a qualitative `heuristic` screening prior (`K24`):
    $$\%\text{Ndfa} = \%\text{Ndfa}_{\max} \times \min\left(1.0, \; \frac{P_{\text{Olsen}}}{12.0}\right) \times f_{\text{pH/Mo}}(\text{pH}) \times f_{\text{inoc}} \times \max\left(0.20, \; 1.0 - \frac{S_{N,\text{mineral}}}{120.0}\right)$$
    where $\%\text{Ndfa}_{\max} \approx 80\%$ for soybean/faba bean/lupin/pigeonpea/lablab, $70\%$ for groundnut/cowpea/chickpea, and **$40\%$ for common bean (*Phaseolus vulgaris*)**.
 2. **The Net Soil Nitrogen Balance Paradox ($\text{NHI}$ vs. $\%\text{Ndfa}$)**:
-   High-yielding modern soybean varieties export $80\text{--}85\%$ of total plant N in the harvested grain (**Nitrogen Harvest Index $\text{NHI} \approx 0.80\text{--}0.85$**). Including $+30\%$ belowground root/nodule rhizodeposition, the **Net Soil N Credit ($\Delta N_{\text{legume}}$, $\text{kg N ha}^{-1}$)** left for the following cereal crop is:
-   $$\Delta N_{\text{legume}} \, (\text{kg N ha}^{-1}) = N_{\text{shoot}} \times \left[1.30 \times \left(\frac{\%\text{Ndfa}}{100}\right) - \text{NHI} - (1 - \text{NHI}) \cdot f_{\text{stover\_removed}}\right]$$
-   - **Critical Insight**: If $\frac{\%\text{Ndfa}}{100} < \frac{\text{NHI}}{1.30}$ (e.g., $\%\text{Ndfa} < 62\%$ in a high-HI soybean crop, or when legume haulms are carried off for livestock fodder $f_{\text{stover\_removed}} > 0.5$), **$\Delta N_{\text{legume}} < 0$ — the legume mined net soil N!** To build soil N on smallholder farms, use **low-NHI dual-purpose / long-duration legumes** (pigeonpea, mucuna, lablab, leafy cowpea/soybean varieties with $\text{NHI} \le 0.55$) and supply basal P!
+   High-yielding modern soybean varieties export $80\text{--}85\%$ of shoot N in the harvested grain (**Nitrogen Harvest Index $\text{NHI} \approx 0.80\text{--}0.85$**). Using published shoot-to-total-plant N multipliers $f_{\text{BG}}$ to include belowground root and nodule rhizodeposition ($f_{\text{BG}} = 1.5$ for soybean, $2.0$ for chickpea, $1.4$ for other grain legumes; [doi:10.1007/s11104-008-9668-3](https://doi.org/10.1007/s11104-008-9668-3); or $1.30$ as a conservative lower bound), the **Net Soil N Credit ($\Delta N_{\text{legume}}$, $\text{kg N ha}^{-1}$)** left for the following cereal crop is:
+   $$\Delta N_{\text{legume}} \, (\text{kg N ha}^{-1}) = N_{\text{shoot}} \times \left[f_{\text{BG}} \times \left(\frac{\%\text{Ndfa}}{100}\right) - \text{NHI} - (1 - \text{NHI}) \cdot f_{\text{stover\_removed}}\right]$$
+   - **Critical Insight**: If $\frac{\%\text{Ndfa}}{100} < \frac{\text{NHI}}{f_{\text{BG}}}$ (e.g., $\%\text{Ndfa} < 55\%$ in an $\text{NHI} = 0.82$ soybean crop at $f_{\text{BG}} = 1.5$, or $< 63\%$ under the conservative $1.30$ lower bound, or whenever legume haulms are carried off for livestock fodder $f_{\text{stover\_removed}} > 0.5$), **$\Delta N_{\text{legume}} < 0$ — the legume mined net soil N!** To build soil N on smallholder farms, use **low-NHI dual-purpose / long-duration legumes** (pigeonpea, mucuna, lablab, leafy cowpea/soybean varieties with $\text{NHI} \le 0.55$) and supply basal P!
 
 ---
 
 ## 5. Exploitable Yield Ceiling ($Y_E$), Labile $S_N$ Synchrony & Decomposed $\text{NUE}$
 
-1. **$80\text{--}85\%$ Exploitable Yield Ceiling ($Y_E$, 1999; 2013)**:
+1. **Exploitable Yield Ceiling ($\approx 80\%$ of $Y_p$ or $Y_w$, [doi:10.1016/j.fcr.2012.09.009](https://doi.org/10.1016/j.fcr.2012.09.009))**:
+   In well-managed intensive systems, attainable yields plateau around **$75\text{--}85\%$ (typically $80\%$)** of $Y_p$ or $Y_w$ due to diminishing marginal returns above $\sim 80\%$:
    $$Y_{\text{target}} \le Y_E = \begin{cases} 0.85 \times Y_p & \text{in precision-irrigated Tier 3 systems} \\ 0.80 \times Y_w & \text{in rainfed systems} \end{cases}$$
 2. **Labile Pool ($S_N$) Synchrony**:
    $$S_N \, (\text{kg N ha}^{-1}) = 3.2 \cdot f_N(\text{pH}) \cdot \text{MAOM-C}_{\text{g/kg}} + 14.5 \cdot a(T) \cdot b(\text{SMD}) \cdot \text{POM-C}_{\text{g/kg}} + \max(0, \Delta N_{\text{legume}}) + N_{\text{manure}} + N_{\text{irrig}}$$

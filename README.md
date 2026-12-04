@@ -34,7 +34,7 @@ Open the folder in an assistant that reads Agent Skills (`.agent/skills/`, or `.
 
 ## How far to trust it
 
-- Each rate-driving constant in the [registry](.agent/skills/00-agro-router/references/constants_registry.md) is marked exact, published or heuristic. Most are heuristic.
+- Each rate-driving constant in the [registry](.agent/skills/00-agro-router/references/constants_registry.md) is marked exact, published (with DOI and valid range) or heuristic (3 exact, 12 published, 10 heuristic).
 - The [safety rules](.agent/skills/00-agro-router/references/safety_rules.md) say when the assistant should give no recommendation.
 - No model results have been published for the [evals](evals/README.md) or the [corn N benchmark](evals/nrate/README.md).
 

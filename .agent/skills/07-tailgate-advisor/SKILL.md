@@ -18,7 +18,7 @@ Modeled after `pstack`'s `/bro` ("restate in plain human language, with no jargo
 2. **Four Mandatory Sections per Tailgate Metaphor Card**:
    - **Measured SI Numbers**: The exact verified SI metrics and active limiter.
    - **In Plain Farm Terms (The Metaphor)**: Select and adapt the matching analogy from [`references/farm_metaphor_dictionary.md`](references/farm_metaphor_dictionary.md).
-   - **What To Do Right Now**: Concrete operational action (band P in furrow, time 60% of N at GS31 stem elongation, park the tractor above $0.92\,\text{PL}$, cut rates below $Y_{\text{crossover}}$ on Zone 1 ridges).
+   - **What To Do Right Now**: Concrete operational action (band P in furrow, time 60% of N at GS31 stem elongation, park the tractor above $0.90\,\text{PL}$, cut rates below $Y_{\text{crossover}}$ on Zone 1 ridges).
    - **5-Minute Boot-Leather Field Check**: A zero-cost physical test the farmer or scout can do in 5 minutes with a pocket knife, spade, jar of water, rolled soil thread, or graduated cylinder.
 
 ---

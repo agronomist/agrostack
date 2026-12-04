@@ -31,19 +31,19 @@
 
 ## 2. Soil Chemical Extractant Pedotransfer Harmonization
 
-Before running QUEFTS stoichiometry, convert regional soil test P ($\text{mg kg}^{-1}$) to **Olsen-P equivalent ($\text{mg kg}^{-1}$)** and K to **1 M $\text{NH}_4\text{OAc}$-K equivalent ($\text{mg kg}^{-1}$)**:
+Before running QUEFTS stoichiometry, convert regional soil test P ($\text{mg kg}^{-1}$) to **Olsen-P equivalent ($\text{mg kg}^{-1}$)** and K to **1 M $\text{NH}_4\text{OAc}$-K equivalent ($\text{mg kg}^{-1}$)**. Linear extractant regressions vary by $>2\times$ across studies due to soil pH, texture, and carbonates ([doi:10.1016/j.geoderma.2021.115339](https://doi.org/10.1016/j.geoderma.2021.115339)): treat all conversions as approximate and prefer local calibrations built directly on the native lab extractant whenever available.
 
-| Source Extractant | Regional Standard | Pedotransfer Equation to Harmonized **Olsen-P ($\text{mg kg}^{-1}$)** | K Harmonization to **$\text{NH}_4\text{OAc}$-K ($\text{mg kg}^{-1}$)** |
+| Source Extractant | Regional Standard & Valid Range | Pedotransfer Equation to Harmonized **Olsen-P ($\text{mg kg}^{-1}$)** | K Harmonization to **$\text{NH}_4\text{OAc}$-K ($\text{mg kg}^{-1}$)** (Heuristic) |
 |---|---|---|---|
-| **Olsen** ($0.5\text{ M NaHCO}_3$, pH 8.5) | Global neutral / alkaline baseline | $\text{Olsen-P} = P_{\text{Olsen}}$ | — |
-| **Mehlich-3** (Non-calcareous, $\text{pH}_{\text{H}_2\text{O}} < 7.3$) | North America, Eastern Europe | $\text{Olsen-P} = 0.45 \times P_{\text{M3}} + 1.5$ | $K_{\text{NH4OAc}} = 0.92 \times K_{\text{M3}}$ |
-| **Mehlich-3** (Calcareous, $\text{pH}_{\text{H}_2\text{O}} \ge 7.3$) | Calcareous plains | $\text{Olsen-P} = 0.38 \times P_{\text{M3}} + 1.1$ | $K_{\text{NH4OAc}} = 0.92 \times K_{\text{M3}}$ |
-| **Mehlich-1** (Double Acid) | Brazil Cerrado (Embrapa), SE USA | $\text{Olsen-P} = 0.58 \times P_{\text{M1}} \times \left(1 + 0.0012 \max(0, \text{clay}_{\text{g/kg}} - 200)\right) + 0.9$ | $K_{\text{NH4OAc}} = 1.05 \times K_{\text{M1}}$ |
-| **Resin-IAC** (Ion-Exchange Resin) | Brazil São Paulo / Tropical standard | $\text{Olsen-P} = 0.64 \times P_{\text{Resin}} + 1.0$ | $K_{\text{NH4OAc}} = 0.96 \times K_{\text{Resin}}$ |
-| **Bray-1** ($0.03\text{ M NH}_4\text{F} + 0.025\text{ M HCl}$) | Acid-to-neutral soils ($\text{pH} \le 7.2$) | $\text{Olsen-P} = 0.52 \times P_{\text{Bray1}} + 1.2$ | — |
-| **Bray-2** ($0.03\text{ M NH}_4\text{F} + 0.10\text{ M HCl}$) | Strongly weathered tropical acid soils | $\text{Olsen-P} = 0.36 \times P_{\text{Bray2}} + 0.8$ | — |
-| **Colwell-P + PBI** ($16\text{-hr NaHCO}_3$) | Australia (GRDC / CSIRO standard) | $\text{Olsen-P} = 0.37 \times P_{\text{Colwell}} \times \left(\frac{\max(15, \text{PBI})}{100}\right)^{-0.28}$ | $K_{\text{NH4OAc}} = 0.95 \times K_{\text{Colwell}}$ |
-| **CAL** (Calcium-Acetate-Lactate) | Germany, Austria, Central Europe | $\text{Olsen-P} = 0.55 \times P_{\text{CAL}} + 2.1$ | $K_{\text{NH4OAc}} = 1.08 \times K_{\text{CAL}}$ |
+| **Olsen** ($0.5\text{ M NaHCO}_3$, pH 8.5) | Global neutral / alkaline baseline | $\text{Olsen-P} = P_{\text{Olsen}}$ (exact) | — |
+| **Mehlich-3** (Non-calcareous) | North America, Eastern Europe ($n=337, R^2=0.80$, [published](https://doi.org/10.1038/s41597-023-02022-4)) | $\text{Olsen-P} = 0.47 \times P_{\text{M3}} + 2.4$ | $K_{\text{NH4OAc}} = 0.92 \times K_{\text{M3}}$ |
+| **Mehlich-3** (Calcareous) | Calcareous plains ($n=114, R^2=0.77$, [published](https://doi.org/10.1038/s41597-023-02022-4)) | $\text{Olsen-P} = 0.41 \times P_{\text{M3}} + 1.1$ | $K_{\text{NH4OAc}} = 0.92 \times K_{\text{M3}}$ |
+| **Mehlich-1** (Double Acid) | Brazil Cerrado (Embrapa), SE USA (heuristic screening prior) | $\text{Olsen-P} = 0.58 \times P_{\text{M1}} \times \left(1 + 0.0012 \max(0, \text{clay}_{\text{g/kg}} - 200)\right) + 0.9$ | $K_{\text{NH4OAc}} = 1.05 \times K_{\text{M1}}$ |
+| **Resin-P** (Anion-Exchange Resin, non-calcareous) | Brazil / Tropical standard ($\text{pH}\ 5.1\text{--}7.7, n=59, R^2=0.91$, [published](https://doi.org/10.1038/s41597-023-02022-4)) | $\text{Olsen-P} = 0.71 \times P_{\text{Resin}} + 0.1$ | $K_{\text{NH4OAc}} = 0.96 \times K_{\text{Resin}}$ |
+| **Bray-1** ($0.03\text{ M NH}_4\text{F} + 0.025\text{ M HCl}$) | Non-calcareous acid-to-neutral soils ($\text{pH} < 7.0, n=436, R^2=0.82$, [published](https://doi.org/10.1038/s41597-023-02022-4)) | $\text{Olsen-P} = 0.49 \times P_{\text{Bray1}} + 3.1$ | — |
+| **Bray-2** ($0.03\text{ M NH}_4\text{F} + 0.10\text{ M HCl}$) | Strongly weathered tropical acid soils (heuristic screening prior) | $\text{Olsen-P} = 0.36 \times P_{\text{Bray2}} + 0.8$ | — |
+| **Colwell-P + PBI** ($16\text{-hr NaHCO}_3$) | Australia GRDC / CSIRO standard (heuristic screening prior) | $\text{Olsen-P} = 0.37 \times P_{\text{Colwell}} \times \left(\frac{\max(15, \text{PBI})}{100}\right)^{-0.28}$ | $K_{\text{NH4OAc}} = 0.95 \times K_{\text{Colwell}}$ |
+| **CAL** (Calcium-Acetate-Lactate) | Germany, Austria, Central Europe (heuristic screening prior) | $\text{Olsen-P} = 0.55 \times P_{\text{CAL}} + 2.1$ | $K_{\text{NH4OAc}} = 1.08 \times K_{\text{CAL}}$ |
 
 ---
 

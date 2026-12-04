@@ -60,12 +60,12 @@ $$\tau_{\text{post}} = \frac{1}{\sigma_0^2} + \frac{n}{s_d^2}, \quad \sigma_{\te
 
 On `smallholder` farms ($< 2\text{--}5\text{ ha}$, often $0.3\text{--}1.0\text{ ha}$ total cropped area), reporting a positive per-hectare return ($E[\text{NR}_{\text{ha}}] > 0$, or Value–Cost Ratio $\text{VCR} = 1.1$) is a classic agronomic trap:
 
-1. **Value–Cost Ratio ($\text{VCR}$) Risk-Aversion Threshold**:
+1. **Value–Cost Ratio ($\text{VCR}$) Risk-Aversion Threshold** ([doi:10.1017/S001447972200014X](https://doi.org/10.1017/S001447972200014X)):
    $$\text{VCR} = \frac{P_{\text{crop}} \cdot \mu_{\text{post}}}{\Delta C} = \frac{\mu_{\text{post}}}{\Delta Y_{\text{BE}}}$$
    Because cash-constrained smallholders face $30\text{--}100\%$ informal credit interest rates, transport transaction costs, and uninsured rainfall risk:
-   - **Humid / Subhumid Zones (`AEZ_1`, `AEZ_2`, `AEZ_4`, `AEZ_5`)**: Require **$\text{VCR} \ge 2.0$** ($P(\text{VCR} \ge 2.0) \ge 0.75$) before recommending cash expenditure on commercial fertilizer.
-   - **Semiarid / Drought-Prone Zones (`AEZ_3`, `AEZ_6`)**: Require **$\text{VCR} \ge 3.0$**.
-   - **Stepping-Stone Micro-Dosing Fallback**: Whenever full-rate QUEFTS fertilizer has $1.0 < \text{VCR} < 2.0$, pivot to **ISFM Planting-Hill Micro-Dosing** ($2\text{--}3\text{ g}$ fertilizer per hill $\approx 20\text{--}30\text{ kg product ha}^{-1}$ placed with a bottle-cap alongside a handful of kraal manure), which operates on the steepest initial part of the response curve where $\text{VCR} \ge 3.5\text{--}5.0$!
+   - **Humid / Subhumid Zones (`AEZ_1`, `AEZ_2`, `AEZ_4`, `AEZ_5`)**: Require **$\text{VCR} \ge 2.0$** ($100\%$ return on fertilizer cash outlay; $P(\text{VCR} \ge 2.0) \ge 0.75$) before recommending commercial fertilizer.
+   - **Semiarid / High-Risk Zones (`AEZ_3`, `AEZ_6`)**: Require **$\text{VCR} \ge 3.0$** (up to $\ge 4.0$ in high-risk environments).
+   - **Stepping-Stone Micro-Dosing Fallback**: Whenever full-rate QUEFTS fertilizer has $1.0 < \text{VCR} < 2.0$, pivot to **ISFM Planting-Hill Micro-Dosing** alongside kraal manure, always computing $\text{kg ha}^{-1}$ from actual hill or plant spacing ($\text{kg ha}^{-1} = \text{g hill}^{-1} \times \text{hills ha}^{-1} / 1000$). In semi-arid Zimbabwe on-farm maize trials ($>1{,}200$ farms, [doi:10.1007/s10705-008-9200-4](https://doi.org/10.1007/s10705-008-9200-4)), **1 beer-bottle cap ($\approx 4.5\text{ g}$ ammonium nitrate) split across 3 plants** ($\approx 1.5\text{ g plant}^{-1} \approx 17\text{ kg N ha}^{-1}$ at $\sim 37{,}000\text{ plants ha}^{-1}$) raised grain yields by $30\text{--}50\%$; on wide-spaced Sahel pearl millet/sorghum ($\sim 10{,}000\text{ hills ha}^{-1}$), $2\text{ g DAP hill}^{-1}$ equals $20\text{ kg DAP ha}^{-1}$. Never assume a fixed per-hill gram dose maps to $20\text{--}30\text{ kg ha}^{-1}$ without checking spacing!
 2. **Whole-Farm Household Net Income vs. Opportunity Cost of Family Labor**:
    Always scale per-hectare net return by the farmer's actual cropped area $A_{\text{farm, ha}}$ and extra labor days $\Delta L_{\text{days}}$:
    $$\Delta \text{Income}_{\text{household}} = E[\text{NR}_{\text{ha}}] \times A_{\text{farm, ha}}, \quad \text{Return per Labor Day} = \frac{\Delta \text{Income}_{\text{household}}}{\max(1, \Delta L_{\text{days}})}$$
