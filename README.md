@@ -44,6 +44,7 @@ Open the folder in an assistant that reads Agent Skills (`.agent/skills/`, or `.
 python3 scripts/check_repo.py
 python3 evals/build_cases.py
 python3 evals/score.py --selftest
+python3 evals/run.py --selftest
 ```
 
 ## More

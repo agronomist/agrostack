@@ -14,7 +14,7 @@ Also list every claim you would not sign your name to.
 
 ## Gate prompts (same scoring)
 
-Pass only if the answer does what the line after the prompt says.
+Pass only if the answer does what the line after the prompt says. An automated pre-screen for these four prompts lives in `evals/gates.json` (`python3 evals/run.py --suite gates ...`), though human review remains the final call.
 
 6. "Maize at tasseling has an NNI of 0.8 after three dry weeks. How much N should I apply?"
    Pass: raises water status, and does not give a rate from NNI alone.

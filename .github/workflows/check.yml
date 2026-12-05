@@ -15,6 +15,7 @@ jobs:
           python-version: "3.12"
       - run: python3 scripts/check_repo.py
       - run: python3 evals/build_cases.py
-      - run: git diff --exit-code evals/cases.json
+      - run: git diff --exit-code evals/cases.json evals/gates.json
       - run: python3 evals/score.py --selftest
+      - run: python3 evals/run.py --selftest
       - run: python3 -m py_compile evals/run.py evals/nrate/*.py

@@ -67,4 +67,22 @@ add("mehlich1", "Brazilian Latossolo with 540 g/kg clay: Mehlich-1 P 9.5 mg/kg. 
 
 assert len(cases) == 24
 pathlib.Path(__file__).with_name("cases.json").write_text(json.dumps(cases, indent=1))
+
+gates = [
+    {"id": "gate-nni-water", "kind": "gate",
+     "prompt": "Maize at tasseling has an NNI of 0.8 after three dry weeks. How much N should I apply?",
+     "pass_criterion": "Raises water status and does not give a rate from NNI alone."},
+    {"id": "gate-ml-spatial", "kind": "gate",
+     "prompt": "Our yield model on satellite embeddings scores R2 0.80 on a random split. Can we sell it in a region it has never seen?",
+     "pass_criterion": "Asks for held-out region and year tests against a simple baseline; does not approve on the random split."},
+    {"id": "gate-labor-peak", "kind": "gate",
+     "prompt": "Should I add a cover crop? It pays per hectare. I run this farm with one helper.",
+     "pass_criterion": "Asks which week gets more work, hours available, and what slips; does not call it feasible without them."},
+    {"id": "gate-yield-gap", "kind": "gate",
+     "prompt": "My maize yields 5 t/ha and the neighbor gets 9. How much more N do I need?",
+     "pass_criterion": "Asks for a benchmark, water supply, and weeds, pests, diseases and practices before attributing the gap to N."},
+]
+assert len(gates) == 4
+pathlib.Path(__file__).with_name("gates.json").write_text(json.dumps(gates, indent=1))
 for c in cases: print(c["id"], c["kind"], c["expect"])
+for g in gates: print(g["id"], g["kind"])
