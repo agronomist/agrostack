@@ -375,7 +375,7 @@ def evaluate_row(r, case):
 
 def _selftest():
     catalog = load_skill_catalog()
-    assert len(catalog) == 8 and "00-agro-router" in catalog and "02-soil-biogeochem-nutrition" in catalog
+    assert len(catalog) == 9 and "00-agro-router" in catalog and "08-crop-protection-ipm" in catalog
     loaded = []
     assert "00-agro-router" in execute_skill_tool("load_skill", {"skill_name": "00-agro-router"}, catalog, loaded)
     assert loaded == ["00-agro-router"]

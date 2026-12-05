@@ -27,14 +27,15 @@ Open the folder in an assistant that reads Agent Skills (`.agent/skills/`, or `.
 | Explain yield from crop physiology | [01](.agent/skills/01-crop-physiology-ecophys/SKILL.md) |
 | Work on soil and nutrients | [02](.agent/skills/02-soil-biogeochem-nutrition/SKILL.md) |
 | Use satellite data or test a model | [03](.agent/skills/03-remote-sensing-geospatial/SKILL.md) |
-| Calibrate machines or build prescriptions | [04](.agent/skills/04-equipment-telemetry-vra/SKILL.md) |
-| Check field access, labor and logistics | [05](.agent/skills/05-field-ops-logistics/SKILL.md) |
+| Calibrate machines, prescriptions or machinery economics | [04](.agent/skills/04-equipment-telemetry-vra/SKILL.md) |
+| Check field access, labor, weather windows and logistics | [05](.agent/skills/05-field-ops-logistics/SKILL.md) |
 | Design or analyze on-farm trials | [06](.agent/skills/06-on-farm-experiments-evals/SKILL.md) |
 | Explain it to a grower | [07](.agent/skills/07-tailgate-advisor/SKILL.md) |
+| Diagnose weeds, pests, diseases and IPM thresholds | [08](.agent/skills/08-crop-protection-ipm/SKILL.md) |
 
 ## How far to trust it
 
-- Each rate-driving constant in the [registry](.agent/skills/00-agro-router/references/constants_registry.md) is marked exact, published (with DOI and valid range) or heuristic (3 exact, 12 published, 10 heuristic).
+- Each rate-driving constant in the [registry](.agent/skills/00-agro-router/references/constants_registry.md) is marked exact, published (with DOI and valid range) or heuristic (6 exact, 14 published, 11 heuristic).
 - The [safety rules](.agent/skills/00-agro-router/references/safety_rules.md) say when the assistant should give no recommendation.
 - No model results have been published for the [evals](evals/README.md) or the [corn N benchmark](evals/nrate/README.md).
 

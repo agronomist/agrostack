@@ -1,6 +1,6 @@
 ---
 name: 04-equipment-telemetry-vra
-description: Precision agricultural machinery telemetry, ISO 11783 (ISOBUS) / ISOXML parsing & generation, yield monitor cleaning, Variable-Rate Application (VRA) prescription mapping, planter singulation & emergence uniformity calibration (preventing dominated-plant barrenness PGR_s < PGR_barren), and sprayer nozzle / solid spreader hydraulic calibration skill for agrostack in strict SI units.
+description: Precision agricultural machinery telemetry, ISO 11783 (ISOBUS) / ISOXML parsing & generation, yield monitor cleaning, Variable-Rate Application (VRA) prescription mapping, planter singulation & emergence uniformity calibration (preventing dominated-plant barrenness PGR_s < PGR_barren), sprayer nozzle hydraulic calibration, and machinery field capacity, ownership vs. custom-hire break-even & VRA payback economics skill for agrostack in strict SI units.
 file_names:
   - references/iso11783_ddi_and_nozzle_standards.md
 ---
@@ -72,6 +72,21 @@ In non-tillering row crops (**maize, sunflower**), pushing Variable-Rate Seeding
 For a boom sprayer operating at application rate $Q_{\text{target}}$ ($\text{L ha}^{-1}$), ground speed $v$ ($\text{m s}^{-1}$), and nozzle spacing $s_{\text{nozzle}}$ ($\text{m}$):
 $$q_{\text{nozzle}} \, (\text{L min}^{-1}) = \frac{Q_{\text{target}} \times v \times s_{\text{nozzle}} \times 60}{10000}, \quad P_{\text{req}} \, (\text{kPa}) = 300.0 \times \left(\frac{q_{\text{nozzle}}}{q_{\text{ref}}}\right)^2$$
 
+## 5. Machinery Field Capacity, Ownership vs. Custom-Hire Economics & VRA Payback
+
+Never justify buying machinery or precision-ag hardware on agronomic yield claims alone—evaluate capacity, annual fixed vs. variable cost, custom-hire alternatives, and timeliness penalties:
+
+1. **Effective Field Capacity ($C_{\text{eff}}$, exact geometry)**:
+   $$C_{\text{eff}} \, (\text{ha hr}^{-1}) = \frac{v_{\text{km/h}} \times w_{\text{m}} \times E_f}{10} = 0.36 \times v_{\text{m/s}} \times w_{\text{m}} \times E_f$$
+   where $w_{\text{m}}$ is working width ($\text{m}$) and $E_f \in (0, 1]$ is field efficiency (accounting for headland turns, refills, and overlaps; state $E_f$ explicitly rather than assuming $1.0$).
+2. **Annual Fixed Ownership Cost ($F_{\text{annual}}$) & Break-Even Area vs. Custom Hire ($A_{\text{BE}}$)**:
+   $$F_{\text{annual}} = \underbrace{\frac{P_{\text{purchase}} - S_{\text{salvage}}}{L_{\text{yr}}}}_{\text{Depreciation}} + \underbrace{r \cdot \frac{P_{\text{purchase}} + S_{\text{salvage}}}{2}}_{\text{Interest / Opportunity Cost}} + C_{\text{taxes,ins,housing}}$$
+   $$A_{\text{BE}} \, (\text{ha yr}^{-1}) = \frac{F_{\text{annual}}}{P_{\text{custom}} - V_{\text{ha}}} \quad (\text{for } P_{\text{custom}} > V_{\text{ha}})$$
+   where $V_{\text{ha}}$ ($\text{currency ha}^{-1}$) is variable operating cost (fuel + lubrication + repair/maintenance + operator labor per ha) and $P_{\text{custom}}$ is the local custom-hire rate ($\text{currency ha}^{-1}$). If $A_{\text{farm}} < A_{\text{BE}}$, ownership only beats custom hire if **timeliness cost avoided** ($C_{\text{late}}$ from [`05-field-ops-logistics`](../05-field-ops-logistics/SKILL.md), Section 4) exceeds the annual cost gap $(A_{\text{BE}} - A_{\text{farm}})(P_{\text{custom}} - V_{\text{ha}})$.
+3. **VRA / Precision-Hardware Payback Gate**:
+   $$\text{Payback (yr)} = \frac{C_{\text{upgrade}}}{A_{\text{treated}} \cdot \Delta \text{NR}_{\text{ha}} - C_{\text{sub+maint}}}$$
+   Always subtract recurring software/RTK subscriptions and sensor maintenance ($C_{\text{sub+maint}}$) and test whether realistic strip-trial net return $\Delta \text{NR}_{\text{ha}}$ recovers $C_{\text{upgrade}}$ within the hardware's useful life.
+
 ---
 
 ## Stage-Gate Guardrails
@@ -79,4 +94,5 @@ $$q_{\text{nozzle}} \, (\text{L min}^{-1}) = \frac{Q_{\text{target}} \times v \t
 - **`GATE-VRA-1`**: Operating nozzle pressure $P_{\text{req}}$ must stay within the ISO 10625 droplet-spectrum envelope ($[150, 450]\,\text{kPa}$ for standard flat-fan/low-drift; $[200, 600]\,\text{kPa}$ for air-induction).
 - **`GATE-VRA-2`**: Zone fertilizer prescription rates must respect **Environmental Crossover Yield ($Y_{\text{crossover}}$)** at the bottom end and **$80\text{--}85\%$ Exploitable Yield Ceiling ($Y_E$)** at the top end.
 - **`GATE-VRA-3`**: Row-crop VRA seeding prescriptions (`DDI 0010`) must keep mean silking plant growth rate $\overline{\text{PGR}}_s \ge 1.45\text{ g plant}^{-1}\text{ d}^{-1}$ and intra-row spacing $\text{CV}_{\text{spacing}} \le 20\%$ per barrenness threshold.
+- **`GATE-VRA-4`**: Never recommend purchasing machinery or VRA hardware without annual fixed cost, variable cost per ha, annual area, custom-hire rate (or quantified timeliness cost), and recurring subscription/maintenance fees; ask for any missing numbers before calling a purchase economical.
 - **`GATE-SAFETY`**: Apply the [safety rules](../00-agro-router/references/safety_rules.md) before giving any rate, product or machine setting.

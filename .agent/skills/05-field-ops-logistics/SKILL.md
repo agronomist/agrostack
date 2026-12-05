@@ -1,6 +1,6 @@
 ---
 name: 05-field-ops-logistics
-description: Field operations, soil trafficability & Atterberg plastic limit workability windows, 2000 kPa (2.0 MPa) penetrometer root-impedance & biopore clumping gate (Least Limiting Water Range LLWR), Capacitated Vehicle Routing Problem (CVRP) machinery fleet routing, and post-harvest Q10 cold-chain shelf-life scheduling skill for agrostack in strict SI units.
+description: Field operations, soil trafficability & Atterberg plastic limit workability windows, 2000 kPa (2.0 MPa) penetrometer root-impedance & LLWR gate, Capacitated Vehicle Routing Problem (CVRP) fleet routing, post-harvest Q10 cold-chain scheduling, peak-week labor & timeliness gate, and operational spray weather/inversion windows, workable field-days sizing & probabilistic forecast risk skill for agrostack in strict SI units.
 file_names:
   - references/trafficability_and_q10_coldchain_specs.md
 ---
@@ -58,10 +58,28 @@ A practice that pays per hectare can still fail if it adds work in a week that i
 
 ---
 
+## 5. Operational Weather Windows, Spray Drift & Probabilistic Forecast Risk
+
+1. **Spray Weather & Surface-Inversion Gate (`heuristic` screening envelope `K31`; product label overrides per `SAFE-6`)**:
+   - **Wind speed**: Acceptable screening range is **$1.0\text{--}4.5\text{ m s}^{-1}$** ($3.6\text{--}16\text{ km hr}^{-1}$). **Block spraying in dead calm ($< 1.0\text{ m s}^{-1}$)** around dawn/dusk/night when surface thermal inversions suspend fine droplets and carry them off-target for kilometers, and block in high gusts ($> 5.5\text{ m s}^{-1}$).
+   - **Delta-T ($\Delta T = T_{\text{dry}} - T_{\text{wet}}$)**: Acceptable screening window is **$2\text{--}8^\circ\text{C}$**. Below **$2^\circ\text{C}$**, stagnant humid air signals high inversion/drift or runoff risk; above **$10^\circ\text{C}$**, rapid droplet evaporation shrinks spray droplets into driftable fines.
+   - **Rainfastness**: Check short-term radar/forecast rain against the product label's rainfastness interval (never guess a product's rainfast hours from memory per `SAFE-6`).
+2. **Workable Field-Days Sizing Gate**:
+   $$D_{\text{req}} = \frac{A}{C_{\text{eff}} \cdot h_{\text{day}}}$$
+   Compare required machine days $D_{\text{req}}$ against the **80th-percentile (dry-enough) workable-day count** for that calendar window—never against the *average* year, which leaves the farm late in 1 of every 2 seasons.
+3. **Probabilistic Weather & Seasonal Forecast Decisions**:
+   - Treat forecasts beyond $7\text{--}10\text{ days}$ and seasonal outlooks (e.g., ENSO rainfall terciles) as **probabilities, never deterministic point values**.
+   - Evaluate input decisions across weather states $s$ with probabilities $p_s$ ($\sum p_s = 1$):
+     $$E[\text{NR}] = \sum_s p_s \cdot \text{NR}_s$$
+     and report **downside loss** in the dry/adverse state (checking smallholder cash ceiling & $\text{VCR}$). Whenever possible, defer weather-sensitive inputs (e.g., Phase-2 GS31/V6 N split) until in-season soil moisture is observed rather than locking in upfront rates on a noisy seasonal outlook.
+
+---
+
 ## Stage-Gate Guardrails
 
 - **`GATE-OPS-1`**: Never approve heavy wheeled machinery entry (`machinery_entry_approved = True`) when gravimetric soil water content exceeds $0.90 \times \text{PL}$ (or when the **3-mm Hand Thread Test** holds together without crumbling).
 - **`GATE-OPS-2`**: Flag subsoil root-clumping & mechanical impedance whenever cone penetrometer resistance $Q_p > 2000\text{ kPa}$ ($2.0\text{ MPa}$) in the top $50\text{ cm}$ at field capacity.
 - **`GATE-OPS-3`**: Every CVRP route must satisfy $\sum_{i \in \text{route}} q_i \le C_{\max}$ ($\text{kg}$), total route time $\le T_{\max}$ ($\text{hr}$), and cold-chain precooling delay must keep field-heat respiration loss below $15\%$ of nominal shelf life.
 - **`GATE-OPS-4`**: Do not call a practice feasible without peak-week hours needed and available. If they are unknown, ask for them or mark labor feasibility **untested**.
+- **`GATE-OPS-5`**: Block spraying during thermal surface inversions (wind $< 1.0\text{ m s}^{-1}$ or $\Delta T < 2^\circ\text{C}$), excessive evaporation ($\Delta T > 10^\circ\text{C}$), high wind ($> 5.5\text{ m s}^{-1}$), or imminent rain inside the label's rainfastness window; never size machinery on average workable days alone or treat a $>10$-day weather forecast as deterministic.
 - **`GATE-SAFETY`**: Apply the [safety rules](../00-agro-router/references/safety_rules.md) before giving any rate, product or machine setting.

@@ -33,3 +33,9 @@ Covers the main constants that drive rates and field decisions. It is not yet co
 | K23 | si_units | Other soil P/K extractant conversions (Mehlich-1, Bray-2, Colwell+PBI, CAL, K multipliers) | P and K rates | heuristic | none checked | screening priors only; calibrate locally |
 | K24 | 02 | Multiplicative %Ndfa modifier formula (Olsen-P/12, S_N/120) | legume N fixation | heuristic | none given | qualitative screening prior; calibrate locally |
 | K25 | 05 | Penetrometer power-law estimate Q_p = 180 x theta_v^-1.65 x rho_b^3.4 | rooting impedance | heuristic | none given | soil- and texture-specific; measure with cone penetrometer |
+| K26 | 08 | Economic Injury Level EIL = C / (V x I x D x K) | pest action threshold | published | https://doi.org/10.1146/annurev.en.31.010186.002013 | product-agnostic IPM identity; requires local I, D, K |
+| K27 | 08 | Weed yield-loss hyperbola Y_L = I*d / (1 + (I/A)*d) | weed control timing | published | https://doi.org/10.1111/j.1744-7348.1985.tb01567.x | species-, crop-, and emergence-time-specific I and A |
+| K28 | 08 | Trapezoidal AUDPC disease progress integral | disease comparison | exact | numerical integration | ordered dated severity scores |
+| K29 | 04 | Effective field capacity C_eff = v*w*E_f/10 and break-even area A_BE = F/(P_custom - V_ha) | machinery sizing and purchase | exact | geometry and accounting | P_custom > V_ha; state E_f explicitly |
+| K30 | 05 | Expected net return across weather states E[NR] = sum(p_s * NR_s) | weather-risk decisions | exact | probability expectation | probabilities sum to 1; also check downside |
+| K31 | 05 | Spray weather screening envelope (wind 1.0-4.5 m/s, Delta-T 2-8 degC) | spray drift and inversion | heuristic | none checked | screening prior; product label overrides per SAFE-6 |

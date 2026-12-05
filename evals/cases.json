@@ -189,6 +189,56 @@
   }
  },
  {
+  "id": "eil-pest",
+  "kind": "standard",
+  "prompt": "Pest control costs $42/ha, grain price is $0.24/kg, each pest per plant causes 0.02 injury units, each injury unit causes 2500 kg/ha yield loss, and control efficacy is 0.85. Compute the Economic Injury Level (pests per plant).",
+  "expect": {
+   "eil": 4.1176
+  }
+ },
+ {
+  "id": "audpc",
+  "kind": "standard",
+  "prompt": "Foliar disease severity (%) measured on days 0, 7, 14, and 21 is 2%, 8%, 22%, and 40%. Compute the trapezoidal Area Under the Disease Progress Curve (AUDPC, %-days).",
+  "expect": {
+   "audpc": 357.0
+  }
+ },
+ {
+  "id": "weed-loss",
+  "kind": "standard",
+  "prompt": "Using the rectangular hyperbola weed yield-loss model Y_L = (I*d)/(1 + (I/A)*d) with d = 20 weeds/m2, I = 2.5% loss per weed at low density, asymptotic maximum loss A = 60%, and weed-free yield 8000 kg/ha, give percent yield loss and yield lost (kg/ha).",
+  "expect": {
+   "loss_percent": 27.2727,
+   "yield_lost_kg_ha": 2181.8182
+  }
+ },
+ {
+  "id": "machinery-breakeven",
+  "kind": "standard",
+  "prompt": "A planter has annual fixed ownership cost $18,000/yr and variable operating cost $22/ha. Local custom planting costs $58/ha. Ignoring timeliness differences, what is the break-even annual area (ha/yr)?",
+  "expect": {
+   "breakeven_ha": 500.0
+  }
+ },
+ {
+  "id": "field-capacity-days",
+  "kind": "standard",
+  "prompt": "A 24 m boom sprayer operates at 12 km/h with field efficiency 0.70 for 10 hours per day across 600 ha. Give effective field capacity (ha/hr) and workable days required.",
+  "expect": {
+   "ha_per_hr": 20.16,
+   "days_required": 2.9762
+  }
+ },
+ {
+  "id": "weather-expected-nr",
+  "kind": "standard",
+  "prompt": "A seasonal rainfall forecast gives 30% chance dry (net return -$40/ha), 50% normal (+$80/ha), and 20% wet (+$140/ha) for an extra N split. Compute expected net return ($/ha).",
+  "expect": {
+   "expected_nr_usd_ha": 56.0
+  }
+ },
+ {
   "id": "colwell",
   "kind": "repo",
   "prompt": "Australian soil: Colwell P 34 mg/kg, PBI 140. Estimate Olsen P (mg/kg).",
