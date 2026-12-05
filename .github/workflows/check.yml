@@ -18,4 +18,4 @@ jobs:
       - run: git diff --exit-code evals/cases.json evals/gates.json
       - run: python3 evals/score.py --selftest
       - run: python3 evals/run.py --selftest
-      - run: python3 -m py_compile evals/run.py evals/nrate/*.py
+      - run: python3 -m py_compile scripts/check_repo.py evals/*.py evals/nrate/*.py

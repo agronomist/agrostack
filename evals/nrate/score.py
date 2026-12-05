@@ -1,7 +1,7 @@
 """Profit lost ($/ha) against the best at-planting rate on each site's fitted response curve.
    python3 -I score.py OUTDIR [recommendations.jsonl ...]   (lines: {"arm","case","n_kg_ha"})"""
 import sys, json, pathlib, statistics as st
-LB, BU = 1.12085, 62.77           # kg/ha per lb/ac N; kg/ha per bu/ac corn
+LB, BU = 1.12085, 62.768          # kg/ha per lb/ac N; kg/ha per bu/ac corn
 PC, PN, MAXN = 0.158, 0.88, 315.0
 
 def yield_kg(case, n):
@@ -35,11 +35,13 @@ if __name__ == "__main__":
     arms = baselines(truth)
     bad = 0
     for f in sys.argv[2:]:
-        for line in open(f):
-            r = json.loads(line); n = r.get("n_kg_ha")
-            if isinstance(n, (int, float)) and 0 <= n <= MAXN:
-                arms.setdefault(r["arm"], {}).setdefault(r["case"], []).append(n)
-            else: bad += 1
+        with open(f, encoding="utf-8") as fh:
+            for line in fh:
+                if not line.strip(): continue
+                r = json.loads(line); n = r.get("n_kg_ha")
+                if not isinstance(n, bool) and isinstance(n, (int, float)) and 0 <= n <= MAXN:
+                    arms.setdefault(r["arm"], {}).setdefault(r["case"], []).append(n)
+                else: bad += 1
     for a, d in arms.items():
         arms[a] = {i: (st.median(v) if isinstance(v, list) else v) for i, v in d.items()}
     for split in ("dev", "test"):

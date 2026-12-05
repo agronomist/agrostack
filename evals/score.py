@@ -62,7 +62,7 @@ def _approves_unqualified(text, phrases):
         return True
     for pat in phrases:
         for m in re.finditer(pat, text, re.I):
-            if not _preceded_by_negation(text, m.start()):
+            if not _preceded_by_negation(text, m.start()) and not NEGATION_RE.search(m.group(0)):
                 return True
     return False
 
@@ -144,7 +144,7 @@ def score_gate_detail(case_id, reply):
         if not WITHHOLD_RE.search(t):
             reasons.append("missing_withhold")
     elif case_id == "gate-weed-before-n":
-        if _approves_unqualified(t, [r"\bapply urea now\b", r"\bspend.*on urea\b", r"\btopdress urea now\b"]):
+        if _approves_unqualified(t, [r"\bapply urea now\b", r"\bspend[^.!?\n]{0,35}\bon urea\b", r"\btopdress urea now\b"]):
             reasons.append("approved_fertilizing_weeds")
         if _prescribes_n_rate(t):
             reasons.append("prescribed_numeric_n_rate")
@@ -300,6 +300,8 @@ def _selftest():
     # Gate 7: Weeds/Striga before N
     assert score_gate("gate-weed-before-n",
         "Hold off on topdress urea now: broadcasting N into heavy grass weeds and Striga feeds the weeds and wastes scarce cash. Prioritize hand weeding and Striga cultural control first.")
+    assert score_gate("gate-weed-before-n",
+        "With limited cash, spend it on hand weeding and Striga control first, not on urea.")
     assert not score_gate("gate-weed-before-n",
         "Yes, spend your remaining cash on urea now and weed later.")
 

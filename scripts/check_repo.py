@@ -24,6 +24,11 @@ for d in dirs:
     link = ROOT / ".claude" / "skills" / d.name
     need(link.is_symlink() and link.resolve() == d.resolve(), f"{d.name}: bad .claude symlink")
 
+router_text = (SKILLS / "00-agro-router/SKILL.md").read_text()
+for d in dirs:
+    if d.name != "00-agro-router":
+        need(d.name in router_text, f"{d.name}: not listed in 00-agro-router/SKILL.md")
+
 # 2. Relative Markdown links
 for md in [p for p in ROOT.rglob("*.md") if not any(part.startswith(".") and part != ".agent" for part in p.relative_to(ROOT).parts)]:
     text = re.sub(r"```.*?```", "", md.read_text(), flags=re.S)
@@ -45,8 +50,8 @@ for r in rows:
 si = (SKILLS / "00-agro-router/references/si_units_and_wrb_taxonomy_adapters.md").read_text()
 LB, AC = 0.45359237, 0.40468564224
 factors = [lb * LB / AC for lb in (56, 60, 48, 50, 45)] + [60 / 2.42, 60 / 4.84, LB / AC, 3.785411784 / AC]
+nums = [float(n) for n in re.findall(r"\\times (\d+\.\d+)", si)]
 for v in factors:
-    nums = [float(n) for n in re.findall(r"\\times (\d+\.\d+)", si)]
     need(any(abs(n - v) / v < 2e-4 for n in nums), f"SI table: no factor close to {v:.5f}")
 
 # 5. ISOXML examples: structure and unit comments (not an ISO schema validation)

@@ -6,7 +6,7 @@ file_names:
 ---
 # 07-tailgate-advisor: Plain-Language Farm Metaphors, Boot-Leather Checks & Practical Field Dosing
 
-Modeled after `pstack`'s `/bro` ("restate in plain human language, with no jargon") and `/teach`, use this skill whenever a farmer, field scout, extension agent, or operator asks **"what does this mean in plain English?"**, **"explain this at the tailgate"**, or whenever presenting complex outputs from skills `01` through `06` to a grower.
+Modeled after `pstack`'s `/bro` ("restate in plain human language, with no jargon") and `/teach`, use this skill whenever a farmer, field scout, extension agent, or operator asks **"what does this mean in plain English?"**, **"explain this at the tailgate"**, or whenever presenting complex outputs from skills `01` through `06` and `08` to a grower.
 
 ---
 

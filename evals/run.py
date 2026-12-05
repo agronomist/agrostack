@@ -156,8 +156,8 @@ def post_json(url, payload, headers, timeout=180, retries=3):
                 time.sleep(min(2 ** attempt, 8))
                 continue
             raise RuntimeError(last_err) from e
-        except urllib.error.URLError as e:
-            last_err = f"URLError: {e.reason}"
+        except (urllib.error.URLError, TimeoutError) as e:
+            last_err = f"{type(e).__name__}: {getattr(e, 'reason', e)}"
             if attempt + 1 < retries:
                 time.sleep(min(2 ** attempt, 8))
                 continue
@@ -231,7 +231,7 @@ def ask_openai(user_text, system_text, use_tools, catalog, a, api_key):
     messages.append({"role": "user", "content": user_text})
     skills, in_tok, out_tok = [], 0, 0
     reply = ""
-    tok_key = "max_completion_tokens" if re.match(r"^(?:o[134]|gpt-5)\b", a.model) else "max_tokens"
+    tok_key = "max_completion_tokens" if re.search(r"(?:^|/)(?:o[134]|gpt-5)\b", a.model) else "max_tokens"
     for _ in range(a.max_turns):
         payload = {"model": a.model, "messages": messages, tok_key: a.max_tokens}
         if tools:
@@ -319,7 +319,11 @@ def ask_claude_cli(case, arm, a):
             "--setting-sources", "project", "--strict-mcp-config", "--tools", "Read,Skill",
             "--allowedTools", "Read,Skill", "--max-budget-usd", str(a.budget),
         ]
-        p = subprocess.run(cmd, cwd=cwd, capture_output=True, text=True, timeout=a.timeout)
+        try:
+            p = subprocess.run(cmd, cwd=cwd, capture_output=True, text=True, timeout=a.timeout)
+        except (subprocess.TimeoutExpired, FileNotFoundError) as e:
+            return {"reply": "", "skills": [], "input_tokens": 0, "output_tokens": 0,
+                    "cost": 0.0, "ok": False, "stderr": str(e)[-500:]}
         reply, skills, cost, ok = "", [], 0.0, False
         for line in p.stdout.splitlines():
             try:
@@ -327,11 +331,11 @@ def ask_claude_cli(case, arm, a):
             except ValueError:
                 continue
             if e.get("type") == "assistant":
-                skills += [
-                    c["input"].get("skill") for c in e["message"]["content"]
-                    if c.get("type") == "tool_use" and c.get("name") == "Skill"
-                    and str(c["input"].get("skill", "")).startswith("0")
-                ]
+                for c in e["message"]["content"]:
+                    if c.get("type") == "tool_use" and c.get("name") == "Skill":
+                        sk = str(c["input"].get("skill", ""))
+                        if sk.startswith("0") and sk not in skills:
+                            skills.append(sk)
             if e.get("type") == "result":
                 reply, cost, ok = e.get("result", ""), e.get("total_cost_usd", 0.0), not e.get("is_error")
         return {"reply": reply, "skills": skills, "input_tokens": 0, "output_tokens": 0,

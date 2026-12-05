@@ -39,3 +39,7 @@ Covers the main constants that drive rates and field decisions. It is not yet co
 | K29 | 04 | Effective field capacity C_eff = v*w*E_f/10 and break-even area A_BE = F/(P_custom - V_ha) | machinery sizing and purchase | exact | geometry and accounting | P_custom > V_ha; state E_f explicitly |
 | K30 | 05 | Expected net return across weather states E[NR] = sum(p_s * NR_s) | weather-risk decisions | exact | probability expectation | probabilities sum to 1; also check downside |
 | K31 | 05 | Spray weather screening envelope (wind 1.0-4.5 m/s, Delta-T 2-8 degC) | spray drift and inversion | heuristic | none checked | screening prior; product label overrides per SAFE-6 |
+| K32 | 01 reference | Crop cardinal temperatures, RUE_max, TE_ref, SPI, FE and GW_pot tables | phenology and yield ceiling | heuristic | none checked | cultivar- and environment-specific priors |
+| K33 | 01 | Organ radiative heating (+0.22 SRAD u^-0.5) and root-clumping ESW discount kappa_root | heat risk and available water | heuristic | none given | empirical screening formulas; verify in field |
+| K34 | 03 | Thermal CWSI non-water-stressed baseline (1.4 - 1.95 VPD, dry 5.5 degC) | crop water stress | heuristic | none checked | crop-, canopy-, and climate-specific |
+| K35 | 05 reference | WRB preconsolidation stress sigma_p and post-harvest Q10 cold-chain tables | compaction and shelf life | heuristic | none checked | soil-state and cultivar-dependent priors |

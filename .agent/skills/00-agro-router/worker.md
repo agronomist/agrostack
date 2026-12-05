@@ -4,7 +4,7 @@ Read this file before anything else when spawned as an `agrostack` worker or dom
 
 ## Non-Negotiables
 
-1. **Goal First**: Open your work and your final report by restating the operator's agronomic goal and the smallest verifiable sequence of skills (`01` through `07`) that satisfies it.
+1. **Goal First**: Open your work and your final report by restating the operator's agronomic goal and the smallest verifiable sequence of skills (`01` through `08`) that satisfies it.
 2. **Strict SI Boundary (`GATE-0`)**: Never calculate with or output uncalibrated imperial (`bu/ac`, `lb/ac`, `inches`, `°F`, `psi`, `gal/ac`) or regional (`sacas/ha`, `jin/mu`) units, and never feed raw Mehlich/Bray/Resin/Colwell values into QUEFTS without first converting to **Olsen-P ($\text{mg kg}^{-1}$)** and **1 M $\text{NH}_4\text{OAc}$-K ($\text{mg kg}^{-1}$)** per [`references/si_units_and_wrb_taxonomy_adapters.md`](references/si_units_and_wrb_taxonomy_adapters.md).
 3. **WRB Soil Taxonomy (`GATE-1`)**: Translate all USDA, Brazilian Embrapa SiBCS, or Australian ASC soil labels into **IUSS World Reference Base (WRB 2022)** Reference Soil Groups (`Ferralsol`, `Vertisol`, `Chernozem`, `Acrisol`, `Luvisol`, `Andosol`, `Arenosol`, `Solonetz`, etc.).
 4. **Explain the Number**: Every key metric in your reply must state:

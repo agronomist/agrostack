@@ -28,7 +28,7 @@ In tropical monsoon and humid equatorial zones (`AEZ_1_TROPICAL_WARM_HUMID`, `AE
    - Water Cloud Model surface soil moisture ($\text{SWC}$, $\text{m}^3\text{ m}^{-3}$): strip vegetation attenuation ($\sigma^0_{\text{VV,soil,dB}} = \sigma^0_{\text{VV,dB}} + 0.45\,\text{LAI}_{\text{SAR}}$) and scale linearly between $[-15.5, -6.5]\,\text{dB}$ across $[\theta_{\text{wp}}, \theta_{\text{sat}}]$.
 3. **Thermal Land Surface Temperature ($\text{LST}$, $^\circ\text{C}$) & CWSI**:
    - Convert Kelvin LST to $^\circ\text{C}$ ($\text{LST}_{^\circ\text{C}} = \text{LST}_{\text{K}} - 273.15$).
-   - Idso non-water-stressed baseline: $\Delta T_{\text{wet}} = 1.4 - 1.95 \cdot \text{VPD}_{\text{kPa}}$, $\Delta T_{\text{dry}} = 5.5^\circ\text{C}$:
+   - Empirical non-water-stressed baseline (`heuristic` `K34`, crop- and climate-specific): $\Delta T_{\text{wet}} = 1.4 - 1.95 \cdot \text{VPD}_{\text{kPa}}$, $\Delta T_{\text{dry}} = 5.5^\circ\text{C}$:
      $$\text{CWSI} = \text{clip}\left(\frac{(\text{LST}_{^\circ\text{C}} - T_{\text{air}}) - \Delta T_{\text{wet}}}{\Delta T_{\text{dry}} - \Delta T_{\text{wet}}}, \; 0.0, \; 1.0\right)$$
 
 ---

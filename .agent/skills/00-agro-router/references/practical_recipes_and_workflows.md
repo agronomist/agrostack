@@ -12,11 +12,11 @@ Because `agrostack` is **100% pure Markdown**, there is no Python virtual enviro
    ```bash
    git clone https://github.com/agronomist/agrostack.git
    ```
-   - **Claude Code**: Automatically discovers `.claude/skills/00-agro-router` through `.claude/skills/07-tailgate-advisor`.
-   - **Cursor / Antigravity / Agent Skills**: Automatically discovers `.agent/skills/00-agro-router` through `.agent/skills/07-tailgate-advisor`.
+   - **Claude Code**: Automatically discovers `.claude/skills/00-agro-router` through `.claude/skills/08-crop-protection-ipm`.
+   - **Cursor / Antigravity / Agent Skills**: Automatically discovers `.agent/skills/00-agro-router` through `.agent/skills/08-crop-protection-ipm`.
 2. **How to word a prompt (The `pstack` Rule)**:
    - **State the field context, the regional observations/lab numbers (in whatever units you have), and the decision you need to make.**
-   - Do **not** manually convert units or hand-pick a rigid sequence of equations—start with `/00-agro-router` (or simply describe the agronomic problem) and let `00-agro-router` run the stage gates (`GATE-0` SI conversion $\to$ `GATE-1` WRB soil translation $\to$ `GATE-2` Data Tier uncertainty $\to$ `GATE-3` Scale adaptation) and chain skills `01` through `07`.
+   - Do **not** manually convert units or hand-pick a rigid sequence of equations—start with `/00-agro-router` (or simply describe the agronomic problem) and let `00-agro-router` run the stage gates (`GATE-0` SI conversion $\to$ `GATE-1` WRB soil translation $\to$ `GATE-2` Data Tier uncertainty $\to$ `GATE-3` Scale adaptation) and chain skills `01` through `08`.
    - Ask for **`/07-tailgate-advisor`** whenever you want the output formatted as a plain-language **Tailgate Field Brief** with farm metaphors, $50\text{-kg bag}$ / $10\text{-m row}$ rates, and **5-Minute Boot-Leather Field Checks**.
 
 ---

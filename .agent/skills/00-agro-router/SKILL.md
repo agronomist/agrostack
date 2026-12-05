@@ -1,6 +1,6 @@
 ---
 name: 00-agro-router
-description: Master stage-gated orchestrator for agrostack (modeled after pstack). Triages user intent, enforces strict SI units and IUSS WRB 2022 soil taxonomy, classifies Data Tier (Tier 1 Global Gridded vs Tier 2 Regional Hybrid vs Tier 3 Local Lab/Sensor) and FAO Agro-Ecological Zone (AEZ 1-10), applies the global agronomy principles, and routes across skills 01 through 07.
+description: Master stage-gated orchestrator for agrostack (modeled after pstack). Triages user intent, enforces strict SI units and IUSS WRB 2022 soil taxonomy, classifies Data Tier (Tier 1 Global Gridded vs Tier 2 Regional Hybrid vs Tier 3 Local Lab/Sensor) and FAO Agro-Ecological Zone (AEZ 1-10), applies the global agronomy principles, and routes across skills 01 through 08.
 file_names:
   - worker.md
   - references/aez_tier_routing_matrix.md
